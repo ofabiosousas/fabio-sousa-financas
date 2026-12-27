@@ -1738,6 +1738,142 @@
       color: var(--text-muted);
     }
 
+    /* White-Label: Toggle Switch, Onboarding & Settings */
+    .goals-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .quick-actions-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .toggle-row:hover {
+      border-color: var(--border-control);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      position: absolute;
+      opacity: 0;
+      width: 46px;
+      height: 26px;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .toggle-track {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.18s ease;
+      position: relative;
+      display: inline-block;
+    }
+
+    .toggle-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+      transition: transform 0.18s ease;
+    }
+
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--teal);
+    }
+
+    .toggle-switch input:checked + .toggle-track::after {
+      transform: translateX(20px);
+    }
+
+    .toggle-switch input:focus-visible + .toggle-track {
+      outline: 2px solid var(--accent-base);
+      outline-offset: 2px;
+    }
+
+    .settings-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .settings-section:last-of-type {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .settings-section-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .settings-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .settings-actions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .privacy-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 12px;
+      line-height: 17px;
+      color: var(--text-secondary);
+    }
+
+    .privacy-notice svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent-base);
+    }
+
+    .onboarding-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1761,7 +1897,7 @@
         </div>
         <div>
           <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:800;letter-spacing:-0.02em;">Finanças Pessoais</h1>
-          <p class="t-body-sm c-muted" style="margin:4px 0 0;">Controle simples, dízimo 10% e Modo Resgate</p>
+          <p class="t-body-sm c-muted" style="margin:4px 0 0;">Controle financeiro inteligente e plano de saída de dívidas</p>
         </div>
       </div>
 
@@ -1776,7 +1912,7 @@
       <form id="loginForm" novalidate style="display:flex;flex-direction:column;gap:12px;">
         <div class="field">
           <label for="loginPhone">Telefone (com DDD)</label>
-          <input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required data-error="loginPhone-err" />
+          <input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required data-error="loginPhone-err" />
           <span class="error-msg" id="loginPhone-err">Informe seu telefone com DDD.</span>
         </div>
         <div class="field">
@@ -1791,12 +1927,12 @@
       <form id="registerForm" novalidate hidden style="display:flex;flex-direction:column;gap:12px;">
         <div class="field">
           <label for="regName">Seu nome</label>
-          <input type="text" id="regName" autocomplete="name" placeholder="Ex: Fabio Sousa" required minlength="2" data-error="regName-err" />
+          <input type="text" id="regName" autocomplete="name" placeholder="Ex: Maria Silva" required minlength="2" data-error="regName-err" />
           <span class="error-msg" id="regName-err">Informe seu nome (mínimo 2 letras).</span>
         </div>
         <div class="field">
           <label for="regPhone">Telefone / WhatsApp (com DDD)</label>
-          <input type="tel" id="regPhone" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required data-error="regPhone-err" />
+          <input type="tel" id="regPhone" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required data-error="regPhone-err" />
           <span class="error-msg" id="regPhone-err">Informe um telefone válido com DDD.</span>
         </div>
         <div class="field">
@@ -1814,7 +1950,7 @@
       </button>
 
       <p class="t-body-sm c-muted" style="margin:0;text-align:center;font-size:12px;">
-        Seus dados ficam salvos com segurança no navegador deste aparelho.
+        Seus dados ficam salvos localmente no navegador deste dispositivo.
       </p>
     </div>
   </div>
@@ -1835,7 +1971,7 @@
           </div>
           <div style="min-width:0;">
             <h1 class="brand-title">Finanças Pessoais <span class="brand-pill">Modo Resgate</span></h1>
-            <p class="brand-sub" id="saveStatusText">Salvo automaticamente</p>
+            <p class="brand-sub" id="saveStatusText">Salvo localmente</p>
           </div>
         </div>
 
@@ -1852,23 +1988,14 @@
             <span class="btn-label-desktop">Importar Extrato</span>
           </button>
 
+          <button type="button" class="btn" id="btnOpenSettings" aria-label="Abrir Configurações" title="Configurações, backup e privacidade">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="btn-label-desktop">Configurações</span>
+          </button>
+
           <div class="actions-desktop">
-            <button type="button" class="btn" id="btnExportJson">Exportar Backup</button>
-            <button type="button" class="btn" id="btnImportJson">Importar Backup</button>
-            <button type="button" class="btn btn-risk" id="btnResetData">Resetar</button>
             <button type="button" class="btn" id="btnLogoutDesktop" title="Sair da conta">Sair</button>
           </div>
-
-          <button type="button" class="btn btn-icon actions-mobile-btn" id="btnToggleMobileActions" aria-expanded="false" aria-controls="mobileActionsDrawer" aria-label="Mais opções">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
-          </button>
-        </div>
-
-        <div class="actions-mobile-drawer" id="mobileActionsDrawer">
-          <button type="button" class="btn btn-sm" id="btnExportJsonMob">Exportar Backup (JSON)</button>
-          <button type="button" class="btn btn-sm" id="btnImportJsonMob">Importar Backup (JSON)</button>
-          <button type="button" class="btn btn-sm btn-risk" id="btnResetDataMob">Resetar Dados</button>
-          <button type="button" class="btn btn-sm" id="btnLogoutMob">Sair da Conta</button>
         </div>
 
         <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
@@ -1886,7 +2013,7 @@
             </span>
             <span class="nav-tile-text">
               <span class="nav-tile-title"><span>Início</span></span>
-              <span class="nav-tile-sub">Resumo e dízimo</span>
+              <span class="nav-tile-sub" id="navSubDashboard">Resumo do mês</span>
             </span>
           </button>
 
@@ -1897,7 +2024,7 @@
             <span class="nav-tile-text">
               <span class="nav-tile-title">
                 <span>Contas &amp; Limites</span>
-                <span class="nav-badge" id="badgeCapsAlert">4</span>
+                <span class="nav-badge" id="badgeCapsAlert">0</span>
               </span>
               <span class="nav-tile-sub">Fixas e tetos</span>
             </span>
@@ -1920,9 +2047,9 @@
             <span class="nav-tile-text">
               <span class="nav-tile-title">
                 <span>Dívidas</span>
-                <span class="nav-badge is-risk" id="badgeUrgentDebts">3</span>
+                <span class="nav-badge is-risk" id="badgeUrgentDebts">0</span>
               </span>
-              <span class="nav-tile-sub">Urgentes e 2027</span>
+              <span class="nav-tile-sub">Urgentes e futuras</span>
             </span>
           </button>
 
@@ -1933,7 +2060,7 @@
             <span class="nav-tile-text">
               <span class="nav-tile-title">
                 <span>Lançamentos</span>
-                <span class="nav-badge" id="badgeTxCount">11</span>
+                <span class="nav-badge" id="badgeTxCount">0</span>
               </span>
               <span class="nav-tile-sub">Entradas e saídas</span>
             </span>
@@ -1950,20 +2077,22 @@
       <!-- PÁGINA 1: INÍCIO -->
       <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
         <div class="panel-stack">
+          <div id="demoModeBanner" hidden></div>
+
           <div class="page-guide">
             <div class="page-guide-icon" aria-hidden="true">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             </div>
             <div>
               <p class="page-guide-title">Resumo do Mês (Raio-X)</p>
-              <p class="page-guide-desc">Veja quanto entrou, quanto saiu, o cálculo automático do <strong>Dízimo (10%)</strong>, os maiores ralos e seu progresso nas dívidas.</p>
+              <p class="page-guide-desc" id="dashGuideDesc">Veja quanto entrou, quanto saiu, os maiores ralos e seu progresso para zerar dívidas.</p>
             </div>
           </div>
 
           <div class="hero-grid">
             <div>
               <div class="hero-balance-card" id="heroBalanceCard"></div>
-              <div class="quick-actions-grid" aria-label="Atalhos rápidos">
+              <div class="quick-actions-grid" id="quickActionsGrid" aria-label="Atalhos rápidos">
                 <button type="button" class="quick-action" id="qaNewExpense">
                   <span class="quick-circle">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1994,7 +2123,7 @@
             <div class="kpi-grid-4" id="dashboardKpis"></div>
           </div>
 
-          <div class="grid-2">
+          <div class="grid-2 goals-grid" id="goalsGrid">
             <div class="goal-card is-tithe" id="titheCard"></div>
             <div class="goal-card" id="debtProgressCard"></div>
           </div>
@@ -2017,7 +2146,7 @@
               <div class="section-head">
                 <div>
                   <h2 class="section-title">Onde Foi Seu Dinheiro</h2>
-                  <p class="section-sub">Destaque para os maiores ralos (Uber/99 e Delivery)</p>
+                  <p class="section-sub">Destaque para os maiores ralos (Apps de transporte e Delivery)</p>
                 </div>
                 <span class="badge badge-risk mono" id="leaksBadge"></span>
               </div>
@@ -2049,7 +2178,7 @@
             </div>
             <div>
               <p class="page-guide-title">Contas Fixas e Limites de Gasto</p>
-              <p class="page-guide-desc">Controle o que vence todo mês (aluguel, mercado, transporte, assinaturas e dízimo) e acompanhe os limites com alertas em verde, amarelo e vermelho.</p>
+              <p class="page-guide-desc" id="capsGuideDesc">Controle o que vence todo mês (aluguel, mercado, transporte e assinaturas) e acompanhe seus limites com alertas em verde, amarelo e vermelho.</p>
             </div>
           </div>
 
@@ -2062,13 +2191,7 @@
                 <h2 class="section-title">Limites de Gasto (Modo Resgate)</h2>
                 <p class="section-sub">Verde até 75% · Amarelo até 99% · Vermelho se passar do limite</p>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div class="chips-row" role="group" aria-label="Base de comparação dos limites">
-                  <button type="button" class="chip active" id="capModeActiveMonth">Mês Atual</button>
-                  <button type="button" class="chip" id="capModeDecBase">Base Dez/2026</button>
-                </div>
-                <button type="button" class="btn btn-primary btn-sm" id="btnAddCap">+ Novo Limite</button>
-              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddCap">+ Novo Limite</button>
             </div>
             <div class="glass-list" id="capsList"></div>
           </div>
@@ -2096,7 +2219,7 @@
             </div>
             <div>
               <p class="page-guide-title">Simulador de Economia</p>
-              <p class="page-guide-desc">Ajuste quanto vai trocar de Uber/99 por ônibus e reduzir em Delivery para descobrir em qual mês zera suas dívidas urgentes.</p>
+              <p class="page-guide-desc">Simule quanto pode economizar reduzindo transporte por app e delivery para descobrir em quantos meses zera suas dívidas urgentes.</p>
             </div>
           </div>
 
@@ -2104,31 +2227,36 @@
             <div class="card">
               <div class="section-head">
                 <div>
-                  <h2 class="section-title">Transporte (Uber/99 → Ônibus)</h2>
-                  <p class="section-sub" id="simTranspSub">Base Dez/2026: R$ 525,59 em 35 corridas (R$ 15,02 por corrida)</p>
+                  <h2 class="section-title">Transporte (Apps → Ônibus)</h2>
+                  <p class="section-sub" id="simTranspSub">Ajuste seu gasto mensal em apps de transporte</p>
                 </div>
                 <span class="badge badge-ok mono" id="simTranspBadge"></span>
               </div>
 
-              <div class="form-grid form-grid-2" style="margin-bottom:14px;">
+              <div class="form-grid form-grid-2" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="simUberBase">Gasto atual em Apps (R$/mês)</label>
+                  <input type="number" id="simUberBase" class="privacy-blur-input" min="0" step="10" value="0" />
+                </div>
                 <div class="field">
                   <label for="simBusFare">Valor da passagem (R$)</label>
-                  <input type="number" id="simBusFare" class="privacy-blur-input" min="0" step="0.10" value="4.30" />
+                  <input type="number" id="simBusFare" class="privacy-blur-input" min="0" step="0.10" value="4.50" />
                 </div>
-                <div class="field">
-                  <label for="simTripsPerWeek">Viagens por semana</label>
-                  <input type="number" id="simTripsPerWeek" min="1" max="40" step="1" value="10" />
-                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:12px;">
+                <label for="simTripsPerWeek">Viagens por semana (transporte público)</label>
+                <input type="number" id="simTripsPerWeek" min="0" max="40" step="1" value="10" />
               </div>
 
               <div style="margin-bottom:14px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <label for="simUberMigrationPct" class="t-label-md c-secondary">Trocar Uber/99 por ônibus</label>
-                  <strong class="mono c-accent" id="simUberMigrationVal">75%</strong>
+                  <label for="simUberMigrationPct" class="t-label-md c-secondary">Trocar Apps por transporte público</label>
+                  <strong class="mono c-accent" id="simUberMigrationVal">70%</strong>
                 </div>
-                <input type="range" id="simUberMigrationPct" min="0" max="100" step="5" value="75" />
+                <input type="range" id="simUberMigrationPct" min="0" max="100" step="5" value="70" />
                 <div style="display:flex;justify-content:space-between;margin-top:4px;" class="t-body-sm c-muted">
-                  <span>0% (Só Uber)</span>
+                  <span>0% (Só Apps)</span>
                   <span>50%</span>
                   <span>100% (Só ônibus)</span>
                 </div>
@@ -2141,19 +2269,24 @@
               <div class="section-head">
                 <div>
                   <h2 class="section-title">Alimentação (Delivery → Marmita)</h2>
-                  <p class="section-sub" id="simFoodSub">Base Dez/2026: R$ 271,58 em Alimentação Fora / Delivery</p>
+                  <p class="section-sub" id="simFoodSub">Compare seu gasto atual com o novo teto mensal</p>
                 </div>
                 <span class="badge badge-ok mono" id="simFoodBadge"></span>
+              </div>
+
+              <div class="field" style="margin-bottom:12px;">
+                <label for="simDeliveryBase">Gasto atual em Delivery / Fora (R$/mês)</label>
+                <input type="number" id="simDeliveryBase" class="privacy-blur-input" min="0" step="10" value="0" />
               </div>
 
               <div class="form-grid form-grid-2" style="margin-bottom:14px;">
                 <div class="field">
                   <label for="simDeliveryCap">Novo limite de Delivery (R$)</label>
-                  <input type="number" id="simDeliveryCap" class="privacy-blur-input" min="0" max="1000" step="5" value="60" />
+                  <input type="number" id="simDeliveryCap" class="privacy-blur-input" min="0" max="5000" step="10" value="100" />
                 </div>
                 <div class="field">
                   <label for="simGroceryBoost">Extra para Mercado / Marmita (R$)</label>
-                  <input type="number" id="simGroceryBoost" class="privacy-blur-input" min="0" max="1000" step="5" value="80" />
+                  <input type="number" id="simGroceryBoost" class="privacy-blur-input" min="0" max="5000" step="10" value="80" />
                 </div>
               </div>
 
@@ -2162,11 +2295,11 @@
                   <label for="simExtraBoost" class="t-label-md c-secondary">Corte extra / Assinaturas (opcional)</label>
                   <strong class="mono c-accent" id="simExtraBoostVal">R$ 0,00</strong>
                 </div>
-                <input type="range" id="simExtraBoost" min="0" max="500" step="10" value="0" />
+                <input type="range" id="simExtraBoost" min="0" max="1000" step="10" value="0" />
                 <div style="display:flex;justify-content:space-between;margin-top:4px;" class="t-body-sm c-muted">
                   <span id="simExtraMinLabel">R$ 0</span>
-                  <span id="simExtraSugLabel">Corte assinaturas: R$ 148</span>
-                  <span id="simExtraMaxLabel">R$ 500</span>
+                  <span id="simExtraSugLabel">Corte extra</span>
+                  <span id="simExtraMaxLabel">R$ 1.000</span>
                 </div>
               </div>
 
@@ -2186,8 +2319,8 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
             </div>
             <div>
-              <p class="page-guide-title">Mapa de Dívidas e Parcelas de 2027</p>
-              <p class="page-guide-desc">Priorize o que vence primeiro (atrasos com juros e faturas de Dezembro), registre pagamentos e veja o alívio mês a mês até Outubro/2027.</p>
+              <p class="page-guide-title">Mapa de Dívidas e Cronograma Futuro</p>
+              <p class="page-guide-desc">Priorize o que tem juros ou vence primeiro, registre pagamentos parciais ou totais e acompanhe o alívio mês a mês das parcelas programadas.</p>
             </div>
           </div>
 
@@ -2198,7 +2331,7 @@
             <div class="section-head">
               <div>
                 <h2 class="section-title">Pagar Primeiro (Urgentes)</h2>
-                <p class="section-sub">Atrasos com juros e faturas correntes de Dezembro</p>
+                <p class="section-sub">Atrasos com juros, faturas atuais e prioridades imediatas</p>
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="btnAddDebt">+ Nova Dívida</button>
             </div>
@@ -2208,8 +2341,8 @@
           <div>
             <div class="section-head">
               <div>
-                <h2 class="section-title">Parcelas Programadas (Jan–Out/2027)</h2>
-                <p class="section-sub">Parcelas futuras do Nubank PJ (Notebook) e Nubank PF</p>
+                <h2 class="section-title">Parcelas Programadas</h2>
+                <p class="section-sub">Faturas futuras, empréstimos e parcelamentos nos próximos meses</p>
               </div>
               <span class="badge badge-accent mono" id="scheduledTotalBadge"></span>
             </div>
@@ -2219,8 +2352,8 @@
           <div class="card">
             <div class="section-head">
               <div>
-                <h2 class="section-title">Alívio Mês a Mês em 2027</h2>
-                <p class="section-sub">Soma exata das parcelas que vencem de Jan a Out/2027</p>
+                <h2 class="section-title">Alívio Mês a Mês</h2>
+                <p class="section-sub">Soma das parcelas futuras programadas nos próximos meses</p>
               </div>
               <span class="badge badge-ok mono" id="reliefHighlightBadge"></span>
             </div>
@@ -2230,11 +2363,11 @@
                 <thead>
                   <tr>
                     <th>Mês</th>
-                    <th class="num-col">Nubank PF</th>
-                    <th class="num-col">Nubank PJ</th>
+                    <th class="num-col">Cartões</th>
+                    <th class="num-col">Empréstimos</th>
                     <th class="num-col">Outras</th>
                     <th class="num-col">Total do Mês</th>
-                    <th class="num-col">Alívio vs. Jan</th>
+                    <th class="num-col">Alívio vs. 1º Mês</th>
                   </tr>
                 </thead>
                 <tbody id="scheduleTableBody"></tbody>
@@ -2253,7 +2386,7 @@
             </div>
             <div>
               <p class="page-guide-title">Lançamentos do Dia a Dia</p>
-              <p class="page-guide-desc">Anote rapidamente cada entrada (Transferência PJ ou Pix) e cada gasto. Tudo atualiza o Resumo do Mês, o Dízimo (10%) e os Limites automaticamente.</p>
+              <p class="page-guide-desc" id="txGuideDesc">Anote rapidamente cada entrada e cada gasto. Tudo atualiza o Resumo do Mês e os Limites automaticamente.</p>
             </div>
           </div>
 
@@ -2286,8 +2419,9 @@
                 <div class="field" id="txIncomeSourceWrap" hidden>
                   <label for="txIncomeSource">De onde veio?</label>
                   <select id="txIncomeSource">
+                    <option value="Salário / Pró-Labore">Salário / Pró-Labore</option>
+                    <option value="Pix / Renda Extra">Pix / Renda Extra</option>
                     <option value="Transferência PJ">Transferência PJ</option>
-                    <option value="Pix Terceiros">Pix Terceiros</option>
                     <option value="Outras Entradas">Outras Entradas</option>
                   </select>
                 </div>
@@ -2302,7 +2436,7 @@
 
                 <div class="field">
                   <label for="txDescription">Descrição</label>
-                  <input type="text" id="txDescription" placeholder="Ex: Uber trabalho, Supermercado..." required minlength="2" data-error="txDesc-err" />
+                  <input type="text" id="txDescription" placeholder="Ex: Corrida trabalho, Supermercado..." required minlength="2" data-error="txDesc-err" />
                   <span class="error-msg" id="txDesc-err">Escreva uma descrição (mínimo 2 letras).</span>
                 </div>
 
@@ -2442,7 +2576,7 @@
 
       <div class="dropzone" id="csvDropzone" tabindex="0" role="button" aria-label="Selecionar arquivo CSV">
         <div class="t-body-strong" style="margin-bottom:4px;">Arraste o CSV do banco ou toque para escolher</div>
-        <div class="t-body-sm c-muted">Compatível com Nubank, Inter, Itaú e Mercado Pago</div>
+        <div class="t-body-sm c-muted">Compatível com extratos CSV ou texto dos principais bancos digitais</div>
         <input type="file" id="csvFileInput" accept=".csv,.txt,text/csv,text/plain" hidden />
       </div>
 
@@ -2451,7 +2585,7 @@
           <label for="statementPasteArea">Ou cole o texto do extrato abaixo:</label>
           <button type="button" class="btn btn-sm" id="btnLoadSampleStatement">Carregar Exemplo com RDB</button>
         </div>
-        <textarea id="statementPasteArea" placeholder="05/01/2027,1520.00,Transferência PJ&#10;07/01/2027,-250.00,Aplicação RDB&#10;09/01/2027,180.00,Resgate RDB&#10;12/01/2027,-34.50,Uber *Trip"></textarea>
+        <textarea id="statementPasteArea" placeholder="05/01/2027,3200.00,Salário Mensal&#10;07/01/2027,-300.00,Aplicação RDB&#10;09/01/2027,150.00,Resgate RDB&#10;12/01/2027,-28.50,Corrida App"></textarea>
       </div>
 
       <div id="statementPreviewArea" hidden>
@@ -2529,7 +2663,7 @@
         <input type="hidden" id="debtEditId" />
         <div class="field">
           <label for="debtName">Nome / Credor</label>
-          <input type="text" id="debtName" placeholder="Ex: Nubank PF (Fatura)" required minlength="2" data-error="debtName-err" />
+          <input type="text" id="debtName" placeholder="Ex: Cartão de Crédito (Fatura)" required minlength="2" data-error="debtName-err" />
           <span class="error-msg" id="debtName-err">Informe o nome da dívida.</span>
         </div>
         <div class="form-grid form-grid-2">
@@ -2557,19 +2691,9 @@
           </div>
         </div>
         <div class="field" id="debtScheduleMonthWrap">
-          <label for="debtScheduleMonth">Mês no cronograma 2027 (opcional)</label>
+          <label for="debtScheduleMonth">Mês no cronograma futuro (opcional)</label>
           <select id="debtScheduleMonth">
-            <option value="">Sem vínculo ao cronograma 2027</option>
-            <option value="2027-01">Jan/2027</option>
-            <option value="2027-02">Fev/2027</option>
-            <option value="2027-03">Mar/2027</option>
-            <option value="2027-04">Abr/2027</option>
-            <option value="2027-05">Mai/2027</option>
-            <option value="2027-06">Jun/2027</option>
-            <option value="2027-07">Jul/2027</option>
-            <option value="2027-08">Ago/2027</option>
-            <option value="2027-09">Set/2027</option>
-            <option value="2027-10">Out/2027</option>
+            <option value="">Sem vínculo ao cronograma</option>
           </select>
         </div>
       </div>
@@ -2706,20 +2830,117 @@
     </form>
   </dialog>
 
-  <!-- MODAL: CONFIRMAR RESET -->
+  <!-- MODAL: ONBOARDING INICIAL (PRIMEIRO ACESSO) -->
+  <dialog id="dialogOnboarding" aria-labelledby="dlgOnboardingTitle">
+    <div class="dialog-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="brand-logo" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+            <text x="16" y="21.5" text-anchor="middle" fill="#ffffff" font-family="Mona Sans, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.5">FP</text>
+            <path d="M7 25.5H25" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="dlgOnboardingTitle" style="margin:0;font-size:17px;">Bem-vindo ao Finanças Pessoais</h2>
+          <p class="t-body-sm c-muted" style="margin:2px 0 0;">Configuração rápida do seu painel financeiro</p>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="onboardingUserName">Como você gostaria de ser chamado?</label>
+        <input type="text" id="onboardingUserName" autocomplete="name" placeholder="Ex: Maria Silva" maxlength="60" />
+        <span class="t-body-sm c-muted" style="font-size:12px;">Seu nome aparecerá no topo do Dashboard (pode ser alterado depois).</span>
+      </div>
+
+      <label class="toggle-row" for="onboardingTitheToggle">
+        <div style="min-width:0;">
+          <div class="t-body-strong" style="font-size:14px;">Ativar cálculo automático de Dízimo (10%)</div>
+          <div class="t-body-sm c-muted" style="margin-top:2px;">Calcula 10% sobre suas entradas reais e permite registrar entregas no mês.</div>
+        </div>
+        <span class="toggle-switch">
+          <input type="checkbox" role="switch" id="onboardingTitheToggle" checked />
+          <span class="toggle-track" aria-hidden="true"></span>
+        </span>
+      </label>
+
+      <div class="privacy-notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span><strong>Privacidade local:</strong> seus dados ficam salvos exclusivamente no navegador deste dispositivo (<code>localStorage</code>), sem envio para servidores externos.</span>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <div class="onboarding-actions">
+        <button type="button" class="btn btn-primary" id="btnOnboardingStartEmpty" style="width:100%;min-height:44px;font-size:14.5px;">Começar do Zero</button>
+        <button type="button" class="btn" id="btnOnboardingStartDemo" style="width:100%;min-height:42px;">Explorar com Dados Fictícios de Exemplo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: CONFIGURAÇÕES E PRIVACIDADE -->
+  <dialog id="dialogSettings" aria-labelledby="dlgSettingsTitle">
+    <form id="settingsForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="dlgSettingsTitle">Configurações</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog aria-label="Fechar modal">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="settings-section">
+          <h3 class="settings-section-title">Perfil e Preferências</h3>
+          <div class="field">
+            <label for="settingsUserName">Nome exibido no Dashboard</label>
+            <input type="text" id="settingsUserName" autocomplete="name" placeholder="Ex: Maria Silva" maxlength="60" />
+          </div>
+
+          <label class="toggle-row" for="settingsTitheToggle">
+            <div style="min-width:0;">
+              <div class="t-body-strong" style="font-size:14px;">Ativar cálculo automático de Dízimo (10%)</div>
+              <div class="t-body-sm c-muted" style="margin-top:2px;">Exibe ou oculta o módulo de Dízimo no Dashboard e em Contas &amp; Limites.</div>
+            </div>
+            <span class="toggle-switch">
+              <input type="checkbox" role="switch" id="settingsTitheToggle" />
+              <span class="toggle-track" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">Backup e Dados</h3>
+          <div class="settings-actions-grid">
+            <button type="button" class="btn" id="btnExportJson">Exportar Backup (JSON)</button>
+            <button type="button" class="btn" id="btnImportJson">Importar Backup (JSON)</button>
+            <button type="button" class="btn" id="btnLoadDemoData">Carregar Dados de Exemplo</button>
+            <button type="button" class="btn btn-risk" id="btnResetData">Limpar Todos os Dados</button>
+          </div>
+          <button type="button" class="btn" id="btnLogoutSettings" style="width:100%;">Sair da Conta</button>
+        </div>
+
+        <div class="privacy-notice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span><strong>Privacidade garantida:</strong> todas as suas informações financeiras ficam armazenadas localmente apenas no navegador deste dispositivo. Use <strong>Exportar Backup (JSON)</strong> sempre que quiser salvar uma cópia ou transferir para outro aparelho.</span>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close-dialog>Fechar</button>
+        <button type="submit" class="btn btn-primary">Salvar Preferências</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: CONFIRMAR LIMPEZA TOTAL -->
   <dialog id="dialogConfirmReset" aria-labelledby="dlgResetTitle">
     <div class="dialog-head">
-      <h2 id="dlgResetTitle">Resetar para Dados Iniciais?</h2>
+      <h2 id="dlgResetTitle">Limpar Todos os Dados?</h2>
       <button type="button" class="btn btn-icon" data-close-dialog aria-label="Fechar modal">✕</button>
     </div>
     <div class="dialog-body">
       <p class="t-body-md c-secondary" style="margin:0;">
-        Isso restaurará o cenário inicial de <strong>Dezembro/2026</strong> (entradas, saídas, dívidas, contas fixas e limites sugeridos). Alterações não exportadas serão substituídas.
+        Isso apagará todos os lançamentos, dívidas, contas fixas, limites e registros de dízimo salvos neste navegador, deixando o aplicativo <strong>totalmente zerado</strong>. Exporte um backup em JSON antes se quiser guardar seus dados.
       </p>
     </div>
     <div class="dialog-foot">
       <button type="button" class="btn" data-close-dialog>Cancelar</button>
-      <button type="button" class="btn btn-risk-solid" id="btnConfirmResetAction">Sim, Resetar Dados</button>
+      <button type="button" class="btn btn-risk-solid" id="btnConfirmResetAction">Sim, Limpar Tudo</button>
     </div>
   </dialog>
 
@@ -2730,7 +2951,7 @@
     (() => {
       'use strict';
 
-      const STORAGE_KEY = 'modo_resgate_financas_v1';
+      const STORAGE_KEY = 'financas_pessoais_wl_v1';
       const AUTH_KEY = 'financas_pessoais_auth_v1';
 
       const EXPENSE_CATEGORIES = [
@@ -2741,13 +2962,13 @@
         'Pix para Pessoas',
         'Alimentação Fora / Delivery',
         'Banco / Fatura / Débito',
-        'Cuidados Pessoais (Barbearia)',
-        'Transporte Público (Redemob)',
+        'Cuidados Pessoais / Saúde',
+        'Transporte Público',
         'Dízimo (10%)',
         'Outros Gastos'
       ];
 
-      const INCOME_SOURCES = ['Transferência PJ', 'Pix Terceiros', 'Outras Entradas'];
+      const INCOME_SOURCES = ['Salário / Pró-Labore', 'Pix / Renda Extra', 'Transferência PJ', 'Outras Entradas'];
       const RDB_CATEGORIES = ['Aplicação RDB', 'Resgate RDB'];
 
       const CATEGORY_COLORS = {
@@ -2758,8 +2979,8 @@
         'Pix para Pessoas': '#64748b',
         'Alimentação Fora / Delivery': '#f59e0b',
         'Banco / Fatura / Débito': '#3b82f6',
-        'Cuidados Pessoais (Barbearia)': '#14b8a6',
-        'Transporte Público (Redemob)': '#10b981',
+        'Cuidados Pessoais / Saúde': '#14b8a6',
+        'Transporte Público': '#10b981',
         'Dízimo (10%)': '#0f766e',
         'Outros Gastos': '#94a3b8'
       };
@@ -2769,18 +2990,36 @@
         'Alimentação Fora / Delivery'
       ]);
 
-      const SCHEDULE_MONTHS_2027 = [
-        { key: '2027-01', label: 'Jan/2027', short: 'Jan' },
-        { key: '2027-02', label: 'Fev/2027', short: 'Fev' },
-        { key: '2027-03', label: 'Mar/2027', short: 'Mar' },
-        { key: '2027-04', label: 'Abr/2027', short: 'Abr' },
-        { key: '2027-05', label: 'Mai/2027', short: 'Mai' },
-        { key: '2027-06', label: 'Jun/2027', short: 'Jun' },
-        { key: '2027-07', label: 'Jul/2027', short: 'Jul' },
-        { key: '2027-08', label: 'Ago/2027', short: 'Ago' },
-        { key: '2027-09', label: 'Set/2027', short: 'Set' },
-        { key: '2027-10', label: 'Out/2027', short: 'Out' }
-      ];
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getCurrentMonthKey() {
+        return getTodayISO().slice(0, 7);
+      }
+
+      function addMonthsKey(ym, offset) {
+        const [yStr, mStr] = (ym || getCurrentMonthKey()).split('-');
+        const d = new Date(parseInt(yStr, 10), parseInt(mStr, 10) - 1 + offset, 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      function getUpcomingScheduleMonths(count = 10) {
+        const start = addMonthsKey(getCurrentMonthKey(), 1);
+        const shorts = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          const key = addMonthsKey(start, i);
+          const [y, m] = key.split('-');
+          const s = shorts[parseInt(m, 10) - 1] || m;
+          out.push({ key, label: `${s}/${y}`, short: s });
+        }
+        return out;
+      }
 
       // =====================================================
       // AUTH (LOGIN + CADASTRO POR NOME E TELEFONE)
@@ -2818,7 +3057,7 @@
       }
 
       async function hashSecret(secret) {
-        const text = `fp_salt_2026_${String(secret || '')}`;
+        const text = `fp_salt_wl_${String(secret || '')}`;
         if (window.crypto && crypto.subtle) {
           const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
           return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -2848,26 +3087,52 @@
         box.hidden = false;
       }
 
+      function getDisplayUserName() {
+        const fromProfile = (state && state.profileName || '').trim();
+        if (fromProfile) return fromProfile;
+        const fromSession = (authState.session && authState.session.name || '').trim();
+        return fromSession;
+      }
+
+      function syncHeaderSubtitle(timeStr = '') {
+        const statusEl = document.getElementById('saveStatusText');
+        if (!statusEl) return;
+        const full = getDisplayUserName();
+        const firstName = full ? full.split(/\s+/)[0] : '';
+        if (timeStr) {
+          statusEl.textContent = firstName ? `${firstName} · Salvo ${timeStr}` : `Salvo · ${timeStr}`;
+        } else {
+          statusEl.textContent = firstName ? `Olá, ${firstName} · Salvo localmente` : 'Salvo localmente no aparelho';
+        }
+      }
+
+      function openOnboardingModal() {
+        const inp = document.getElementById('onboardingUserName');
+        const toggle = document.getElementById('onboardingTitheToggle');
+        inp.value = getDisplayUserName();
+        toggle.checked = state.titheEnabled !== false;
+        openDialog('dialogOnboarding');
+        setTimeout(() => inp.focus(), 60);
+      }
+
       function updateAuthView() {
         const loggedIn = Boolean(authState.session);
         document.getElementById('authScreen').hidden = loggedIn;
         document.getElementById('appShell').hidden = !loggedIn;
 
         if (loggedIn) {
-          const firstName = (authState.session.name || '').trim().split(/\s+/)[0];
-          const statusEl = document.getElementById('saveStatusText');
-          if (statusEl) {
-            statusEl.textContent = firstName ? `Olá, ${firstName} · Salvo no aparelho` : 'Salvo automaticamente';
-          }
+          syncHeaderSubtitle();
           renderAll();
+          if (!state.onboardingCompleted) {
+            openOnboardingModal();
+          }
         } else {
-          // If no user registered yet, open Register tab by default for frictionless onboarding
           setAuthMode(authState.users.length === 0 ? 'register' : 'login');
         }
       }
 
       // =====================================================
-      // ICONS & INITIAL DATA
+      // ICONS & WHITE-LABEL INITIAL / DEMO STATE
       // =====================================================
       function getCategorySvg(cat, type) {
         if (type === 'income') {
@@ -2903,116 +3168,135 @@
         return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
       }
 
-      function createInitialState() {
+      function createEmptyState(profileName = '', titheEnabled = true) {
         return {
-          version: 2,
-          activeMonth: '2026-12',
-          capCompareMode: 'selected',
+          version: 3,
+          profileName: String(profileName || '').trim(),
+          titheEnabled: Boolean(titheEnabled),
+          onboardingCompleted: false,
+          isDemoData: false,
+          activeMonth: getCurrentMonthKey(),
           privacyMode: false,
           titheRecords: [],
+          transactions: [],
+          debts: [],
+          fixedBills: [],
+          spendingCaps: [],
+          simulator: {
+            uberBase: 0,
+            busFare: 4.50,
+            tripsPerWeek: 10,
+            uberMigrationPct: 70,
+            deliveryBase: 0,
+            deliveryCap: 100.00,
+            groceryBoost: 80.00,
+            extraBoost: 0,
+            appliedPlan: null
+          }
+        };
+      }
+
+      function createDemoState(profileName = '', titheEnabled = true) {
+        const ym = getCurrentMonthKey();
+        const future = getUpcomingScheduleMonths(6);
+        const base = createEmptyState(profileName, titheEnabled);
+        return {
+          ...base,
+          onboardingCompleted: true,
+          isDemoData: true,
+          activeMonth: ym,
           transactions: [
-            { id: 'tx-in-1', date: '2026-12-05', type: 'income', category: 'Transferência PJ', description: 'Transferência PJ — Pró-labore Dezembro', amount: 1470.00 },
-            { id: 'tx-in-2', date: '2026-12-12', type: 'income', category: 'Pix Terceiros', description: 'Pix de terceiros — Recebimentos Dezembro', amount: 1450.00 },
-            { id: 'tx-ex-1', date: '2026-12-10', type: 'expense', category: 'Moradia / Aluguel', description: 'Aluguel residencial (Dezembro/2026)', amount: 900.00 },
-            { id: 'tx-ex-2', date: '2026-12-14', type: 'expense', category: 'Mercado / Mercearia', description: 'Compras Mercado e Mercearia (Dez)', amount: 548.83 },
-            { id: 'tx-ex-3', date: '2026-12-20', type: 'expense', category: 'Transporte por App (Uber/99)', description: 'Uber / 99 — 35 corridas no mês', amount: 525.59 },
-            { id: 'tx-ex-4', date: '2026-12-15', type: 'expense', category: 'Assinaturas / Digital / Serviços', description: 'Assinaturas, apps e serviços digitais', amount: 318.21 },
-            { id: 'tx-ex-5', date: '2026-12-18', type: 'expense', category: 'Pix para Pessoas', description: 'Transferências Pix para pessoas', amount: 293.66 },
-            { id: 'tx-ex-6', date: '2026-12-22', type: 'expense', category: 'Alimentação Fora / Delivery', description: 'Delivery e alimentação fora de casa', amount: 271.58 },
-            { id: 'tx-ex-7', date: '2026-12-16', type: 'expense', category: 'Banco / Fatura / Débito', description: 'Banco, fatura e débitos', amount: 217.58 },
-            { id: 'tx-ex-8', date: '2026-12-19', type: 'expense', category: 'Cuidados Pessoais (Barbearia)', description: 'Barbearia — cuidados pessoais', amount: 50.00 },
-            { id: 'tx-ex-9', date: '2026-12-08', type: 'expense', category: 'Transporte Público (Redemob)', description: 'Recarga Transporte Público (Redemob)', amount: 35.00 }
+            { id: 'demo-in-1', date: `${ym}-05`, type: 'income', category: 'Salário / Pró-Labore', description: 'Salário mensal (Exemplo)', amount: 4200.00 },
+            { id: 'demo-in-2', date: `${ym}-12`, type: 'income', category: 'Pix / Renda Extra', description: 'Serviço extra / Freelance (Exemplo)', amount: 800.00 },
+            { id: 'demo-ex-1', date: `${ym}-06`, type: 'expense', category: 'Moradia / Aluguel', description: 'Aluguel e condomínio', amount: 1450.00 },
+            { id: 'demo-ex-2', date: `${ym}-10`, type: 'expense', category: 'Mercado / Mercearia', description: 'Compras mensais de supermercado', amount: 790.00 },
+            { id: 'demo-ex-3', date: `${ym}-15`, type: 'expense', category: 'Transporte por App (Uber/99)', description: 'Corridas por aplicativo no mês', amount: 440.00 },
+            { id: 'demo-ex-4', date: `${ym}-18`, type: 'expense', category: 'Alimentação Fora / Delivery', description: 'Pedidos de delivery e restaurantes', amount: 360.00 },
+            { id: 'demo-ex-5', date: `${ym}-14`, type: 'expense', category: 'Banco / Fatura / Débito', description: 'Parcela cartão e tarifas', amount: 260.00 },
+            { id: 'demo-ex-6', date: `${ym}-11`, type: 'expense', category: 'Assinaturas / Digital / Serviços', description: 'Streaming, internet e aplicativos', amount: 219.90 },
+            { id: 'demo-ex-7', date: `${ym}-16`, type: 'expense', category: 'Pix para Pessoas', description: 'Transferências diversas', amount: 180.00 },
+            { id: 'demo-ex-8', date: `${ym}-19`, type: 'expense', category: 'Cuidados Pessoais / Saúde', description: 'Farmácia e cuidados pessoais', amount: 120.00 },
+            { id: 'demo-ex-9', date: `${ym}-08`, type: 'expense', category: 'Transporte Público', description: 'Recarga cartão de transporte', amount: 95.00 },
+            { id: 'demo-rdb-1', date: `${ym}-07`, type: 'rdb', category: 'Aplicação RDB', description: 'Reserva automática RDB', amount: 300.00 }
           ],
           debts: [
             {
-              id: 'debt-mp',
-              name: 'Mercado Pago (Em atraso)',
+              id: 'demo-debt-1',
+              name: 'Cartão Banco A (Fatura em atraso)',
               priority: 'urgent',
               tag: 'URGÊNCIA ALTA - COM JUROS',
-              group: 'other',
-              originalAmount: 519.02,
-              paidAmount: 0,
-              installments: [],
-              payments: []
-            },
-            {
-              id: 'debt-nupf-dez',
-              name: 'Nubank PF (Fatura atual)',
-              priority: 'urgent',
-              tag: 'URGÊNCIA ALTA - DEZ',
               group: 'pf',
-              originalAmount: 489.00,
+              originalAmount: 740.00,
               paidAmount: 0,
               installments: [],
               payments: []
             },
             {
-              id: 'debt-nupj-dez',
-              name: 'Nubank PJ (Empréstimo Notebook - Parcela Dez)',
+              id: 'demo-debt-2',
+              name: 'Cartão Banco B (Fatura atual)',
               priority: 'urgent',
-              tag: 'URGÊNCIA ALTA - DEZ',
-              group: 'pj',
-              originalAmount: 189.00,
+              tag: 'URGÊNCIA ALTA - MÊS ATUAL',
+              group: 'pf',
+              originalAmount: 520.00,
               paidAmount: 0,
               installments: [],
               payments: []
             },
             {
-              id: 'debt-nupj-fut',
-              name: 'Nubank PJ (Empréstimo Notebook - Jan e Fev/2027)',
+              id: 'demo-debt-3',
+              name: 'Empréstimo Pessoal (3 parcelas)',
               priority: 'scheduled',
-              tag: 'PROGRAMADA · 2x R$ 174,00',
+              tag: 'PROGRAMADA · 3x R$ 240,00',
               group: 'pj',
-              originalAmount: 348.00,
+              originalAmount: 720.00,
               paidAmount: 0,
               installments: [
-                { month: '2027-01', amount: 174.00, paid: 0 },
-                { month: '2027-02', amount: 174.00, paid: 0 }
+                { month: future[0].key, amount: 240.00, paid: 0 },
+                { month: future[1].key, amount: 240.00, paid: 0 },
+                { month: future[2].key, amount: 240.00, paid: 0 }
               ],
               payments: []
             },
             {
-              id: 'debt-nupf-fut',
-              name: 'Nubank PF (Faturas Futuras Jan–Out/2027)',
+              id: 'demo-debt-4',
+              name: 'Parcelamentos no Cartão (6 meses)',
               priority: 'scheduled',
-              tag: 'PROGRAMADA · 10 MESES',
+              tag: 'PROGRAMADA · 6 MESES',
               group: 'pf',
-              originalAmount: 1731.00,
+              originalAmount: 1320.00,
               paidAmount: 0,
               installments: [
-                { month: '2027-01', amount: 318.00, paid: 0 },
-                { month: '2027-02', amount: 227.00, paid: 0 },
-                { month: '2027-03', amount: 227.00, paid: 0 },
-                { month: '2027-04', amount: 167.00, paid: 0 },
-                { month: '2027-05', amount: 167.00, paid: 0 },
-                { month: '2027-06', amount: 125.00, paid: 0 },
-                { month: '2027-07', amount: 125.00, paid: 0 },
-                { month: '2027-08', amount: 125.00, paid: 0 },
-                { month: '2027-09', amount: 125.00, paid: 0 },
-                { month: '2027-10', amount: 125.00, paid: 0 }
+                { month: future[0].key, amount: 320.00, paid: 0 },
+                { month: future[1].key, amount: 260.00, paid: 0 },
+                { month: future[2].key, amount: 220.00, paid: 0 },
+                { month: future[3].key, amount: 200.00, paid: 0 },
+                { month: future[4].key, amount: 160.00, paid: 0 },
+                { month: future[5].key, amount: 160.00, paid: 0 }
               ],
               payments: []
             }
           ],
           fixedBills: [
-            { id: 'bill-1', name: 'Aluguel / Moradia', category: 'Moradia / Aluguel', amount: 900.00, dueDay: 10, status: 'paid' },
-            { id: 'bill-2', name: 'Mercado Base (Compras do Mês)', category: 'Mercado / Mercearia', amount: 550.00, dueDay: 5, status: 'pending' },
-            { id: 'bill-3', name: 'Transporte Público (Redemob)', category: 'Transporte Público (Redemob)', amount: 130.00, dueDay: 5, status: 'pending' },
-            { id: 'bill-4', name: 'Assinaturas Essenciais (Modo Resgate)', category: 'Assinaturas / Digital / Serviços', amount: 170.00, dueDay: 15, status: 'pending' }
+            { id: 'demo-bill-1', name: 'Aluguel e Condomínio', category: 'Moradia / Aluguel', amount: 1450.00, dueDay: 10, status: 'paid' },
+            { id: 'demo-bill-2', name: 'Supermercado Base', category: 'Mercado / Mercearia', amount: 800.00, dueDay: 5, status: 'pending' },
+            { id: 'demo-bill-3', name: 'Transporte Público', category: 'Transporte Público', amount: 160.00, dueDay: 5, status: 'pending' },
+            { id: 'demo-bill-4', name: 'Internet e Assinaturas', category: 'Assinaturas / Digital / Serviços', amount: 150.00, dueDay: 15, status: 'pending' }
           ],
           spendingCaps: [
-            { id: 'cap-1', category: 'Transporte por App (Uber/99)', limit: 150.00, label: 'Limite' },
-            { id: 'cap-2', category: 'Transporte Público (Redemob)', limit: 130.00, label: 'Orçamento' },
-            { id: 'cap-3', category: 'Alimentação Fora / Delivery', limit: 60.00, label: 'Limite' },
-            { id: 'cap-4', category: 'Assinaturas / Digital / Serviços', limit: 170.00, label: 'Limite' }
+            { id: 'demo-cap-1', category: 'Transporte por App (Uber/99)', limit: 180.00, label: 'Limite' },
+            { id: 'demo-cap-2', category: 'Alimentação Fora / Delivery', limit: 120.00, label: 'Limite' },
+            { id: 'demo-cap-3', category: 'Assinaturas / Digital / Serviços', limit: 150.00, label: 'Limite' },
+            { id: 'demo-cap-4', category: 'Transporte Público', limit: 160.00, label: 'Orçamento' }
           ],
           simulator: {
-            busFare: 4.30,
+            uberBase: 440.00,
+            busFare: 4.50,
             tripsPerWeek: 10,
-            uberMigrationPct: 75,
-            deliveryCap: 60.00,
+            uberMigrationPct: 70,
+            deliveryBase: 360.00,
+            deliveryCap: 120.00,
             groceryBoost: 80.00,
-            extraBoost: 0,
+            extraBoost: 70.00,
             appliedPlan: null
           }
         };
@@ -3021,20 +3305,24 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createInitialState();
+          if (!raw) return createEmptyState('', true);
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.transactions) || !Array.isArray(parsed.debts)) {
-            return createInitialState();
+            return createEmptyState('', true);
           }
-          const base = createInitialState();
+          const base = createEmptyState(parsed.profileName || '', parsed.titheEnabled !== false);
           return {
             ...base,
             ...parsed,
+            onboardingCompleted: parsed.onboardingCompleted !== false,
+            titheEnabled: parsed.titheEnabled !== false,
             titheRecords: Array.isArray(parsed.titheRecords) ? parsed.titheRecords : [],
+            fixedBills: Array.isArray(parsed.fixedBills) ? parsed.fixedBills : [],
+            spendingCaps: Array.isArray(parsed.spendingCaps) ? parsed.spendingCaps : [],
             simulator: { ...base.simulator, ...(parsed.simulator || {}) }
           };
         } catch {
-          return createInitialState();
+          return createEmptyState('', true);
         }
       }
 
@@ -3050,8 +3338,7 @@
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
-            const firstName = authState.session?.name ? `${authState.session.name.trim().split(/\s+/)[0]} · ` : '';
-            document.getElementById('saveStatusText').textContent = `${firstName}Salvo · ${hh}:${mm}`;
+            syncHeaderSubtitle(`${hh}:${mm}`);
           }
         } catch {
           showToast('Não foi possível salvar no navegador.', 'risk');
@@ -3133,7 +3420,8 @@
       }
 
       function getAvailableMonths() {
-        const set = new Set(['2026-12', '2027-01']);
+        const cur = getCurrentMonthKey();
+        const set = new Set([cur]);
         state.transactions.forEach(t => {
           if (t.date && t.date.length >= 7) set.add(t.date.slice(0, 7));
         });
@@ -3142,7 +3430,7 @@
 
       function getMonthMetrics(monthKey) {
         const txs = state.transactions.filter(t => monthKey === 'all' || (t.date && t.date.startsWith(monthKey)));
-        let realIncome = 0, pjIncome = 0, pixIncome = 0, realExpenses = 0;
+        let realIncome = 0, primaryIncome = 0, extraIncome = 0, realExpenses = 0;
         let rdbApplied = 0, rdbRedeemed = 0, rdbCount = 0;
         const byCategory = {};
 
@@ -3156,8 +3444,8 @@
           }
           if (t.type === 'income') {
             realIncome = round2(realIncome + amt);
-            if (t.category === 'Transferência PJ') pjIncome = round2(pjIncome + amt);
-            else if (t.category === 'Pix Terceiros') pixIncome = round2(pixIncome + amt);
+            if (/Sal[aá]rio|Pr[oó]-Labore|Transfer[êe]ncia PJ/i.test(t.category || '')) primaryIncome = round2(primaryIncome + amt);
+            else extraIncome = round2(extraIncome + amt);
           } else if (t.type === 'expense') {
             realExpenses = round2(realExpenses + amt);
             byCategory[t.category] = round2((byCategory[t.category] || 0) + amt);
@@ -3165,18 +3453,18 @@
         }
 
         const titheDue = round2(realIncome * 0.10);
-        const tithePj = round2(pjIncome * 0.10);
-        const tithePix = round2(pixIncome * 0.10);
+        const tithePrimary = round2(primaryIncome * 0.10);
+        const titheExtra = round2(extraIncome * 0.10);
         const titheEntries = (state.titheRecords || []).filter(r => monthKey === 'all' || r.month === monthKey);
         const tithePaid = titheEntries.reduce((s, r) => round2(s + (Number(r.amount) || 0)), 0);
         const titheRemaining = round2(Math.max(0, titheDue - tithePaid));
         const tithePct = titheDue > 0 ? Math.min(100, (tithePaid / titheDue) * 100) : (tithePaid > 0 ? 100 : 0);
 
         return {
-          txs, realIncome, pjIncome, pixIncome, realExpenses,
+          txs, realIncome, primaryIncome, extraIncome, realExpenses,
           realBalance: round2(realIncome - realExpenses),
           byCategory, rdbApplied, rdbRedeemed, rdbNet: round2(rdbApplied - rdbRedeemed), rdbCount,
-          titheDue, tithePj, tithePix, titheEntries, tithePaid, titheRemaining, tithePct
+          titheDue, tithePrimary, titheExtra, titheEntries, tithePaid, titheRemaining, tithePct
         };
       }
 
@@ -3202,7 +3490,7 @@
 
         return {
           originalTotal, paidTotal, remainingTotal, urgentRemaining, urgentOriginal, scheduledRemaining, urgentCount,
-          progressPct: originalTotal > 0 ? Math.min(100, (paidTotal / originalTotal) * 100) : 100,
+          progressPct: originalTotal > 0 ? Math.min(100, (paidTotal / originalTotal) * 100) : 0,
           urgentSharePct: originalTotal > 0 ? Math.min(100, (urgentOriginal / originalTotal) * 100) : 0
         };
       }
@@ -3228,8 +3516,10 @@
         document.getElementById('badgeUrgentDebts').textContent = String(debts.urgentCount);
         document.getElementById('badgeTxCount').textContent = String(state.transactions.length);
 
-        const compareMonth = state.capCompareMode === '2026-12' ? '2026-12' : state.activeMonth;
-        const m = getMonthMetrics(compareMonth);
+        const navSubDash = document.getElementById('navSubDashboard');
+        if (navSubDash) navSubDash.textContent = state.titheEnabled ? 'Resumo e dízimo' : 'Resumo do mês';
+
+        const m = getMonthMetrics(state.activeMonth);
         let burst = 0;
         for (const cap of state.spendingCaps) {
           const spent = m.byCategory[cap.category] || 0;
@@ -3297,7 +3587,17 @@
         if (dlg && dlg.open) dlg.close();
       }
       document.querySelectorAll('dialog').forEach(dlg => {
-        dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDialog(dlg); });
+        dlg.addEventListener('click', (e) => {
+          if (e.target === dlg) {
+            if (dlg.id === 'dialogOnboarding' && !state.onboardingCompleted) return;
+            closeDialog(dlg);
+          }
+        });
+        dlg.addEventListener('cancel', (e) => {
+          if (dlg.id === 'dialogOnboarding' && !state.onboardingCompleted) {
+            e.preventDefault();
+          }
+        });
         dlg.querySelectorAll('[data-close-dialog]').forEach(btn => btn.addEventListener('click', () => closeDialog(dlg)));
       });
 
@@ -3324,7 +3624,7 @@
       function renderMonthControls() {
         const months = getAvailableMonths();
         if (!months.includes(state.activeMonth) && state.activeMonth !== 'all') {
-          state.activeMonth = months[0] || '2026-12';
+          state.activeMonth = months[0] || getCurrentMonthKey();
         }
 
         const chipsRow = document.getElementById('monthChipsRow');
@@ -3359,7 +3659,67 @@
         const debts = getDebtTotals();
         const mLabel = monthLabel(state.activeMonth);
         const isDeficit = metrics.realBalance < 0;
-        const userLabel = authState.session?.name ? authState.session.name.toUpperCase() : 'FINANÇAS PESSOAIS';
+        const displayName = getDisplayUserName();
+        const userLabel = displayName ? displayName.toUpperCase() : 'FINANÇAS PESSOAIS';
+        const titheOn = state.titheEnabled !== false;
+
+        // Demo mode banner
+        const demoBanner = document.getElementById('demoModeBanner');
+        if (state.isDemoData) {
+          demoBanner.hidden = false;
+          demoBanner.innerHTML = `
+            <div class="glass-alert is-info">
+              <div class="glass-alert-body">
+                <p class="glass-alert-title">Modo Demonstração ativo (dados fictícios)</p>
+                <p class="glass-alert-desc">Você está explorando números de exemplo. Quando quiser registrar sua vida financeira real, limpe os dados em 1 clique.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnExitDemoMode">Começar do Zero</button>
+            </div>
+          `;
+          document.getElementById('btnExitDemoMode').addEventListener('click', () => {
+            const keepName = state.profileName;
+            const keepTithe = state.titheEnabled;
+            const keepPrivacy = state.privacyMode;
+            state = createEmptyState(keepName, keepTithe);
+            state.onboardingCompleted = true;
+            state.privacyMode = keepPrivacy;
+            saveState();
+            renderAll();
+            showToast('Dados de exemplo limpos! Pronto para seus lançamentos.');
+          });
+        } else {
+          demoBanner.hidden = true;
+          demoBanner.innerHTML = '';
+        }
+
+        // Dynamic guide descriptions based on tithe toggle
+        const dashGuide = document.getElementById('dashGuideDesc');
+        if (dashGuide) {
+          dashGuide.innerHTML = titheOn
+            ? 'Veja quanto entrou, quanto saiu, o cálculo automático do <strong>Dízimo (10%)</strong>, os maiores ralos e seu progresso nas dívidas.'
+            : 'Veja quanto entrou, quanto saiu, os maiores ralos do mês e seu progresso para quitar dívidas.';
+        }
+        const txGuide = document.getElementById('txGuideDesc');
+        if (txGuide) {
+          txGuide.textContent = titheOn
+            ? 'Anote rapidamente cada entrada e cada gasto. Tudo atualiza o Resumo do Mês, o Dízimo (10%) e os Limites automaticamente.'
+            : 'Anote rapidamente cada entrada e cada gasto. Tudo atualiza o Resumo do Mês e os Limites automaticamente.';
+        }
+
+        // Toggle Dízimo visibility on quick actions & goal grid
+        const qaTithe = document.getElementById('qaTithe');
+        const qaGrid = document.getElementById('quickActionsGrid');
+        if (qaTithe) qaTithe.hidden = !titheOn;
+        if (qaGrid) qaGrid.classList.toggle('cols-3', !titheOn);
+
+        const titheCardEl = document.getElementById('titheCard');
+        const goalsGridEl = document.getElementById('goalsGrid');
+        if (titheCardEl) titheCardEl.hidden = !titheOn;
+        if (goalsGridEl) goalsGridEl.classList.toggle('single-col', !titheOn);
+
+        const balanceStatusText = metrics.realIncome === 0 && metrics.realExpenses === 0
+          ? 'adicione seus lançamentos'
+          : isDeficit ? 'faltou no mês' : 'sobrou no mês';
 
         document.getElementById('heroBalanceCard').innerHTML = `
           <div class="hero-top">
@@ -3367,8 +3727,8 @@
             <span class="hero-glass-tag">${escapeHtml(mLabel)}</span>
           </div>
           <div class="hero-main">
-            <span class="t-body-sm" style="opacity:0.92;">Saldo real do mês (${isDeficit ? 'faltou no mês' : 'sobrou no mês'})</span>
-            <div class="money-xl">${isDeficit ? '−' : '+'}${fmtBRL(Math.abs(metrics.realBalance))}</div>
+            <span class="t-body-sm" style="opacity:0.92;">Saldo real do mês (${balanceStatusText})</span>
+            <div class="money-xl">${isDeficit ? '−' : metrics.realBalance > 0 ? '+' : ''}${fmtBRL(Math.abs(metrics.realBalance))}</div>
           </div>
           <div class="hero-foot">
             <span>ENTROU ${fmtBRL(metrics.realIncome)}</span>
@@ -3383,7 +3743,7 @@
               <span class="badge badge-ok">Real</span>
             </div>
             <div class="money-lg c-ok">${fmtBRL(metrics.realIncome)}</div>
-            <div class="stat-meta">PJ ${fmtBRL(metrics.pjIncome)} · Pix ${fmtBRL(metrics.pixIncome)}</div>
+            <div class="stat-meta">${metrics.realIncome > 0 ? `Principal ${fmtBRL(metrics.primaryIncome)} · Extra ${fmtBRL(metrics.extraIncome)}` : 'Sem entradas no mês'}</div>
           </article>
 
           <article class="stat-card">
@@ -3392,7 +3752,7 @@
               <span class="badge badge-neutral">Sem RDB</span>
             </div>
             <div class="money-lg c-primary">${fmtBRL(metrics.realExpenses)}</div>
-            <div class="stat-meta">${Object.keys(metrics.byCategory).length} categorias</div>
+            <div class="stat-meta">${Object.keys(metrics.byCategory).length} categoria(s)</div>
           </article>
 
           <article class="stat-card">
@@ -3401,7 +3761,7 @@
               <span class="badge badge-accent">Restante</span>
             </div>
             <div class="money-lg c-primary">${fmtBRL(debts.remainingTotal)}</div>
-            <div class="stat-meta">2027: ${fmtBRL(debts.scheduledRemaining)}</div>
+            <div class="stat-meta">Futuras: ${fmtBRL(debts.scheduledRemaining)}</div>
           </article>
 
           <article class="stat-card" style="border-color:rgba(239,68,68,0.28);">
@@ -3409,74 +3769,79 @@
               <span class="stat-label">Pagar Primeiro</span>
               <span class="badge badge-risk">Urgente</span>
             </div>
-            <div class="money-lg c-risk">${fmtBRL(debts.urgentRemaining)}</div>
+            <div class="money-lg ${debts.urgentRemaining > 0 ? 'c-risk' : 'c-ok'}">${fmtBRL(debts.urgentRemaining)}</div>
             <div class="stat-meta">${debts.urgentCount} urgente(s)</div>
           </article>
         `;
 
-        const titheDone = metrics.titheDue > 0 && metrics.titheRemaining <= 0;
-        const tithePartial = metrics.tithePaid > 0 && metrics.titheRemaining > 0;
-        const titheStatusBadge = metrics.titheDue <= 0
-          ? '<span class="badge badge-neutral">Sem entradas</span>'
-          : titheDone
-            ? '<span class="badge badge-ok">Entregue ✓</span>'
-            : tithePartial
-              ? '<span class="badge badge-warn">Parcial</span>'
-              : '<span class="badge badge-teal">Pendente</span>';
+        if (titheOn) {
+          const titheDone = metrics.titheDue > 0 && metrics.titheRemaining <= 0;
+          const tithePartial = metrics.tithePaid > 0 && metrics.titheRemaining > 0;
+          const titheStatusBadge = metrics.titheDue <= 0
+            ? '<span class="badge badge-neutral">Sem entradas</span>'
+            : titheDone
+              ? '<span class="badge badge-ok">Entregue ✓</span>'
+              : tithePartial
+                ? '<span class="badge badge-warn">Parcial</span>'
+                : '<span class="badge badge-teal">Pendente</span>';
 
-        const titheHistoryHtml = metrics.titheEntries.length
-          ? `<div class="tithe-history">
-              ${metrics.titheEntries.map(entry => `
-                <div class="tithe-hist-row">
-                  <span><strong class="mono c-teal">${fmtBRL(entry.amount)}</strong> · ${fmtDateBR(entry.date)}${entry.note ? ` · ${escapeHtml(entry.note)}` : ''}</span>
-                  <button type="button" class="btn btn-sm btn-risk" style="min-height:28px;padding:0 9px;font-size:11.5px;" data-del-tithe="${entry.id}">Remover</button>
+          const titheHistoryHtml = metrics.titheEntries.length
+            ? `<div class="tithe-history">
+                ${metrics.titheEntries.map(entry => `
+                  <div class="tithe-hist-row">
+                    <span><strong class="mono c-teal">${fmtBRL(entry.amount)}</strong> · ${fmtDateBR(entry.date)}${entry.note ? ` · ${escapeHtml(entry.note)}` : ''}</span>
+                    <button type="button" class="btn btn-sm btn-risk" style="min-height:28px;padding:0 9px;font-size:11.5px;" data-del-tithe="${entry.id}">Remover</button>
+                  </div>
+                `).join('')}
+              </div>`
+            : '';
+
+          titheCardEl.innerHTML = `
+            <div class="goal-head">
+              <div class="goal-head-left">
+                <div class="icon-glass is-teal" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                 </div>
-              `).join('')}
-            </div>`
-          : '';
-
-        document.getElementById('titheCard').innerHTML = `
-          <div class="goal-head">
-            <div class="goal-head-left">
-              <div class="icon-glass is-teal" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <div style="min-width:0;">
+                  <h2 class="section-title">Dízimo (10% das Entradas)</h2>
+                  <p class="section-sub mono">Base: ${fmtBRL(metrics.realIncome)} (Principal ${fmtBRL(metrics.tithePrimary)} · Extra ${fmtBRL(metrics.titheExtra)})</p>
+                </div>
               </div>
-              <div style="min-width:0;">
-                <h2 class="section-title">Dízimo (10% das Entradas)</h2>
-                <p class="section-sub mono">Base: ${fmtBRL(metrics.realIncome)} (PJ ${fmtBRL(metrics.tithePj)} · Pix ${fmtBRL(metrics.tithePix)})</p>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${titheStatusBadge}
+                <button type="button" class="btn btn-teal btn-sm" id="btnOpenTitheModal">Registrar Entrega</button>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              ${titheStatusBadge}
-              <button type="button" class="btn btn-teal btn-sm" id="btnOpenTitheModal">Registrar Entrega</button>
+
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div class="money-lg c-teal">${fmtBRL(metrics.titheDue)} <span class="t-body-sm c-muted" style="font-weight:500;">(10%)</span></div>
+              <span class="mono t-body-sm ${titheDone ? 'c-ok' : 'c-secondary'}">${metrics.titheDue <= 0 ? 'Aguardando entradas' : titheDone ? '100% devolvido' : `Falta: ${fmtBRL(metrics.titheRemaining)}`}</span>
             </div>
-          </div>
 
-          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div class="money-lg c-teal">${fmtBRL(metrics.titheDue)} <span class="t-body-sm c-muted" style="font-weight:500;">(10%)</span></div>
-            <span class="mono t-body-sm ${titheDone ? 'c-ok' : 'c-secondary'}">${titheDone ? '100% devolvido' : `Falta: ${fmtBRL(metrics.titheRemaining)}`}</span>
-          </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="${metrics.tithePct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de entrega do dízimo">
+              <div class="progress-fill ${titheDone ? 'fill-ok' : 'fill-teal'}" style="width:${metrics.tithePct}%"></div>
+            </div>
 
-          <div class="progress-bar" role="progressbar" aria-valuenow="${metrics.tithePct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de entrega do dízimo">
-            <div class="progress-fill ${titheDone ? 'fill-ok' : 'fill-teal'}" style="width:${metrics.tithePct}%"></div>
-          </div>
+            <div class="goal-foot mono">
+              <span>Entregue: <strong class="c-teal">${fmtBRL(metrics.tithePaid)}</strong></span>
+              <span>Ignora RDB</span>
+            </div>
 
-          <div class="goal-foot mono">
-            <span>Entregue: <strong class="c-teal">${fmtBRL(metrics.tithePaid)}</strong></span>
-            <span>Ignora RDB</span>
-          </div>
+            ${titheHistoryHtml}
+          `;
 
-          ${titheHistoryHtml}
-        `;
-
-        document.getElementById('btnOpenTitheModal').addEventListener('click', openTitheModal);
-        document.querySelectorAll('[data-del-tithe]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.titheRecords = state.titheRecords.filter(r => r.id !== btn.dataset.delTithe);
-            saveState(); renderAll(); showToast('Registro de dízimo removido.');
+          document.getElementById('btnOpenTitheModal').addEventListener('click', openTitheModal);
+          document.querySelectorAll('[data-del-tithe]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.titheRecords = state.titheRecords.filter(r => r.id !== btn.dataset.delTithe);
+              saveState(); renderAll(); showToast('Registro de dízimo removido.');
+            });
           });
-        });
+        } else {
+          titheCardEl.innerHTML = '';
+        }
 
+        const hasDebts = debts.originalTotal > 0;
         document.getElementById('debtProgressCard').innerHTML = `
           <div class="goal-head">
             <div class="goal-head-left">
@@ -3485,12 +3850,12 @@
               </div>
               <div style="min-width:0;">
                 <h2 class="section-title">Caminho para o Azul</h2>
-                <p class="section-sub mono">Faltam ${fmtBRL(debts.remainingTotal)} · Urgentes: ${fmtBRL(debts.urgentRemaining)}</p>
+                <p class="section-sub mono">${hasDebts ? `Faltam ${fmtBRL(debts.remainingTotal)} · Urgentes: ${fmtBRL(debts.urgentRemaining)}` : 'Nenhuma dívida cadastrada ainda'}</p>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="badge ${debts.progressPct >= 100 ? 'badge-ok' : 'badge-accent'} mono">${fmtPct(debts.progressPct)} quitado</span>
-              <button type="button" class="btn btn-primary btn-sm" id="btnJumpDebts">Abater Dívida</button>
+              <span class="badge ${!hasDebts || debts.progressPct >= 100 ? 'badge-ok' : 'badge-accent'} mono">${hasDebts ? `${fmtPct(debts.progressPct)} quitado` : 'No azul ✓'}</span>
+              <button type="button" class="btn btn-primary btn-sm" id="btnJumpDebts">${hasDebts ? 'Abater Dívida' : 'Cadastrar Dívida'}</button>
             </div>
           </div>
 
@@ -3500,12 +3865,12 @@
           </div>
 
           <div class="progress-bar" role="progressbar" aria-valuenow="${debts.progressPct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de quitação das dívidas">
-            <div class="progress-fill fill-ok" style="width:${debts.progressPct}%"></div>
-            <div class="progress-milestone" style="left:${debts.urgentSharePct}%" title="Marco Urgentes (${fmtBRL(debts.urgentOriginal)})"></div>
+            <div class="progress-fill fill-ok" style="width:${hasDebts ? debts.progressPct : 100}%"></div>
+            ${hasDebts ? `<div class="progress-milestone" style="left:${debts.urgentSharePct}%" title="Marco Urgentes (${fmtBRL(debts.urgentOriginal)})"></div>` : ''}
           </div>
 
           <div class="goal-foot mono">
-            <span>Marco urgentes: ${fmtPct(debts.urgentSharePct)}</span>
+            <span>${hasDebts ? `Marco urgentes: ${fmtPct(debts.urgentSharePct)}` : 'Sem pendências cadastradas'}</span>
             <span>Restam ${fmtBRL(debts.remainingTotal)}</span>
           </div>
         `;
@@ -3521,7 +3886,9 @@
             <p class="glass-alert-desc">
               ${metrics.rdbCount > 0
                 ? `Guardado: ${fmtBRL(metrics.rdbApplied)} · Resgatado: ${fmtBRL(metrics.rdbRedeemed)} · ${metrics.rdbCount} mov. separada(s).`
-                : 'Resgates e Aplicações RDB importados ficam separados aqui para não inflar suas entradas nem seu dízimo.'}
+                : titheOn
+                  ? 'Resgates e Aplicações RDB importados ficam separados aqui para não inflar suas entradas nem seu dízimo.'
+                  : 'Resgates e Aplicações RDB importados ficam separados aqui para não inflar suas receitas e despesas reais.'}
             </p>
           </div>
           <button type="button" class="btn btn-sm" id="btnRdbImportQuick">Importar Extrato</button>
@@ -3609,15 +3976,15 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div class="glass-alert-body">
-            <p class="glass-alert-title">Maiores ralos somam <span class="mono c-warn">${fmtBRL(leaksTotal)}</span> (${fmtPct(leaksPct)} dos gastos)</p>
-            <p class="glass-alert-desc">Uber/99 (<span class="mono">${fmtBRL(uberVal)}</span>) e Delivery (<span class="mono">${fmtBRL(deliveryVal)}</span>) são onde dá para economizar mais rápido.</p>
+            <p class="glass-alert-title">${leaksTotal > 0 ? `Maiores ralos somam <span class="mono c-warn">${fmtBRL(leaksTotal)}</span> (${fmtPct(leaksPct)} dos gastos)` : 'Sem gastos em ralos registrados neste mês'}</p>
+            <p class="glass-alert-desc">Apps de transporte (<span class="mono">${fmtBRL(uberVal)}</span>) e Delivery (<span class="mono">${fmtBRL(deliveryVal)}</span>) costumam ser onde dá para economizar mais rápido.</p>
           </div>
           <button type="button" class="btn btn-sm" id="btnAlertSim">Simular cortes</button>
         `;
         document.getElementById('btnAlertSim').addEventListener('click', () => selectTab(document.getElementById('tab-simulator')));
 
         if (!entries.length || metrics.realExpenses <= 0) {
-          container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Sem saídas registradas neste mês.</div>`;
+          container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Sem saídas registradas neste mês. Use <strong>Anotar</strong> ou <strong>Importar Extrato</strong> para começar.</div>`;
           return;
         }
 
@@ -3681,7 +4048,7 @@
         const entries = Object.entries(metrics.byCategory).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
 
         if (!entries.length) {
-          listEl.innerHTML = `<div class="empty-state">Nenhuma saída lançada neste mês.</div>`;
+          listEl.innerHTML = `<div class="empty-state">Nenhuma saída lançada neste mês ainda.</div>`;
           return;
         }
 
@@ -3697,7 +4064,6 @@
                   <div class="list-row-title">${escapeHtml(cat)}</div>
                   <div class="list-row-sub mono">
                     <span>${fmtPct(pct)} do mês</span>
-                    ${cat === 'Transporte por App (Uber/99)' && state.activeMonth === '2026-12' ? '<span>· 35 corridas</span>' : ''}
                     ${cap ? `<span>· Limite ${fmtBRL(cap.limit)}</span>` : ''}
                   </div>
                 </div>
@@ -3728,25 +4094,35 @@
       // =====================================================
       function renderCapsAndBills() {
         const activeMetrics = getMonthMetrics(state.activeMonth);
-        const compareMonth = state.capCompareMode === '2026-12' ? '2026-12' : state.activeMonth;
-        const metrics = getMonthMetrics(compareMonth);
+        const metrics = activeMetrics;
+        const titheOn = state.titheEnabled !== false;
 
-        const titheDone = activeMetrics.titheDue > 0 && activeMetrics.titheRemaining <= 0;
-        document.getElementById('capsTitheReminder').innerHTML = `
-          <div class="glass-alert-icon c-teal" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <div class="glass-alert-body">
-            <p class="glass-alert-title">Dízimo (10% · ${escapeHtml(monthLabel(state.activeMonth))}): <span class="mono c-teal">${fmtBRL(activeMetrics.titheDue)}</span></p>
-            <p class="glass-alert-desc">${titheDone ? 'Dízimo do mês 100% entregue!' : `Entregue: ${fmtBRL(activeMetrics.tithePaid)} · Restam ${fmtBRL(activeMetrics.titheRemaining)}.`}</p>
-          </div>
-          <button type="button" class="btn btn-teal btn-sm" id="btnTitheFromCaps">${titheDone ? 'Ver' : 'Registrar Entrega'}</button>
-        `;
-        document.getElementById('btnTitheFromCaps').addEventListener('click', openTitheModal);
+        const capsGuide = document.getElementById('capsGuideDesc');
+        if (capsGuide) {
+          capsGuide.textContent = titheOn
+            ? 'Controle o que vence todo mês (aluguel, mercado, transporte, assinaturas e dízimo) e acompanhe seus limites com alertas em verde, amarelo e vermelho.'
+            : 'Controle o que vence todo mês (aluguel, mercado, transporte e assinaturas) e acompanhe seus limites com alertas em verde, amarelo e vermelho.';
+        }
 
-        document.getElementById('capModeActiveMonth').classList.toggle('active', state.capCompareMode !== '2026-12');
-        document.getElementById('capModeDecBase').classList.toggle('active', state.capCompareMode === '2026-12');
-        document.getElementById('capModeActiveMonth').textContent = `Mês (${monthShort(state.activeMonth)})`;
+        const titheReminderEl = document.getElementById('capsTitheReminder');
+        if (titheOn) {
+          titheReminderEl.hidden = false;
+          const titheDone = activeMetrics.titheDue > 0 && activeMetrics.titheRemaining <= 0;
+          titheReminderEl.innerHTML = `
+            <div class="glass-alert-icon c-teal" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div class="glass-alert-body">
+              <p class="glass-alert-title">Dízimo (10% · ${escapeHtml(monthLabel(state.activeMonth))}): <span class="mono c-teal">${fmtBRL(activeMetrics.titheDue)}</span></p>
+              <p class="glass-alert-desc">${activeMetrics.titheDue <= 0 ? 'Cadastre entradas reais para calcular automaticamente 10%.' : titheDone ? 'Dízimo do mês 100% entregue!' : `Entregue: ${fmtBRL(activeMetrics.tithePaid)} · Restam ${fmtBRL(activeMetrics.titheRemaining)}.`}</p>
+            </div>
+            <button type="button" class="btn btn-teal btn-sm" id="btnTitheFromCaps">${titheDone ? 'Ver' : 'Registrar Entrega'}</button>
+          `;
+          document.getElementById('btnTitheFromCaps').addEventListener('click', openTitheModal);
+        } else {
+          titheReminderEl.hidden = true;
+          titheReminderEl.innerHTML = '';
+        }
 
         let totalCapLimit = 0, totalCapSpent = 0, burstCount = 0;
         const capDetails = state.spendingCaps.map(cap => {
@@ -3772,7 +4148,7 @@
 
         document.getElementById('capsSummaryCard').innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span class="t-body-strong">Resumo dos Limites (${escapeHtml(monthLabel(compareMonth))})</span>
+            <span class="t-body-strong">Resumo dos Limites (${escapeHtml(monthLabel(state.activeMonth))})</span>
             <span class="mono t-body-strong c-secondary">${fmtPct(overallPct)}</span>
           </div>
           <div class="money-lg" style="margin-bottom:10px;">${fmtBRL(totalCapSpent)} <span class="c-muted" style="font-weight:500;">de ${fmtBRL(totalCapLimit)}</span></div>
@@ -3780,15 +4156,17 @@
             <div class="progress-fill ${overallFill}" style="width:${Math.min(100, overallPct)}%"></div>
           </div>
           <div class="t-body-sm c-secondary">
-            ${overallRem >= 0
-              ? `Você ainda tem <strong class="mono c-ok">${fmtBRL(overallRem)}</strong> dentro dos limites.`
-              : `Gastos acima dos limites em <strong class="mono c-risk">${fmtBRL(Math.abs(overallRem))}</strong> (${burstCount} estourado(s)).`}
+            ${totalCapLimit <= 0
+              ? 'Crie limites por categoria abaixo para receber alertas automáticos de gastos.'
+              : overallRem >= 0
+                ? `Você ainda tem <strong class="mono c-ok">${fmtBRL(overallRem)}</strong> dentro dos limites.`
+                : `Gastos acima dos limites em <strong class="mono c-risk">${fmtBRL(Math.abs(overallRem))}</strong> (${burstCount} estourado(s)).`}
           </div>
         `;
 
         const capsListEl = document.getElementById('capsList');
         if (!capDetails.length) {
-          capsListEl.innerHTML = `<div class="empty-state">Nenhum limite configurado.</div>`;
+          capsListEl.innerHTML = `<div class="empty-state">Nenhum limite configurado. Toque em <strong>+ Novo Limite</strong> para definir um teto de gasto por categoria.</div>`;
         } else {
           capsListEl.innerHTML = capDetails.map(({ cap, spent, limit, pct, diff, statusText, fillClass, badgeClass }) => `
             <div class="cap-row">
@@ -3828,12 +4206,14 @@
         const paidBills = state.fixedBills.filter(b => b.status === 'paid').reduce((s, b) => round2(s + (Number(b.amount) || 0)), 0);
         const pendingBills = round2(totalBills - paidBills);
         const paidCnt = state.fixedBills.filter(b => b.status === 'paid').length;
+        const incomeBase = activeMetrics.realIncome;
+        const billsPctText = incomeBase > 0 ? fmtPct((totalBills / incomeBase) * 100) : '—';
 
         document.getElementById('billsSummaryKpis').innerHTML = `
           <div class="stat-card">
             <span class="stat-label">Total Fixas</span>
             <div class="money-lg">${fmtBRL(totalBills)}</div>
-            <span class="stat-meta">${state.fixedBills.length} contas</span>
+            <span class="stat-meta">${state.fixedBills.length} conta(s)</span>
           </div>
           <div class="stat-card">
             <span class="stat-label">Já Pagas</span>
@@ -3847,14 +4227,14 @@
           </div>
           <div class="stat-card">
             <span class="stat-label">Peso na Renda</span>
-            <div class="money-lg c-accent">${fmtPct((totalBills / 2920) * 100)}</div>
-            <span class="stat-meta">Base ${fmtBRL(2920)}</span>
+            <div class="money-lg c-accent">${billsPctText}</div>
+            <span class="stat-meta">${incomeBase > 0 ? `Base ${fmtBRL(incomeBase)}` : 'Sem entradas no mês'}</span>
           </div>
         `;
 
         const billsListEl = document.getElementById('billsList');
         if (!state.fixedBills.length) {
-          billsListEl.innerHTML = `<div class="empty-state">Nenhuma conta fixa cadastrada.</div>`;
+          billsListEl.innerHTML = `<div class="empty-state">Nenhuma conta fixa cadastrada. Toque em <strong>+ Nova Conta</strong> para organizar seus vencimentos mensais.</div>`;
         } else {
           const sorted = [...state.fixedBills].sort((a, b) => (a.dueDay || 1) - (b.dueDay || 1));
           billsListEl.innerHTML = sorted.map(bill => {
@@ -3909,25 +4289,29 @@
       // =====================================================
       function computeSimulation() {
         const sim = state.simulator;
-        const UBER_DEC_BASE = 525.59;
-        const DELIVERY_DEC_BASE = 271.58;
-        const DEC_DEFICIT = 240.45;
+        const metrics = getMonthMetrics(state.activeMonth);
+        const actualUber = metrics.byCategory['Transporte por App (Uber/99)'] || 0;
+        const actualDelivery = metrics.byCategory['Alimentação Fora / Delivery'] || 0;
+
+        const uberBase = Math.max(0, Number(sim.uberBase) > 0 ? Number(sim.uberBase) : actualUber);
+        const deliveryBase = Math.max(0, Number(sim.deliveryBase) > 0 ? Number(sim.deliveryBase) : actualDelivery);
+        const monthDeficit = Math.max(0, round2(metrics.realExpenses - metrics.realIncome));
 
         const busFare = Math.max(0, Number(sim.busFare) || 0);
         const tripsPerWeek = Math.max(0, Number(sim.tripsPerWeek) || 0);
         const migrationPct = Math.min(100, Math.max(0, Number(sim.uberMigrationPct) || 0));
 
         const busTripsMonth = Math.round((tripsPerWeek * 4) * (migrationPct / 100));
-        const newUberCost = round2(UBER_DEC_BASE * (1 - migrationPct / 100));
-        const newBusCost = round2(busTripsMonth * busFare);
+        const newUberCost = round2(uberBase * (1 - migrationPct / 100));
+        const newBusCost = uberBase > 0 ? round2(busTripsMonth * busFare) : 0;
         const totalNewTransport = round2(newUberCost + newBusCost);
-        const transportMonthlySavings = round2(UBER_DEC_BASE - totalNewTransport);
+        const transportMonthlySavings = uberBase > 0 ? round2(uberBase - totalNewTransport) : 0;
         const transportAnnualSavings = round2(transportMonthlySavings * 12);
 
         const deliveryCap = Math.max(0, Number(sim.deliveryCap) || 0);
         const groceryBoost = Math.max(0, Number(sim.groceryBoost) || 0);
         const totalNewFood = round2(deliveryCap + groceryBoost);
-        const foodMonthlySavings = round2(DELIVERY_DEC_BASE - totalNewFood);
+        const foodMonthlySavings = deliveryBase > 0 ? round2(deliveryBase - totalNewFood) : 0;
         const foodAnnualSavings = round2(foodMonthlySavings * 12);
 
         const extraBoost = Math.max(0, Number(sim.extraBoost) || 0);
@@ -3935,33 +4319,39 @@
         const totalAnnualSavings = round2(totalMonthlySavings * 12);
 
         const debts = getDebtTotals();
-        const urgentTarget = debts.urgentRemaining > 0 ? debts.urgentRemaining : 1197.02;
+        const urgentTarget = debts.urgentRemaining;
 
-        const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
-        const fmtMonth = (mCount) => {
-          if (!Number.isFinite(mCount) || mCount <= 0) return 'Já quitado!';
-          const idx = mCount - 1;
-          return `${monthNames[idx % 12]}/${2027 + Math.floor(idx / 12)}`;
+        const fmtFutureMonth = (mCount) => {
+          if (urgentTarget <= 0) return 'Sem dívidas urgentes';
+          if (!Number.isFinite(mCount) || mCount <= 0) return 'Ajuste cortes';
+          return monthLabel(addMonthsKey(getCurrentMonthKey(), mCount));
         };
 
-        const monthsDedicated = totalMonthlySavings > 0 ? Math.ceil(urgentTarget / totalMonthlySavings) : Infinity;
-        const netAfterDeficit = round2(totalMonthlySavings - DEC_DEFICIT);
-        const monthsNet = netAfterDeficit > 0 ? Math.ceil(urgentTarget / netAfterDeficit) : Infinity;
+        const monthsDedicated = urgentTarget > 0 && totalMonthlySavings > 0 ? Math.ceil(urgentTarget / totalMonthlySavings) : (urgentTarget <= 0 ? 0 : Infinity);
+        const netAfterDeficit = round2(totalMonthlySavings - monthDeficit);
+        const monthsNet = urgentTarget > 0 && netAfterDeficit > 0 ? Math.ceil(urgentTarget / netAfterDeficit) : (urgentTarget <= 0 ? 0 : Infinity);
 
         return {
-          UBER_DEC_BASE, DELIVERY_DEC_BASE, DEC_DEFICIT,
+          uberBase, deliveryBase, monthDeficit,
           busFare, migrationPct, busTripsMonth, newUberCost, newBusCost, totalNewTransport,
           transportMonthlySavings, transportAnnualSavings,
           deliveryCap, groceryBoost, totalNewFood, foodMonthlySavings, foodAnnualSavings,
           extraBoost, totalMonthlySavings, totalAnnualSavings,
           urgentTarget, urgentRemainingNow: debts.urgentRemaining,
-          monthsDedicated, payoffMonthDedicated: fmtMonth(monthsDedicated),
-          netAfterDeficit, monthsNet, payoffMonthNet: fmtMonth(monthsNet)
+          monthsDedicated, payoffMonthDedicated: fmtFutureMonth(monthsDedicated),
+          netAfterDeficit, monthsNet, payoffMonthNet: fmtFutureMonth(monthsNet)
         };
       }
 
       function renderSimulator() {
         const sim = state.simulator;
+        const r = computeSimulation();
+
+        const uberInp = document.getElementById('simUberBase');
+        const delInp = document.getElementById('simDeliveryBase');
+        if (document.activeElement !== uberInp) uberInp.value = r.uberBase;
+        if (document.activeElement !== delInp) delInp.value = r.deliveryBase;
+
         document.getElementById('simBusFare').value = sim.busFare;
         document.getElementById('simTripsPerWeek').value = sim.tripsPerWeek;
         document.getElementById('simUberMigrationPct').value = sim.uberMigrationPct;
@@ -3971,13 +4361,15 @@
         document.getElementById('simExtraBoost').value = sim.extraBoost;
         document.getElementById('simExtraBoostVal').textContent = fmtBRL(sim.extraBoost);
 
-        const r = computeSimulation();
-
-        document.getElementById('simTranspSub').textContent = `Base Dez/2026: ${fmtBRL(r.UBER_DEC_BASE)} em 35 corridas (${fmtBRL(15.02)} por corrida)`;
-        document.getElementById('simFoodSub').textContent = `Base Dez/2026: ${fmtBRL(r.DELIVERY_DEC_BASE)} em Alimentação Fora / Delivery`;
+        document.getElementById('simTranspSub').textContent = r.uberBase > 0
+          ? `Base simulada: ${fmtBRL(r.uberBase)}/mês em apps de transporte`
+          : 'Informe seu gasto mensal em apps acima para simular';
+        document.getElementById('simFoodSub').textContent = r.deliveryBase > 0
+          ? `Base simulada: ${fmtBRL(r.deliveryBase)}/mês em Delivery / Fora`
+          : 'Informe seu gasto mensal em Delivery acima para simular';
         document.getElementById('simExtraMinLabel').textContent = state.privacyMode ? 'R$ •••' : 'R$ 0';
-        document.getElementById('simExtraSugLabel').textContent = state.privacyMode ? 'Corte assinaturas: R$ •••••' : 'Corte assinaturas: R$ 148';
-        document.getElementById('simExtraMaxLabel').textContent = state.privacyMode ? 'R$ •••' : 'R$ 500';
+        document.getElementById('simExtraSugLabel').textContent = 'Corte extra';
+        document.getElementById('simExtraMaxLabel').textContent = state.privacyMode ? 'R$ •••' : 'R$ 1.000';
 
         const tb = document.getElementById('simTranspBadge');
         tb.className = `badge mono ${r.transportMonthlySavings >= 0 ? 'badge-ok' : 'badge-risk'}`;
@@ -3985,15 +4377,15 @@
 
         document.getElementById('simTransportBreakdown').innerHTML = `
           <div class="list-row">
-            <span class="t-body-sm c-secondary">Uber/99 restante (${100 - r.migrationPct}%)</span>
+            <span class="t-body-sm c-secondary">Apps restante (${100 - r.migrationPct}%)</span>
             <strong class="mono">${fmtBRL(r.newUberCost)}</strong>
           </div>
           <div class="list-row">
-            <span class="t-body-sm c-secondary">Ônibus (${r.busTripsMonth} passagens × ${fmtBRL(r.busFare)})</span>
+            <span class="t-body-sm c-secondary">Transporte público (${r.busTripsMonth} passagens × ${fmtBRL(r.busFare)})</span>
             <strong class="mono">${fmtBRL(r.newBusCost)}</strong>
           </div>
           <div class="list-row">
-            <span class="t-body-sm c-secondary">Novo gasto total (vs. ${fmtBRL(r.UBER_DEC_BASE)})</span>
+            <span class="t-body-sm c-secondary">Novo gasto total (vs. ${fmtBRL(r.uberBase)})</span>
             <strong class="mono">${fmtBRL(r.totalNewTransport)}</strong>
           </div>
           <div class="list-row">
@@ -4008,8 +4400,8 @@
 
         document.getElementById('simFoodBreakdown').innerHTML = `
           <div class="list-row">
-            <span class="t-body-sm c-secondary">Base Delivery Dezembro/2026</span>
-            <strong class="mono">${fmtBRL(r.DELIVERY_DEC_BASE)}</strong>
+            <span class="t-body-sm c-secondary">Gasto atual em Delivery / Fora</span>
+            <strong class="mono">${fmtBRL(r.deliveryBase)}</strong>
           </div>
           <div class="list-row">
             <span class="t-body-sm c-secondary">Novo limite Delivery + Extra Mercado</span>
@@ -4022,11 +4414,12 @@
         `;
 
         const applied = state.simulator.appliedPlan;
+        const hasUrgent = r.urgentTarget > 0;
         document.getElementById('simResultBox').innerHTML = `
           <div class="section-head">
             <div>
               <h2 class="section-title">Resultado da Sua Economia</h2>
-              <p class="section-sub mono">Alvo de dívidas urgentes: ${fmtBRL(r.urgentTarget)}</p>
+              <p class="section-sub mono">${hasUrgent ? `Alvo de dívidas urgentes: ${fmtBRL(r.urgentTarget)}` : 'Sem dívidas urgentes pendentes — economia livre para metas!'}</p>
             </div>
             <button type="button" class="btn btn-primary" id="btnApplySavingsPlan">Aplicar Economia ao Plano</button>
           </div>
@@ -4038,14 +4431,14 @@
               <span class="stat-meta">Por ano: ${fmtBRL(r.totalAnnualSavings)}</span>
             </div>
             <div class="stat-card" style="background:#f8fafc;">
-              <span class="stat-label">Zera Urgentes em</span>
-              <div class="money-lg c-ok">${Number.isFinite(r.monthsDedicated) ? escapeHtml(r.payoffMonthDedicated) : 'Ajuste cortes'}</div>
-              <span class="stat-meta">${Number.isFinite(r.monthsDedicated) ? `${r.monthsDedicated} ${r.monthsDedicated === 1 ? 'mês' : 'meses'} a partir de Jan/2027` : 'Economia insuficiente'}</span>
+              <span class="stat-label">${hasUrgent ? 'Zera Urgentes em' : 'Reserva em 12 meses'}</span>
+              <div class="money-lg c-ok">${hasUrgent ? (Number.isFinite(r.monthsDedicated) ? escapeHtml(r.payoffMonthDedicated) : 'Ajuste cortes') : fmtBRL(r.totalAnnualSavings)}</div>
+              <span class="stat-meta">${hasUrgent ? (Number.isFinite(r.monthsDedicated) ? `${r.monthsDedicated} ${r.monthsDedicated === 1 ? 'mês' : 'meses'} a partir do próximo mês` : 'Economia insuficiente') : 'Acumulado livre em 1 ano'}</span>
             </div>
             <div class="stat-card" style="background:#f8fafc;">
-              <span class="stat-label">Sobra após Déficit (−${fmtBRL(r.DEC_DEFICIT)})</span>
+              <span class="stat-label">${r.monthDeficit > 0 ? `Sobra após Déficit (−${fmtBRL(r.monthDeficit)})` : 'Folga Líquida Mensal'}</span>
               <div class="money-lg ${r.netAfterDeficit > 0 ? 'c-accent' : 'c-warn'}">${r.netAfterDeficit >= 0 ? '+' : '−'}${fmtBRL(Math.abs(r.netAfterDeficit))}</div>
-              <span class="stat-meta">${r.netAfterDeficit > 0 ? `Só com a sobra: ${r.payoffMonthNet} (${r.monthsNet}m)` : 'Inclua corte de assinaturas'}</span>
+              <span class="stat-meta">${r.monthDeficit > 0 ? (r.netAfterDeficit > 0 ? (hasUrgent ? `Só com a sobra: ${r.payoffMonthNet} (${r.monthsNet}m)` : 'Saldo positivo no mês') : 'Inclua cortes extras') : 'Sem déficit no mês atual'}</span>
             </div>
           </div>
 
@@ -4053,7 +4446,7 @@
             <div class="glass-alert is-ok" style="margin-top:12px;">
               <div class="glass-alert-body">
                 <p class="glass-alert-title">Plano ativo · <span class="mono c-ok">${fmtBRL(applied.totalMonthlySavings)}/mês</span></p>
-                <p class="glass-alert-desc">Meta salva para zerar dívidas urgentes em <strong>${escapeHtml(applied.payoffMonthDedicated)}</strong>.</p>
+                <p class="glass-alert-desc">${hasUrgent ? `Meta salva para zerar dívidas urgentes em <strong>${escapeHtml(applied.payoffMonthDedicated)}</strong>.` : `Meta de economia de <strong>${fmtBRL(applied.totalAnnualSavings)}/ano</strong> ativa no painel.`}</p>
               </div>
               <button type="button" class="btn btn-sm" id="btnSimToDebts">Ver em Dívidas</button>
             </div>
@@ -4070,7 +4463,7 @@
             appliedAt: new Date().toISOString()
           };
           saveState(); renderAll();
-          showToast(`Plano aplicado! Urgentes zeradas em ${cur.payoffMonthDedicated}.`);
+          showToast(cur.urgentTarget > 0 ? `Plano aplicado! Urgentes zeradas em ${cur.payoffMonthDedicated}.` : `Plano de economia (${fmtBRL(cur.totalMonthlySavings)}/mês) aplicado!`);
         });
 
         const toDebts = document.getElementById('btnSimToDebts');
@@ -4095,14 +4488,14 @@
             <span class="stat-meta">${t.urgentCount} urgente(s)</span>
           </div>
           <div class="stat-card">
-            <span class="stat-label">Parcelas 2027</span>
+            <span class="stat-label">Programadas</span>
             <div class="money-lg c-accent">${fmtBRL(t.scheduledRemaining)}</div>
-            <span class="stat-meta">Jan–Out/2027</span>
+            <span class="stat-meta">Próximos meses</span>
           </div>
           <div class="stat-card">
             <span class="stat-label">Já Quitado</span>
             <div class="money-lg c-ok">${fmtBRL(t.paidTotal)}</div>
-            <span class="stat-meta">${fmtPct(t.progressPct)} concluído</span>
+            <span class="stat-meta">${t.originalTotal > 0 ? `${fmtPct(t.progressPct)} concluído` : 'Sem dívidas'}</span>
           </div>
         `;
 
@@ -4110,18 +4503,17 @@
         const plan = state.simulator.appliedPlan;
         if (plan) {
           const mNow = plan.totalMonthlySavings > 0 ? Math.ceil(t.urgentRemaining / plan.totalMonthlySavings) : Infinity;
-          const mNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
           const payoffText = t.urgentRemaining <= 0
             ? 'Dívidas urgentes 100% quitadas!'
             : Number.isFinite(mNow)
-              ? `${mNames[(mNow - 1) % 12]}/${2027 + Math.floor((mNow - 1) / 12)} (${mNow} ${mNow === 1 ? 'mês' : 'meses'})`
+              ? `${monthLabel(addMonthsKey(getCurrentMonthKey(), mNow))} (${mNow} ${mNow === 1 ? 'mês' : 'meses'})`
               : 'Ajuste o simulador';
 
           bannerEl.innerHTML = `
             <div class="glass-alert is-ok">
               <div class="glass-alert-body">
                 <p class="glass-alert-title">Economia Ativa · <span class="mono c-ok">${fmtBRL(plan.totalMonthlySavings)}/mês</span></p>
-                <p class="glass-alert-desc">Com essa economia, os <strong class="mono">${fmtBRL(t.urgentRemaining)}</strong> urgentes serão zerados em <strong>${escapeHtml(payoffText)}</strong>.</p>
+                <p class="glass-alert-desc">${t.urgentRemaining > 0 ? `Com essa economia, os <strong class="mono">${fmtBRL(t.urgentRemaining)}</strong> urgentes serão zerados em <strong>${escapeHtml(payoffText)}</strong>.` : 'Nenhuma dívida urgente em aberto!'}</p>
               </div>
               <button type="button" class="btn btn-sm" id="btnDebtsToSim">Ajustar</button>
             </div>
@@ -4135,9 +4527,9 @@
         const scheduled = state.debts.filter(d => d.priority !== 'urgent');
         document.getElementById('scheduledTotalBadge').textContent = `Restante ${fmtBRL(t.scheduledRemaining)}`;
 
-        renderDebtCards(document.getElementById('urgentDebtsList'), urgent, 'Nenhuma dívida urgente.');
-        renderDebtCards(document.getElementById('scheduledDebtsList'), scheduled, 'Nenhuma parcela futura.');
-        renderSchedule2027();
+        renderDebtCards(document.getElementById('urgentDebtsList'), urgent, 'Nenhuma dívida urgente cadastrada. Toque em + Nova Dívida para adicionar.');
+        renderDebtCards(document.getElementById('scheduledDebtsList'), scheduled, 'Nenhuma parcela futura programada.');
+        renderScheduleFuture();
       }
 
       function renderDebtCards(container, list, emptyMsg) {
@@ -4202,15 +4594,19 @@
         }));
       }
 
-      function renderSchedule2027() {
-        const monthly = SCHEDULE_MONTHS_2027.map(m => ({ ...m, pf: 0, pj: 0, other: 0, total: 0 }));
-        const map = Object.fromEntries(monthly.map(m => [m.key, m]));
+      function renderScheduleFuture() {
+        const upcoming = getUpcomingScheduleMonths(10);
+        const monthSet = new Map(upcoming.map(m => [m.key, { ...m, pf: 0, pj: 0, other: 0, total: 0 }]));
 
         for (const d of state.debts) {
           if (!Array.isArray(d.installments)) continue;
           for (const inst of d.installments) {
-            const b = map[inst.month];
-            if (!b) continue;
+            if (!inst.month) continue;
+            if (!monthSet.has(inst.month)) {
+              const label = monthShort(inst.month);
+              monthSet.set(inst.month, { key: inst.month, label, short: label.split('/')[0], pf: 0, pj: 0, other: 0, total: 0 });
+            }
+            const b = monthSet.get(inst.month);
             const rem = round2(Math.max(0, (Number(inst.amount) || 0) - (Number(inst.paid) || 0)));
             if (d.group === 'pf') b.pf = round2(b.pf + rem);
             else if (d.group === 'pj') b.pj = round2(b.pj + rem);
@@ -4219,13 +4615,24 @@
           }
         }
 
-        const janTotal = monthly[0].total;
-        const junTotal = monthly[5].total;
-        const relief = round2(Math.max(0, janTotal - junTotal));
-        const reliefPct = janTotal > 0 ? (relief / janTotal) * 100 : 0;
+        const monthly = Array.from(monthSet.values()).sort((a, b) => a.key.localeCompare(b.key)).slice(0, 10);
+        const anyScheduled = monthly.some(m => m.total > 0);
+        const firstTotal = monthly[0]?.total || 0;
+        const midTotal = monthly[Math.min(5, monthly.length - 1)]?.total || 0;
+        const relief = round2(Math.max(0, firstTotal - midTotal));
+        const reliefPct = firstTotal > 0 ? (relief / firstTotal) * 100 : 0;
 
-        document.getElementById('reliefHighlightBadge').textContent =
-          relief > 0 ? `Alívio Jan→Jun: −${fmtBRL(relief)}/mês (−${fmtPct(reliefPct)})` : 'Parcelas quitadas';
+        document.getElementById('reliefHighlightBadge').textContent = !anyScheduled
+          ? 'Sem parcelas futuras'
+          : relief > 0
+            ? `Alívio em 6m: −${fmtBRL(relief)}/mês (−${fmtPct(reliefPct)})`
+            : 'Parcelas estáveis';
+
+        if (!anyScheduled) {
+          document.getElementById('scheduleChartContainer').innerHTML = `<div class="empty-state">Cadastre dívidas programadas com mês futuro para visualizar a curva de alívio mês a mês.</div>`;
+          document.getElementById('scheduleTableBody').innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">Nenhuma parcela futura programada.</td></tr>`;
+          return;
+        }
 
         const maxM = Math.max(100, ...monthly.map(m => m.total)) * 1.22;
         const W = 760, H = 220, padL = 48, padT = 26, padB = 34;
@@ -4260,8 +4667,8 @@
           const topVal = state.privacyMode ? '•••' : Math.round(m.total);
           return `
             <g>
-              ${m.pf > 0 ? `<rect x="${x}" y="${yPf}" width="${barW}" height="${pfH}" rx="${m.pj === 0 && m.other === 0 ? 7 : 2}" fill="#3b82f6" opacity="0.88"><title>${m.label} · Nubank PF: ${fmtBRL(m.pf)}</title></rect>` : ''}
-              ${m.pj > 0 ? `<rect x="${x}" y="${yPj}" width="${barW}" height="${pjH}" rx="7" fill="#f59e0b" opacity="0.92"><title>${m.label} · Nubank PJ: ${fmtBRL(m.pj)}</title></rect>` : ''}
+              ${m.pf > 0 ? `<rect x="${x}" y="${yPf}" width="${barW}" height="${pfH}" rx="${m.pj === 0 && m.other === 0 ? 7 : 2}" fill="#3b82f6" opacity="0.88"><title>${m.label} · Cartões: ${fmtBRL(m.pf)}</title></rect>` : ''}
+              ${m.pj > 0 ? `<rect x="${x}" y="${yPj}" width="${barW}" height="${pjH}" rx="7" fill="#f59e0b" opacity="0.92"><title>${m.label} · Empréstimos: ${fmtBRL(m.pj)}</title></rect>` : ''}
               ${m.other > 0 ? `<rect x="${x}" y="${yOth}" width="${barW}" height="${othH}" rx="5" fill="#10b981"><title>${m.label} · Outras: ${fmtBRL(m.other)}</title></rect>` : ''}
               <text x="${cx}" y="${Math.max(15, yTop - 9)}" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">${topVal}</text>
               <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">${m.short}</text>
@@ -4272,11 +4679,12 @@
         const lastPt = linePts[linePts.length - 1].split(',');
         document.getElementById('scheduleChartContainer').innerHTML = `
           <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;" class="t-body-sm c-secondary">
-            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#3b82f6;"></span>Nubank PF</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#f59e0b;"></span>Nubank PJ</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#3b82f6;"></span>Cartões</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#f59e0b;"></span>Empréstimos</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#10b981;"></span>Outras</span>
             <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#1d4ed8;"></span>Curva de alívio</span>
           </div>
-          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cronograma mensal de parcelas futuras de Jan a Out de 2027">
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cronograma mensal de parcelas futuras">
             ${grid}
             <line x1="${padL}" y1="${padT + chartH}" x2="${W - 10}" y2="${padT + chartH}" stroke="#cbd5e1" />
             ${bars}
@@ -4286,15 +4694,15 @@
         `;
 
         document.getElementById('scheduleTableBody').innerHTML = monthly.map((m, idx) => {
-          const drop = round2(janTotal - m.total);
+          const drop = round2(firstTotal - m.total);
           const tag = idx === 0
-            ? '<span class="badge badge-neutral">Mais alto</span>'
+            ? '<span class="badge badge-neutral">Referência</span>'
             : drop > 0
               ? `<span class="badge badge-ok mono">−${fmtBRL(drop)}/mês</span>`
               : '<span class="c-muted">—</span>';
           return `
             <tr>
-              <td><strong>${m.label}</strong>${m.key === '2027-03' && m.pj === 0 ? ' <span class="badge badge-accent" style="margin-left:6px;">Fim PJ</span>' : ''}</td>
+              <td><strong>${m.label}</strong></td>
               <td class="num-col mono">${fmtBRL(m.pf)}</td>
               <td class="num-col mono">${fmtBRL(m.pj)}</td>
               <td class="num-col mono">${fmtBRL(m.other)}</td>
@@ -4434,19 +4842,20 @@
         if (/\brdb\b/i.test(l)) return { type: 'rdb', category: signedAmt >= 0 ? 'Resgate RDB' : 'Aplicação RDB' };
 
         if (signedAmt >= 0) {
-          if (/pj|empresa|pro.?labore|cnpj|honor|sal[aá]rio/i.test(l)) return { type: 'income', category: 'Transferência PJ' };
-          if (/pix/i.test(l)) return { type: 'income', category: 'Pix Terceiros' };
+          if (/sal[aá]rio|pro.?labore|empresa|cnpj|honor/i.test(l)) return { type: 'income', category: 'Salário / Pró-Labore' };
+          if (/pj/i.test(l)) return { type: 'income', category: 'Transferência PJ' };
+          if (/pix/i.test(l)) return { type: 'income', category: 'Pix / Renda Extra' };
           return { type: 'income', category: 'Outras Entradas' };
         }
         if (/d[ií]zimo|igreja|oferta/i.test(l)) return { type: 'expense', category: 'Dízimo (10%)' };
-        if (/uber|99\s|99app|99pop/i.test(l)) return { type: 'expense', category: 'Transporte por App (Uber/99)' };
-        if (/redemob|bilhete|[oô]nibus|metr[oô]|passagem/i.test(l)) return { type: 'expense', category: 'Transporte Público (Redemob)' };
+        if (/uber|99\s|99app|99pop|corrida/i.test(l)) return { type: 'expense', category: 'Transporte por App (Uber/99)' };
+        if (/bilhete|[oô]nibus|metr[oô]|passagem|transporte\s*p[uú]blico/i.test(l)) return { type: 'expense', category: 'Transporte Público' };
         if (/ifood|rappi|restaurante|lanchonete|burger|pizza|a[cç]a[ií]|padaria|delivery/i.test(l)) return { type: 'expense', category: 'Alimentação Fora / Delivery' };
         if (/mercado|supermercado|atacad|assa[ií]|carrefour|mercearia/i.test(l)) return { type: 'expense', category: 'Mercado / Mercearia' };
-        if (/aluguel|condom[ií]nio|energia|enel|[aá]gua|saneago/i.test(l)) return { type: 'expense', category: 'Moradia / Aluguel' };
+        if (/aluguel|condom[ií]nio|energia|[aá]gua|luz/i.test(l)) return { type: 'expense', category: 'Moradia / Aluguel' };
         if (/netflix|spotify|youtube|google|apple|amazon|chatgpt|claro|vivo|tim|internet|assinatura/i.test(l)) return { type: 'expense', category: 'Assinaturas / Digital / Serviços' };
-        if (/barbearia|cabelo|farm[aá]cia|drogaria/i.test(l)) return { type: 'expense', category: 'Cuidados Pessoais (Barbearia)' };
-        if (/fatura|banco|tarifa|iof|juros|empr[eé]stimo/i.test(l)) return { type: 'expense', category: 'Banco / Fatura / Débito' };
+        if (/cabelo|sal[aã]o|farm[aá]cia|drogaria|sa[uú]de|m[eé]dic/i.test(l)) return { type: 'expense', category: 'Cuidados Pessoais / Saúde' };
+        if (/fatura|banco|tarifa|iof|juros|empr[eé]stimo|cart[aã]o/i.test(l)) return { type: 'expense', category: 'Banco / Fatura / Débito' };
         if (/pix/i.test(l)) return { type: 'expense', category: 'Pix para Pessoas' };
         return { type: 'expense', category: 'Outros Gastos' };
       }
@@ -4454,7 +4863,7 @@
       function parseStatementText(text) {
         const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
         const parsed = [];
-        const fallbackDate = state.activeMonth && state.activeMonth !== 'all' ? `${state.activeMonth}-15` : '2026-12-15';
+        const fallbackDate = state.activeMonth && state.activeMonth !== 'all' ? `${state.activeMonth}-15` : getTodayISO();
 
         for (const line of lines) {
           if (/^(data|date)[\s,;]/i.test(line)) continue;
@@ -4542,8 +4951,14 @@
       }
 
       // Modal Openers
+      function openSettingsModal() {
+        document.getElementById('settingsUserName').value = getDisplayUserName();
+        document.getElementById('settingsTitheToggle').checked = state.titheEnabled !== false;
+        openDialog('dialogSettings');
+      }
+
       function openTitheModal() {
-        const targetMonth = state.activeMonth === 'all' ? '2026-12' : state.activeMonth;
+        const targetMonth = state.activeMonth === 'all' ? getCurrentMonthKey() : state.activeMonth;
         const m = getMonthMetrics(targetMonth);
         const suggested = m.titheRemaining > 0 ? m.titheRemaining : m.titheDue;
 
@@ -4554,7 +4969,7 @@
           </div>
         `;
         document.getElementById('titheAmount').value = suggested > 0 ? suggested.toFixed(2) : '';
-        document.getElementById('titheDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('titheDate').value = getTodayISO();
         document.getElementById('titheNote').value = `Dízimo ${monthLabel(targetMonth)}`;
         document.getElementById('titheCreateTx').checked = false;
         openDialog('dialogTithe');
@@ -4571,7 +4986,7 @@
         `;
         const inp = document.getElementById('payAmount');
         inp.max = rem; inp.value = rem.toFixed(2);
-        document.getElementById('payDate').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('payDate').value = getTodayISO();
         document.getElementById('payCreateTx').checked = false;
         openDialog('dialogPayDebt');
       }
@@ -4612,8 +5027,16 @@
         document.getElementById('debtTag').value = d ? d.tag : 'URGÊNCIA ALTA';
         document.getElementById('debtOriginalAmount').value = d ? d.originalAmount : '';
         document.getElementById('debtPaidAmount').value = d ? d.paidAmount : 0;
+
+        const scheduleSel = document.getElementById('debtScheduleMonth');
+        const upcoming = getUpcomingScheduleMonths(12);
         const singleMonth = d && d.installments && d.installments.length === 1 ? d.installments[0].month : '';
-        document.getElementById('debtScheduleMonth').value = singleMonth;
+        scheduleSel.innerHTML = `<option value="">Sem vínculo ao cronograma</option>` +
+          upcoming.map(m => `<option value="${m.key}">${escapeHtml(m.label)}</option>`).join('');
+        if (singleMonth && !upcoming.some(m => m.key === singleMonth)) {
+          scheduleSel.innerHTML += `<option value="${escapeHtml(singleMonth)}">${escapeHtml(monthShort(singleMonth))}</option>`;
+        }
+        scheduleSel.value = singleMonth;
         document.getElementById('debtScheduleMonthWrap').hidden = Boolean(d && d.installments && d.installments.length > 1);
         openDialog('dialogDebtForm');
       }
@@ -4662,7 +5085,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `financas-pessoais-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `financas-pessoais-backup-${getTodayISO()}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -4677,20 +5100,47 @@
           try {
             const parsed = JSON.parse(String(reader.result || ''));
             if (!parsed || !Array.isArray(parsed.transactions) || !Array.isArray(parsed.debts)) throw new Error('invalid');
-            const base = createInitialState();
+            const base = createEmptyState(parsed.profileName || state.profileName, parsed.titheEnabled !== false);
             state = {
               ...base,
               ...parsed,
+              onboardingCompleted: true,
               titheRecords: Array.isArray(parsed.titheRecords) ? parsed.titheRecords : [],
+              fixedBills: Array.isArray(parsed.fixedBills) ? parsed.fixedBills : [],
+              spendingCaps: Array.isArray(parsed.spendingCaps) ? parsed.spendingCaps : [],
               simulator: { ...base.simulator, ...(parsed.simulator || {}) }
             };
-            saveState(); renderAll();
+            saveState();
+            closeDialog(document.getElementById('dialogSettings'));
+            syncHeaderSubtitle();
+            renderAll();
             showToast('Backup JSON restaurado com sucesso!');
           } catch {
             showToast('Arquivo JSON inválido.', 'risk');
           }
         };
         reader.readAsText(file);
+      }
+
+      function finishOnboarding(withDemo) {
+        const name = document.getElementById('onboardingUserName').value.trim();
+        const titheOn = document.getElementById('onboardingTitheToggle').checked;
+        const keepPrivacy = state.privacyMode;
+
+        state = withDemo ? createDemoState(name, titheOn) : createEmptyState(name, titheOn);
+        state.onboardingCompleted = true;
+        state.privacyMode = keepPrivacy;
+
+        if (name && authState.session) {
+          authState.session.name = name;
+          saveAuth();
+        }
+
+        saveState();
+        closeDialog(document.getElementById('dialogOnboarding'));
+        syncHeaderSubtitle();
+        renderAll();
+        showToast(withDemo ? 'Dados fictícios carregados para você explorar!' : 'Painel pronto! Comece adicionando seus lançamentos.');
       }
 
       function wireEvents() {
@@ -4726,6 +5176,7 @@
           const user = { id: uid('usr'), name, phone: phoneDigits, pinHash: hash, createdAt: new Date().toISOString() };
           authState.users.push(user);
           authState.session = { id: user.id, name: user.name, phone: user.phone };
+          if (!state.profileName) state.profileName = user.name;
           saveAuth();
           e.target.reset();
           updateAuthView();
@@ -4756,6 +5207,7 @@
           }
 
           authState.session = { id: user.id, name: user.name, phone: user.phone };
+          if (!state.profileName) state.profileName = user.name;
           saveAuth();
           e.target.reset();
           updateAuthView();
@@ -4763,19 +5215,55 @@
         });
 
         document.getElementById('btnGuestAccess').addEventListener('click', () => {
-          authState.session = { id: 'guest', name: '', phone: '' };
+          authState.session = { id: 'guest', name: state.profileName || '', phone: '' };
           saveAuth();
           updateAuthView();
         });
 
         const handleLogout = () => {
+          closeDialog(document.getElementById('dialogSettings'));
           authState.session = null;
           saveAuth();
-          document.getElementById('mobileActionsDrawer').classList.remove('open');
           updateAuthView();
         };
         document.getElementById('btnLogoutDesktop').addEventListener('click', handleLogout);
-        document.getElementById('btnLogoutMob').addEventListener('click', handleLogout);
+        document.getElementById('btnLogoutSettings').addEventListener('click', handleLogout);
+
+        // Onboarding actions
+        document.getElementById('btnOnboardingStartEmpty').addEventListener('click', () => finishOnboarding(false));
+        document.getElementById('btnOnboardingStartDemo').addEventListener('click', () => finishOnboarding(true));
+
+        // Settings modal & actions
+        document.getElementById('btnOpenSettings').addEventListener('click', openSettingsModal);
+        document.getElementById('settingsForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newName = document.getElementById('settingsUserName').value.trim();
+          const newTithe = document.getElementById('settingsTitheToggle').checked;
+          state.profileName = newName;
+          state.titheEnabled = newTithe;
+          if (authState.session) {
+            authState.session.name = newName;
+            saveAuth();
+          }
+          saveState();
+          closeDialog(document.getElementById('dialogSettings'));
+          syncHeaderSubtitle();
+          renderAll();
+          showToast('Configurações salvas!');
+        });
+
+        document.getElementById('btnLoadDemoData').addEventListener('click', () => {
+          const keepName = document.getElementById('settingsUserName').value.trim() || state.profileName;
+          const keepTithe = document.getElementById('settingsTitheToggle').checked;
+          const keepPrivacy = state.privacyMode;
+          state = createDemoState(keepName, keepTithe);
+          state.privacyMode = keepPrivacy;
+          saveState();
+          closeDialog(document.getElementById('dialogSettings'));
+          syncHeaderSubtitle();
+          renderAll();
+          showToast('Dados fictícios de exemplo carregados!');
+        });
 
         // Privacy Toggle
         document.getElementById('btnTogglePrivacy').addEventListener('click', () => {
@@ -4797,12 +5285,12 @@
 
         // Tithe modal events
         document.getElementById('btnTitheFull').addEventListener('click', () => {
-          const targetMonth = state.activeMonth === 'all' ? '2026-12' : state.activeMonth;
+          const targetMonth = state.activeMonth === 'all' ? getCurrentMonthKey() : state.activeMonth;
           const m = getMonthMetrics(targetMonth);
           document.getElementById('titheAmount').value = (m.titheRemaining > 0 ? m.titheRemaining : m.titheDue).toFixed(2);
         });
         document.getElementById('btnTitheHalf').addEventListener('click', () => {
-          const targetMonth = state.activeMonth === 'all' ? '2026-12' : state.activeMonth;
+          const targetMonth = state.activeMonth === 'all' ? getCurrentMonthKey() : state.activeMonth;
           const m = getMonthMetrics(targetMonth);
           document.getElementById('titheAmount').value = round2((m.titheRemaining > 0 ? m.titheRemaining : m.titheDue) / 2).toFixed(2);
         });
@@ -4810,7 +5298,7 @@
         document.getElementById('titheForm').addEventListener('submit', (e) => {
           e.preventDefault();
           if (!e.target.reportValidity()) return;
-          const targetMonth = state.activeMonth === 'all' ? '2026-12' : state.activeMonth;
+          const targetMonth = state.activeMonth === 'all' ? getCurrentMonthKey() : state.activeMonth;
           const amount = round2(parseFloat(document.getElementById('titheAmount').value));
           const date = document.getElementById('titheDate').value;
           const note = document.getElementById('titheNote').value.trim();
@@ -4829,28 +5317,27 @@
           showToast(`Entrega de dízimo (${fmtBRL(amount)}) registrada!`);
         });
 
-        // Mobile actions drawer
-        const mobBtn = document.getElementById('btnToggleMobileActions');
-        const mobDrawer = document.getElementById('mobileActionsDrawer');
-        mobBtn.addEventListener('click', () => {
-          const open = mobDrawer.classList.toggle('open');
-          mobBtn.setAttribute('aria-expanded', String(open));
+        // Backup & Clear All inside Settings
+        document.getElementById('btnExportJson').addEventListener('click', exportBackupJson);
+        const jsonInp = document.getElementById('jsonFileInput');
+        document.getElementById('btnImportJson').addEventListener('click', () => { jsonInp.value = ''; jsonInp.click(); });
+        jsonInp.addEventListener('change', () => handleImportBackup(jsonInp.files?.[0]));
+        document.getElementById('btnResetData').addEventListener('click', () => {
+          closeDialog(document.getElementById('dialogSettings'));
+          openDialog('dialogConfirmReset');
         });
 
-        ['btnExportJson', 'btnExportJsonMob'].forEach(id => document.getElementById(id).addEventListener('click', exportBackupJson));
-        const jsonInp = document.getElementById('jsonFileInput');
-        ['btnImportJson', 'btnImportJsonMob'].forEach(id => document.getElementById(id).addEventListener('click', () => { jsonInp.value = ''; jsonInp.click(); }));
-        jsonInp.addEventListener('change', () => handleImportBackup(jsonInp.files?.[0]));
-        ['btnResetData', 'btnResetDataMob'].forEach(id => document.getElementById(id).addEventListener('click', () => openDialog('dialogConfirmReset')));
-
         document.getElementById('btnConfirmResetAction').addEventListener('click', () => {
+          const keepName = state.profileName;
+          const keepTithe = state.titheEnabled;
           const keepPrivacy = state.privacyMode;
-          state = createInitialState();
+          state = createEmptyState(keepName, keepTithe);
+          state.onboardingCompleted = true;
           state.privacyMode = keepPrivacy;
           saveState();
           closeDialog(document.getElementById('dialogConfirmReset'));
           renderAll();
-          showToast('Dados iniciais de Dezembro/2026 restaurados!');
+          showToast('Todos os dados foram limpos! Painel zerado.');
         });
 
         document.getElementById('btnOpenImportStatement').addEventListener('click', () => {
@@ -4880,16 +5367,17 @@
         }
 
         document.getElementById('btnLoadSampleStatement').addEventListener('click', () => {
+          const [y, m] = getCurrentMonthKey().split('-');
           document.getElementById('statementPasteArea').value = [
             'Data,Valor,Descrição',
-            '05/01/2027,1520.00,Transferência recebida PJ',
-            '06/01/2027,-900.00,Aluguel Janeiro',
-            '07/01/2027,-250.00,Aplicação RDB',
-            '09/01/2027,180.00,Resgate RDB',
-            '10/01/2027,-129.00,Recarga Redemob Transporte Público',
-            '12/01/2027,-34.50,Uber *Trip Centro',
-            '14/01/2027,-42.90,iFood *Hamburgueria',
-            '15/01/2027,-410.20,Supermercado Assai'
+            `05/${m}/${y},3200.00,Salário Mensal`,
+            `06/${m}/${y},-1200.00,Aluguel Residencial`,
+            `07/${m}/${y},-300.00,Aplicação RDB`,
+            `09/${m}/${y},150.00,Resgate RDB`,
+            `10/${m}/${y},-140.00,Recarga Transporte Público`,
+            `12/${m}/${y},-32.50,Uber *Trip Centro`,
+            `14/${m}/${y},-48.90,iFood *Restaurante`,
+            `15/${m}/${y},-385.40,Supermercado Central`
           ].join('\n');
           analyzeStatement();
         });
@@ -4910,8 +5398,6 @@
           showToast(`${cnt} lançamentos importados (${rdbCnt} RDB isolados).`);
         });
 
-        document.getElementById('capModeActiveMonth').addEventListener('click', () => { state.capCompareMode = 'selected'; saveState(true); renderCapsAndBills(); renderNavBadges(); });
-        document.getElementById('capModeDecBase').addEventListener('click', () => { state.capCompareMode = '2026-12'; saveState(true); renderCapsAndBills(); renderNavBadges(); });
         document.getElementById('btnAddCap').addEventListener('click', () => openCapModal(null));
         document.getElementById('btnAddBill').addEventListener('click', () => openBillModal(null));
 
@@ -4954,9 +5440,11 @@
             renderSimulator();
           });
         };
+        bindSim('simUberBase', 'uberBase', v => Math.max(0, parseFloat(v) || 0));
         bindSim('simBusFare', 'busFare', v => Math.max(0, parseFloat(v) || 0));
         bindSim('simTripsPerWeek', 'tripsPerWeek', v => Math.max(0, parseInt(v, 10) || 0));
         bindSim('simUberMigrationPct', 'uberMigrationPct', v => parseInt(v, 10) || 0);
+        bindSim('simDeliveryBase', 'deliveryBase', v => Math.max(0, parseFloat(v) || 0));
         bindSim('simDeliveryCap', 'deliveryCap', v => Math.max(0, parseFloat(v) || 0));
         bindSim('simGroceryBoost', 'groceryBoost', v => Math.max(0, parseFloat(v) || 0));
         bindSim('simExtraBoost', 'extraBoost', v => Math.max(0, parseFloat(v) || 0));
@@ -5001,7 +5489,7 @@
           } else {
             state.debts.push({
               id: uid('debt'), name, priority, tag,
-              group: /pj/i.test(name) ? 'pj' : /pf|nubank/i.test(name) ? 'pf' : 'other',
+              group: /empr[eé]stimo|financiamento|pj/i.test(name) ? 'pj' : /cart[aã]o|fatura|cr[eé]dito/i.test(name) ? 'pf' : 'other',
               originalAmount: orig, paidAmount: paid,
               installments: sMonth ? [{ month: sMonth, amount: orig, paid }] : [],
               payments: []
@@ -5070,7 +5558,7 @@
       }
 
       populateCategorySelect(document.getElementById('txCategory'), EXPENSE_CATEGORIES, EXPENSE_CATEGORIES[2]);
-      document.getElementById('txDate').value = '2026-12-27';
+      document.getElementById('txDate').value = getTodayISO();
       renderTransactionFormMode();
       wireEvents();
       updateAuthView();
