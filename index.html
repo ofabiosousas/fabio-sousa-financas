@@ -7,11 +7,15 @@
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Fabio Sousa Finanças" />
-  <meta name="description" content="Fabio Sousa Finanças — Controle financeiro pessoal simples, dízimo 10%, limites de gasto, simulador de economia e saída de dívidas." />
+  <meta name="apple-mobile-web-app-title" content="Finanças Pessoais" />
+  <meta name="description" content="Finanças Pessoais — Controle financeiro simples, dízimo 10%, contas fixas, limites de gasto, simulador de economia e saída de dívidas." />
+  <title>Finanças Pessoais — Controle Financeiro &amp; Modo Resgate</title>
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Finanças Pessoais" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>Fabio Sousa Finanças — Controle Financeiro &amp; Modo Resgate</title>
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -19,7 +23,7 @@
 
     html {
       color-scheme: light;
-      background-color: #f4f7fc;
+      background-color: #f3f6fc;
       color: #0f172a;
       font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 15px;
@@ -28,32 +32,25 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    /* Fast GPU-friendly light gradient (NO background-attachment: fixed so mobile scrolls at 60fps) */
     body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: #f4f7fc;
-      background-image:
-        radial-gradient(circle at 8% 4%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 92% 10%, rgba(16, 185, 129, 0.13) 0%, transparent 40%),
-        radial-gradient(circle at 52% 88%, rgba(14, 165, 233, 0.10) 0%, transparent 46%),
-        linear-gradient(180deg, #f8fafd 0%, #eef3fa 100%);
-      background-attachment: fixed;
+      background: linear-gradient(165deg, #f8fbff 0%, #eff5fd 52%, #eef7f4 100%);
       color: #0f172a;
       accent-color: #2563eb;
       overflow-x: hidden;
     }
 
-    /* Light Glass Design Tokens — Fabio Sousa Finanças */
-    .fs-app {
-      --bg-page: #f4f7fc;
-      --glass-surface: rgba(255, 255, 255, 0.80);
-      --glass-strong: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-inset: rgba(241, 245, 252, 0.88);
-      --surface-track: rgba(203, 213, 225, 0.58);
+    .fp-app {
+      --bg-page: #f3f6fc;
+      --glass-surface: rgba(255, 255, 255, 0.92);
+      --glass-strong: rgba(255, 255, 255, 0.98);
+      --surface-inset: #f1f5fc;
+      --surface-track: #dbe3ef;
 
-      --border-glass: rgba(255, 255, 255, 0.90);
+      --border-glass: rgba(255, 255, 255, 0.96);
       --border-subtle: rgba(148, 163, 184, 0.28);
       --border-control: rgba(100, 116, 139, 0.34);
       --border-focus: #2563eb;
@@ -63,7 +60,6 @@
       --text-muted: #64748b;
 
       --accent-base: #2563eb;
-      --accent-end: #0ea5e9;
       --accent-soft: rgba(37, 99, 235, 0.10);
       --accent-border: rgba(37, 99, 235, 0.24);
 
@@ -86,9 +82,9 @@
       --risk-soft: rgba(239, 68, 68, 0.12);
       --risk-border: rgba(239, 68, 68, 0.28);
 
-      --shadow-glass: 0 8px 28px -10px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --shadow-hover: 0 14px 34px -12px rgba(37, 99, 235, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-      --shadow-hero: 0 18px 42px -14px rgba(37, 99, 235, 0.36);
+      --shadow-glass: 0 6px 20px -10px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+      --shadow-hover: 0 12px 28px -12px rgba(37, 99, 235, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+      --shadow-hero: 0 14px 34px -12px rgba(37, 99, 235, 0.36);
 
       --font-ui: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -110,8 +106,8 @@
 
     .money-xl {
       font-family: var(--font-ui);
-      font-size: 32px;
-      line-height: 38px;
+      font-size: 30px;
+      line-height: 36px;
       font-weight: 800;
       letter-spacing: -0.6px;
       font-variant-numeric: tabular-nums;
@@ -123,8 +119,8 @@
 
     .money-lg {
       font-family: var(--font-ui);
-      font-size: 22px;
-      line-height: 28px;
+      font-size: 21px;
+      line-height: 27px;
       font-weight: 700;
       letter-spacing: -0.3px;
       font-variant-numeric: tabular-nums;
@@ -132,7 +128,7 @@
 
     .money-md {
       font-family: var(--font-ui);
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 22px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
@@ -164,89 +160,228 @@
       white-space: nowrap !important;
     }
 
-    /* Sticky Frosted Glass Top Header */
+    /* ================================================= */
+    /* AUTH SCREEN (LOGIN & CADASTRO POR NOME + TELEFONE)*/
+    /* ================================================= */
+    .auth-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 88%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        linear-gradient(165deg, #f8fbff 0%, #eef4fc 100%);
+    }
+
+    [hidden],
+    .auth-screen[hidden] {
+      display: none !important;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #ffffff;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px -16px rgba(15, 23, 42, 0.16), inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .auth-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: #eef3fa;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .auth-switch-btn {
+      min-height: 40px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .auth-switch-btn.active {
+      background: #ffffff;
+      color: var(--accent-base);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .auth-error {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--risk-soft);
+      border: 1px solid var(--risk-border);
+      color: var(--risk);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* App Container */
+    .app-shell[hidden] {
+      display: none !important;
+    }
+
+    /* Compact Sticky Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     }
 
     .topbar-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
-    @media (min-width: 640px) {
-      .topbar-inner { padding: 13px 20px; }
+    @media (min-width: 768px) {
+      .topbar-inner { padding: 12px 20px; gap: 12px; }
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    @media (min-width: 640px) {
+      .brand { gap: 10px; }
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 14px -5px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    @media (min-width: 640px) {
+      .brand-logo { width: 38px; height: 38px; border-radius: 12px; }
     }
 
     .brand-title {
       margin: 0;
-      font-size: 18px;
-      line-height: 22px;
+      font-size: 15.5px;
+      line-height: 19px;
       font-weight: 800;
       color: var(--text-primary);
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 18px; line-height: 22px; }
     }
 
     .brand-pill {
-      font-size: 10.5px;
-      line-height: 15px;
+      display: none;
+      font-size: 10px;
+      line-height: 14px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       text-transform: uppercase;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: var(--radius-pill);
       background: var(--ok-soft);
       color: var(--ok);
       border: 1px solid var(--ok-border);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .brand-pill { display: inline-flex; }
     }
 
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      line-height: 15px;
+      margin: 1px 0 0;
+      font-size: 11px;
+      line-height: 14px;
       color: var(--text-muted);
-      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub { font-size: 11.5px; line-height: 15px; }
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .actions-desktop {
@@ -272,40 +407,45 @@
       display: flex;
     }
 
-    @media (min-width: 980px) {
+    .btn-label-desktop {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .btn-label-desktop { display: inline; }
+    }
+
+    @media (min-width: 1024px) {
       .actions-desktop { display: flex; }
       .actions-mobile-btn,
       .actions-mobile-drawer { display: none !important; }
     }
 
-    /* Buttons (Light + Glass) */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 0 15px;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 13px;
       border-radius: var(--radius-pill);
       font-family: var(--font-ui);
       font-size: 13px;
       line-height: 18px;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text-primary);
       border: 1px solid var(--border-control);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
     }
 
     .btn:hover {
       background: #ffffff;
       border-color: rgba(37, 99, 235, 0.45);
-      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.12);
     }
 
     .btn:active { transform: translateY(1px); }
@@ -325,7 +465,7 @@
       background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.50);
     }
 
     .btn-primary:hover {
@@ -337,16 +477,15 @@
       background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 8px 20px -8px rgba(15, 118, 110, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 16px -6px rgba(15, 118, 110, 0.42);
     }
 
     .btn-teal:hover {
       background: linear-gradient(135deg, #115e59 0%, #0d9488 100%);
-      border-color: transparent;
     }
 
     .btn-risk {
-      background: rgba(254, 242, 242, 0.90);
+      background: #fef2f2;
       border-color: var(--risk-border);
       color: var(--risk);
     }
@@ -366,7 +505,6 @@
       background: transparent;
       border-color: transparent;
       box-shadow: none;
-      backdrop-filter: none;
       color: var(--accent-base);
       padding: 0 10px;
       min-height: 36px;
@@ -377,12 +515,11 @@
     .btn-text:hover {
       background: var(--accent-soft);
       border-color: transparent;
-      box-shadow: none;
     }
 
     .btn-sm {
-      min-height: 36px;
-      padding: 0 12px;
+      min-height: 34px;
+      padding: 0 11px;
       font-size: 12.5px;
     }
 
@@ -397,38 +534,36 @@
       background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.55);
     }
 
     body.privacy-on .privacy-blur-input:not(:focus) {
       filter: blur(5px);
-      transition: filter 0.15s ease;
     }
 
     /* Main Container */
     .main-wrap {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 16px 14px 104px;
+      padding: 14px 12px 102px;
     }
 
     @media (min-width: 640px) {
-      .main-wrap { padding: 20px 20px 104px; }
+      .main-wrap { padding: 18px 20px 104px; }
     }
 
     @media (min-width: 768px) {
-      .main-wrap { padding: 24px 20px 64px; }
+      .main-wrap { padding: 22px 20px 64px; }
     }
 
     /* 5-BUTTON GLASS PAGE NAVIGATION MENU */
     .nav-menu-section {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .nav-menu-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 8px;
     }
 
     @media (min-width: 640px) {
@@ -443,24 +578,31 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 13px;
-      border-radius: var(--radius-lg);
+      gap: 9px;
+      padding: 11px 11px;
+      border-radius: 16px;
       text-align: left;
       background: var(--glass-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--border-glass);
       box-shadow: var(--shadow-glass);
       color: var(--text-primary);
       cursor: pointer;
-      min-height: 62px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      min-height: 58px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    @media (min-width: 768px) {
+      .nav-tile {
+        background: rgba(255, 255, 255, 0.80);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 12px 13px;
+      }
     }
 
     .nav-tile:hover {
-      transform: translateY(-2px);
-      background: var(--glass-strong);
+      transform: translateY(-1px);
+      background: #ffffff;
       box-shadow: var(--shadow-hover);
       border-color: rgba(37, 99, 235, 0.35);
     }
@@ -473,28 +615,25 @@
       background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
       border-color: rgba(255, 255, 255, 0.45);
       color: #ffffff;
-      box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .nav-tile-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow: inset 0 1px 0 #ffffff, 0 4px 10px -4px rgba(15, 23, 42, 0.10);
+      background: #f1f6fe;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: inset 0 1px 0 #ffffff;
       color: var(--accent-base);
     }
 
     .nav-tile[aria-selected="true"] .nav-tile-icon {
       background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border-color: rgba(255, 255, 255, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
       color: #ffffff;
     }
 
@@ -503,22 +642,22 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .nav-tile-title {
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 17px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
 
     .nav-tile-sub {
-      font-size: 11.5px;
-      line-height: 15px;
+      font-size: 11px;
+      line-height: 14px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -526,15 +665,15 @@
     }
 
     .nav-tile[aria-selected="true"] .nav-tile-sub {
-      color: rgba(255, 255, 255, 0.88);
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .nav-badge {
       font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 16px;
+      font-size: 10.5px;
+      line-height: 15px;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: var(--radius-pill);
       background: var(--accent-soft);
       color: var(--accent-base);
@@ -548,27 +687,25 @@
 
     .nav-tile[aria-selected="true"] .nav-badge,
     .nav-tile[aria-selected="true"] .nav-badge.is-risk {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.25);
       color: #ffffff;
     }
 
-    /* Page Guide Banner (Clear explanation of what each page does) */
+    /* Page Guide Banner */
     .page-guide {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 13px 16px;
+      gap: 11px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(37, 99, 235, 0.18);
-      box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.08);
     }
 
     .page-guide-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 10px;
       background: var(--accent-soft);
       color: var(--accent-base);
@@ -579,35 +716,35 @@
 
     .page-guide-title {
       margin: 0;
-      font-size: 14px;
-      line-height: 19px;
+      font-size: 13.5px;
+      line-height: 18px;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .page-guide-desc {
       margin: 2px 0 0;
-      font-size: 13px;
-      line-height: 18px;
+      font-size: 12.5px;
+      line-height: 17px;
       color: var(--text-secondary);
     }
 
-    /* Mobile Floating Frosted Glass Bottom Bar */
+    /* Mobile Floating Glass Bottom Dock */
     .bottom-nav {
       position: fixed;
       left: 10px;
       right: 10px;
       bottom: max(10px, env(safe-area-inset-bottom));
       z-index: 45;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #ffffff;
+      box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(15, 23, 42, 0.08);
       border-radius: 20px;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      padding: 6px 4px;
+      padding: 5px 4px;
     }
 
     .bottom-nav-btn {
@@ -637,28 +774,25 @@
       .bottom-nav { display: none; }
     }
 
-    /* Panel Stack */
     .panel-stack {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     /* Filter Chips */
     .chips-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .chip {
       height: 36px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: var(--radius-pill);
       background: var(--glass-surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-control);
       color: var(--text-secondary);
       font-family: var(--font-ui);
@@ -667,8 +801,8 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: all 0.15s ease;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+      transition: all 0.14s ease;
     }
 
     .chip:hover {
@@ -681,37 +815,40 @@
       background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.5);
+      box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.48);
     }
 
-    /* Frosted Glass Cards */
+    /* Cards (Lightweight Glass on Mobile, Frosted Blur on Desktop) */
     .card {
       background: var(--glass-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-glass);
     }
 
-    @media (min-width: 640px) {
-      .card { padding: 20px; }
+    @media (min-width: 768px) {
+      .card {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-title {
       margin: 0;
-      font-size: 17px;
-      line-height: 23px;
+      font-size: 16.5px;
+      line-height: 22px;
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.015em;
@@ -719,8 +856,8 @@
 
     .section-sub {
       margin: 2px 0 0;
-      font-size: 13px;
-      line-height: 18px;
+      font-size: 12.5px;
+      line-height: 17px;
       color: var(--text-muted);
     }
 
@@ -728,7 +865,7 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 900px) {
@@ -741,13 +878,13 @@
     .hero-balance-card {
       background: linear-gradient(125deg, #1d4ed8 0%, #2563eb 48%, #0ea5e9 100%);
       border-radius: var(--radius-xl);
-      padding: 20px 22px;
-      min-height: 198px;
+      padding: 18px 20px;
+      min-height: 188px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       position: relative;
       overflow: hidden;
       box-shadow: var(--shadow-hero);
@@ -757,12 +894,12 @@
     .hero-balance-card::before {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
-      top: -90px;
-      right: -70px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 70%);
+      top: -85px;
+      right: -65px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -771,7 +908,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 16px;
       font-weight: 700;
       letter-spacing: 0.4px;
@@ -784,9 +921,7 @@
     .hero-glass-tag {
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.20);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.30);
     }
 
@@ -795,7 +930,7 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .hero-foot {
@@ -804,20 +939,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 18px;
-      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 17px;
+      padding: 9px 12px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
 
-    /* Quick Action Glass Boxes */
+    /* Quick Action Boxes */
     .quick-actions-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -829,40 +962,36 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 11px 4px;
-      border-radius: 16px;
+      gap: 6px;
+      padding: 10px 4px;
+      border-radius: 15px;
       background: var(--glass-surface);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
       border: 1px solid var(--border-glass);
       box-shadow: var(--shadow-glass);
       color: var(--text-primary);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
     .quick-action:hover {
       transform: translateY(-2px);
       background: #ffffff;
       border-color: rgba(37, 99, 235, 0.35);
-      box-shadow: var(--shadow-hover);
     }
 
     .quick-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(14, 165, 233, 0.18));
       border: 1px solid rgba(37, 99, 235, 0.20);
       color: var(--accent-base);
       display: grid;
       place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .quick-label {
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 15px;
       font-weight: 700;
       color: var(--text-primary);
@@ -872,61 +1001,58 @@
     /* KPI Stat Cards */
     .kpi-grid-4 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 480px) {
-      .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     @media (min-width: 960px) {
-      .kpi-grid-4.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .kpi-grid-4.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     }
 
     .stat-card {
       background: var(--glass-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--border-glass);
-      border-radius: var(--radius-lg);
-      padding: 15px 16px;
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       box-shadow: var(--shadow-glass);
+      min-width: 0;
     }
 
     .stat-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .stat-label {
-      font-size: 13px;
-      line-height: 18px;
+      font-size: 12.5px;
+      line-height: 16px;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .stat-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 16px;
       color: var(--text-secondary);
       font-family: var(--font-mono);
+      word-break: break-word;
     }
 
     /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
+      gap: 4px;
+      padding: 2px 9px;
       border-radius: var(--radius-pill);
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 16px;
       font-weight: 700;
       white-space: nowrap;
@@ -939,14 +1065,12 @@
     .badge-accent { background: var(--accent-soft); color: var(--accent-base); border: 1px solid var(--accent-border); }
     .badge-neutral { background: rgba(148, 163, 184, 0.16); color: var(--text-secondary); border: 1px solid rgba(148, 163, 184, 0.25); }
 
-    /* Frosted Glass Alert Banners */
+    /* Alerts */
     .glass-alert {
-      background: rgba(255, 251, 235, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: #fffbeb;
       border: 1px solid var(--warn-border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
+      padding: 14px 15px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
@@ -954,20 +1078,9 @@
       box-shadow: var(--shadow-glass);
     }
 
-    .glass-alert.is-info {
-      background: rgba(239, 246, 255, 0.84);
-      border-color: var(--accent-border);
-    }
-
-    .glass-alert.is-ok {
-      background: rgba(236, 253, 245, 0.86);
-      border-color: var(--ok-border);
-    }
-
-    .glass-alert.is-teal {
-      background: rgba(240, 253, 250, 0.88);
-      border-color: var(--teal-border);
-    }
+    .glass-alert.is-info { background: #eff6ff; border-color: var(--accent-border); }
+    .glass-alert.is-ok { background: #ecfdf5; border-color: var(--ok-border); }
+    .glass-alert.is-teal { background: #f0fdfa; border-color: var(--teal-border); }
 
     .glass-alert-icon {
       width: 36px;
@@ -976,18 +1089,17 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 4px 10px -4px rgba(15, 23, 42, 0.10);
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.2);
     }
 
     .glass-alert-body {
-      flex: 1;
-      min-width: 190px;
+      flex: 1 1 200px;
+      min-width: 0;
     }
 
     .glass-alert-title {
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 20px;
       font-weight: 700;
       color: var(--text-primary);
@@ -995,7 +1107,7 @@
     }
 
     .glass-alert-desc {
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 18px;
       color: var(--text-secondary);
       margin: 2px 0 0;
@@ -1004,18 +1116,17 @@
     /* Progress Bars */
     .progress-bar {
       width: 100%;
-      height: 11px;
+      height: 10px;
       background: var(--surface-track);
       border-radius: var(--radius-pill);
       overflow: hidden;
       position: relative;
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
     .progress-fill {
       height: 100%;
       border-radius: var(--radius-pill);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.3s ease;
     }
 
     .fill-ok { background: linear-gradient(90deg, #059669, #10b981, #34d399); }
@@ -1035,20 +1146,18 @@
     /* Goal & Dízimo Cards */
     .goal-card {
       background: var(--glass-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       box-shadow: var(--shadow-glass);
     }
 
     .goal-card.is-tithe {
-      background: linear-gradient(155deg, rgba(240, 253, 250, 0.90) 0%, rgba(255, 255, 255, 0.84) 100%);
+      background: linear-gradient(155deg, #f0fdfa 0%, #ffffff 100%);
       border-color: var(--teal-border);
     }
 
@@ -1056,7 +1165,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -1065,54 +1174,34 @@
       align-items: center;
       gap: 12px;
       min-width: 0;
+      flex: 1 1 200px;
     }
 
     .icon-glass {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(203, 213, 225, 0.65);
-      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #f8fafc;
+      border: 1px solid rgba(203, 213, 225, 0.72);
+      box-shadow: 0 3px 8px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
       color: var(--text-secondary);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .icon-glass.is-accent {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.16));
-      border-color: var(--accent-border);
-      color: var(--accent-base);
-    }
-
-    .icon-glass.is-ok {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(52, 211, 153, 0.14));
-      border-color: var(--ok-border);
-      color: var(--ok);
-    }
-
-    .icon-glass.is-teal {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(15, 118, 110, 0.12));
-      border-color: var(--teal-border);
-      color: var(--teal);
-    }
-
-    .icon-glass.is-risk {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(248, 113, 113, 0.14));
-      border-color: var(--risk-border);
-      color: var(--risk);
-    }
+    .icon-glass.is-accent { background: #eff6ff; border-color: var(--accent-border); color: var(--accent-base); }
+    .icon-glass.is-ok { background: #ecfdf5; border-color: var(--ok-border); color: var(--ok); }
+    .icon-glass.is-teal { background: #f0fdfa; border-color: var(--teal-border); color: var(--teal); }
+    .icon-glass.is-risk { background: #fef2f2; border-color: var(--risk-border); color: var(--risk); }
 
     .goal-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 18px;
       color: var(--text-secondary);
     }
@@ -1139,29 +1228,29 @@
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (min-width: 860px) {
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     }
 
-    /* Donut Chart Layout */
+    /* Donut Layout */
     .donut-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 18px;
       align-items: center;
     }
 
     @media (min-width: 520px) {
-      .donut-grid { grid-template-columns: 180px 1fr; }
+      .donut-grid { grid-template-columns: 176px 1fr; }
     }
 
     .donut-legend {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .donut-legend-row {
@@ -1170,10 +1259,9 @@
       gap: 10px;
       padding: 7px 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.60);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: #f8fafd;
+      border: 1px solid rgba(148, 163, 184, 0.18);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .donut-legend-row:hover {
@@ -1188,11 +1276,11 @@
       flex-shrink: 0;
     }
 
-    /* Grouped Glass List */
+    /* ======================================================= */
+    /* MOBILE-SAFE LIST ROWS (FIXED: NEVER SQUISHES TEXT!)     */
+    /* ======================================================= */
     .glass-list {
       background: var(--glass-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
       padding: 6px 14px;
@@ -1203,12 +1291,11 @@
 
     .list-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 4px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 13px 2px;
       border-bottom: 1px solid var(--border-subtle);
-      flex-wrap: wrap;
     }
 
     .list-row:last-child { border-bottom: none; }
@@ -1216,9 +1303,9 @@
     .list-row-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      width: 100%;
       min-width: 0;
-      flex: 1;
     }
 
     .list-row-text {
@@ -1231,31 +1318,70 @@
       line-height: 20px;
       font-weight: 600;
       color: var(--text-primary);
-      word-break: break-word;
+      overflow-wrap: break-word;
     }
 
     .list-row-sub {
       font-size: 12.5px;
-      line-height: 18px;
+      line-height: 17px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
+      margin-top: 2px;
     }
 
     .list-row-right {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+
+    .list-row-right.compact-right {
+      padding-top: 0;
+      border-top: none;
+      justify-content: flex-end;
+    }
+
+    .row-actions-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
+    @media (min-width: 680px) {
+      .list-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .list-row-left {
+        width: auto;
+        flex: 1 1 240px;
+      }
+      .list-row-right {
+        width: auto;
+        justify-content: flex-end;
+        padding-top: 0;
+        border-top: none;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Cap Row (Mobile-safe stacked icon + bar) */
     .cap-row {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 4px;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 2px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -1273,15 +1399,15 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    /* Forms & Inputs (16px on mobile prevents iOS zoom) */
+    /* Forms & Inputs (16px on mobile avoids iOS zoom) */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 13px;
+      gap: 12px;
     }
 
     @media (min-width: 640px) {
@@ -1304,6 +1430,8 @@
     }
 
     input[type="text"],
+    input[type="tel"],
+    input[type="password"],
     input[type="number"],
     input[type="date"],
     select,
@@ -1313,16 +1441,18 @@
       padding: 10px 14px;
       border-radius: 12px;
       border: 1.5px solid rgba(148, 163, 184, 0.36);
-      background: rgba(255, 255, 255, 0.90);
+      background: #ffffff;
       color: var(--text-primary);
       font-family: var(--font-ui);
       font-size: 16px;
       line-height: 22px;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     @media (min-width: 768px) {
       input[type="text"],
+      input[type="tel"],
+      input[type="password"],
       input[type="number"],
       input[type="date"],
       select,
@@ -1332,18 +1462,16 @@
       }
     }
 
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    input[type="date"]:focus,
+    input:focus,
     select:focus,
     textarea:focus {
-      background: #ffffff;
       border-color: var(--accent-base);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     input[type="number"],
-    input[type="date"] {
+    input[type="date"],
+    input[type="tel"] {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
     }
@@ -1379,8 +1507,8 @@
     }
 
     input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       accent-color: #059669;
       cursor: pointer;
       flex-shrink: 0;
@@ -1389,11 +1517,9 @@
     /* Debt Cards */
     .debt-card {
       background: var(--glass-surface);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
       border: 1px solid var(--border-glass);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1412,9 +1538,9 @@
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 16px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.78);
+      background: #f8fafc;
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
     }
@@ -1432,22 +1558,22 @@
       overflow-x: auto;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.76);
+      background: #ffffff;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 520px;
+      min-width: 500px;
       font-size: 13px;
     }
 
     th {
       text-align: left;
-      padding: 11px 14px;
-      background: rgba(241, 245, 252, 0.92);
+      padding: 10px 12px;
+      background: #f1f5fc;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.3px;
       text-transform: uppercase;
@@ -1455,7 +1581,7 @@
     }
 
     td {
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.18);
       color: var(--text-primary);
     }
@@ -1470,18 +1596,16 @@
       display: block;
     }
 
-    /* Native Modal Dialogs (Centered on Desktop, Bottom Sheet on Mobile) */
+    /* Native Modal Dialogs (Bottom Sheet on Mobile) */
     dialog {
       padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      border: 1px solid #ffffff;
       border-radius: var(--radius-xl);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: #ffffff;
       color: var(--text-primary);
-      width: min(94vw, 600px);
+      width: min(94vw, 580px);
       max-height: 90vh;
-      box-shadow: 0 28px 64px -12px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.28);
     }
 
     @media (max-width: 639px) {
@@ -1499,8 +1623,7 @@
     }
 
     dialog::backdrop {
-      background: rgba(15, 23, 42, 0.40);
-      backdrop-filter: blur(5px);
+      background: rgba(15, 23, 42, 0.42);
       overflow: hidden;
       overscroll-behavior: contain;
     }
@@ -1510,23 +1633,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 16px 20px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.98);
+      background: #ffffff;
       z-index: 2;
     }
 
     .dialog-head h2 {
       margin: 0;
       font-size: 17px;
-      line-height: 23px;
+      line-height: 22px;
       font-weight: 700;
     }
 
     .dialog-body {
-      padding: 16px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1537,38 +1660,37 @@
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
-      padding: 14px 20px max(14px, env(safe-area-inset-bottom));
+      padding: 13px 18px max(14px, env(safe-area-inset-bottom));
       border-top: 1px solid var(--border-subtle);
-      background: rgba(248, 250, 252, 0.94);
+      background: #f8fafc;
       flex-wrap: wrap;
     }
 
     .dropzone {
       border: 1.5px dashed rgba(37, 99, 235, 0.38);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 16px;
       text-align: center;
-      background: rgba(239, 246, 255, 0.55);
+      background: #eff6ff;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .dropzone:hover,
     .dropzone.dragover {
       border-color: var(--accent-base);
-      background: rgba(219, 234, 254, 0.65);
+      background: #dbeafe;
     }
 
     /* Toast */
     .toast-region {
       position: fixed;
-      bottom: 88px;
-      right: 16px;
+      bottom: 84px;
+      right: 14px;
       z-index: 100;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: min(92vw, 380px);
+      max-width: min(92vw, 360px);
       pointer-events: none;
     }
 
@@ -1577,22 +1699,20 @@
     }
 
     .toast {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: #ffffff;
       border: 1px solid var(--border-subtle);
       border-left: 4px solid var(--ok-bright);
       color: var(--text-primary);
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: var(--radius-md);
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.22);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       pointer-events: auto;
-      animation: toast-in 0.2s ease-out;
+      animation: toast-in 0.18s ease-out;
     }
 
     .toast.is-risk { border-left-color: var(--risk-bright); }
@@ -1605,10 +1725,10 @@
 
     .empty-state {
       text-align: center;
-      padding: 26px 16px;
+      padding: 24px 14px;
       color: var(--text-muted);
       font-size: 14px;
-      background: rgba(248, 250, 252, 0.72);
+      background: #f8fafc;
       border: 1px dashed var(--border-control);
       border-radius: var(--radius-md);
     }
@@ -1626,590 +1746,645 @@
     }
   </style>
 </head>
-<body class="fs-app">
-  <!-- TOP HEADER: FABIO SOUSA FINANÇAS -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <text x="16" y="21.5" text-anchor="middle" fill="#ffffff" font-family="Mona Sans, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.5">FS</text>
-            <path d="M7 25.5H25" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" />
+<body class="fp-app">
+  <!-- ================================================= -->
+  <!-- TELA DE LOGIN / CADASTRO (NOME E TELEFONE)        -->
+  <!-- ================================================= -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <text x="16" y="21.5" text-anchor="middle" fill="#ffffff" font-family="Mona Sans, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.5">FP</text>
+            <path d="M7 25.5H25" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round" />
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">Fabio Sousa Finanças <span class="brand-pill">Modo Resgate</span></h1>
-          <p class="brand-sub" id="saveStatusText">Salvo automaticamente no navegador</p>
+          <h1 style="margin:0;font-size:22px;line-height:28px;font-weight:800;letter-spacing:-0.02em;">Finanças Pessoais</h1>
+          <p class="t-body-sm c-muted" style="margin:4px 0 0;">Controle simples, dízimo 10% e Modo Resgate</p>
         </div>
       </div>
 
-      <div class="topbar-actions">
-        <button type="button" class="btn btn-privacy" id="btnTogglePrivacy" aria-pressed="false" title="Ocultar ou mostrar todos os valores financeiros">
-          <span id="privacyBtnIcon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          </span>
-          <span id="privacyBtnLabel">Ocultar valores</span>
-        </button>
+      <div class="auth-switch" role="tablist" aria-label="Escolher entre entrar ou criar conta">
+        <button type="button" class="auth-switch-btn active" id="btnAuthModeLogin" aria-selected="true">Entrar</button>
+        <button type="button" class="auth-switch-btn" id="btnAuthModeRegister" aria-selected="false">Criar Conta</button>
+      </div>
 
-        <button type="button" class="btn btn-primary" id="btnOpenImportStatement">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Importar Extrato
-        </button>
+      <div id="authErrorBox" class="auth-error" hidden></div>
 
-        <div class="actions-desktop">
-          <button type="button" class="btn" id="btnExportJson">Exportar Backup</button>
-          <button type="button" class="btn" id="btnImportJson">Importar Backup</button>
-          <button type="button" class="btn btn-risk" id="btnResetData">Resetar Dados</button>
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form id="loginForm" novalidate style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="loginPhone">Telefone (com DDD)</label>
+          <input type="tel" id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required data-error="loginPhone-err" />
+          <span class="error-msg" id="loginPhone-err">Informe seu telefone com DDD.</span>
         </div>
+        <div class="field">
+          <label for="loginPin">Senha ou PIN</label>
+          <input type="password" id="loginPin" autocomplete="current-password" placeholder="Sua senha ou PIN (mín. 4 dígitos)" required minlength="4" data-error="loginPin-err" />
+          <span class="error-msg" id="loginPin-err">Informe sua senha (mínimo 4 caracteres).</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;min-height:46px;font-size:15px;">Entrar na Conta</button>
+      </form>
 
-        <button type="button" class="btn actions-mobile-btn" id="btnToggleMobileActions" aria-expanded="false" aria-controls="mobileActionsDrawer">
-          Backup ▾
-        </button>
-      </div>
+      <!-- FORMULÁRIO DE CADASTRO (NOME + TELEFONE) -->
+      <form id="registerForm" novalidate hidden style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="regName">Seu nome</label>
+          <input type="text" id="regName" autocomplete="name" placeholder="Ex: Fabio Sousa" required minlength="2" data-error="regName-err" />
+          <span class="error-msg" id="regName-err">Informe seu nome (mínimo 2 letras).</span>
+        </div>
+        <div class="field">
+          <label for="regPhone">Telefone / WhatsApp (com DDD)</label>
+          <input type="tel" id="regPhone" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required data-error="regPhone-err" />
+          <span class="error-msg" id="regPhone-err">Informe um telefone válido com DDD.</span>
+        </div>
+        <div class="field">
+          <label for="regPin">Criar senha ou PIN</label>
+          <input type="password" id="regPin" autocomplete="new-password" placeholder="Mínimo 4 dígitos ou letras" required minlength="4" data-error="regPin-err" />
+          <span class="error-msg" id="regPin-err">Crie uma senha com pelo menos 4 caracteres.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;min-height:46px;font-size:15px;">Criar Conta e Acessar</button>
+      </form>
 
-      <div class="actions-mobile-drawer" id="mobileActionsDrawer">
-        <button type="button" class="btn btn-sm" id="btnExportJsonMob">Exportar Backup (JSON)</button>
-        <button type="button" class="btn btn-sm" id="btnImportJsonMob">Importar Backup (JSON)</button>
-        <button type="button" class="btn btn-sm btn-risk" id="btnResetDataMob">Resetar para Dados Iniciais</button>
-      </div>
+      <div class="auth-divider">ou</div>
 
-      <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+      <button type="button" class="btn" id="btnGuestAccess" style="width:100%;min-height:42px;">
+        Entrar sem cadastro (acesso rápido)
+      </button>
+
+      <p class="t-body-sm c-muted" style="margin:0;text-align:center;font-size:12px;">
+        Seus dados ficam salvos com segurança no navegador deste aparelho.
+      </p>
     </div>
-  </header>
+  </div>
 
-  <!-- MAIN CONTENT -->
-  <main class="main-wrap">
-    <!-- MENU INICIAL COM 5 BOTÕES DE PÁGINA -->
-    <nav class="nav-menu-section" aria-label="Menu principal de páginas">
-      <div class="nav-menu-grid" role="tablist" aria-label="Escolha uma página">
-        <button type="button" role="tab" class="nav-tile" id="tab-dashboard" aria-selected="true" tabindex="0" data-panel="panel-dashboard">
-          <span class="nav-tile-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-          </span>
-          <span class="nav-tile-text">
-            <span class="nav-tile-title"><span>Início</span></span>
-            <span class="nav-tile-sub">Resumo do mês e dízimo</span>
-          </span>
-        </button>
+  <!-- ================================================= -->
+  <!-- APLICATIVO PRINCIPAL: FINANÇAS PESSOAIS           -->
+  <!-- ================================================= -->
+  <div class="app-shell" id="appShell" hidden>
+    <!-- COMPACT STICKY HEADER -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+              <text x="16" y="21.5" text-anchor="middle" fill="#ffffff" font-family="Mona Sans, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.5">FP</text>
+              <path d="M7 25.5H25" stroke="rgba(255,255,255,0.68)" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">Finanças Pessoais <span class="brand-pill">Modo Resgate</span></h1>
+            <p class="brand-sub" id="saveStatusText">Salvo automaticamente</p>
+          </div>
+        </div>
 
-        <button type="button" role="tab" class="nav-tile" id="tab-caps" aria-selected="false" tabindex="-1" data-panel="panel-caps">
-          <span class="nav-tile-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-          </span>
-          <span class="nav-tile-text">
-            <span class="nav-tile-title">
-              <span>Contas &amp; Limites</span>
-              <span class="nav-badge" id="badgeCapsAlert">4</span>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-privacy" id="btnTogglePrivacy" aria-pressed="false" title="Ocultar ou mostrar todos os valores financeiros">
+            <span id="privacyBtnIcon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </span>
-            <span class="nav-tile-sub">Fixas e teto de gastos</span>
-          </span>
-        </button>
+            <span class="btn-label-desktop" id="privacyBtnLabel">Ocultar valores</span>
+          </button>
 
-        <button type="button" role="tab" class="nav-tile" id="tab-simulator" aria-selected="false" tabindex="-1" data-panel="panel-simulator">
-          <span class="nav-tile-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </span>
-          <span class="nav-tile-text">
-            <span class="nav-tile-title"><span>Economia</span></span>
-            <span class="nav-tile-sub">Simulador de cortes</span>
-          </span>
-        </button>
+          <button type="button" class="btn btn-primary" id="btnOpenImportStatement" title="Importar extrato CSV ou texto">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="btn-label-desktop">Importar Extrato</span>
+          </button>
 
-        <button type="button" role="tab" class="nav-tile" id="tab-debts" aria-selected="false" tabindex="-1" data-panel="panel-debts">
-          <span class="nav-tile-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          </span>
-          <span class="nav-tile-text">
-            <span class="nav-tile-title">
-              <span>Dívidas</span>
-              <span class="nav-badge is-risk" id="badgeUrgentDebts">3</span>
-            </span>
-            <span class="nav-tile-sub">Urgentes e 2027</span>
-          </span>
-        </button>
+          <div class="actions-desktop">
+            <button type="button" class="btn" id="btnExportJson">Exportar Backup</button>
+            <button type="button" class="btn" id="btnImportJson">Importar Backup</button>
+            <button type="button" class="btn btn-risk" id="btnResetData">Resetar</button>
+            <button type="button" class="btn" id="btnLogoutDesktop" title="Sair da conta">Sair</button>
+          </div>
 
-        <button type="button" role="tab" class="nav-tile" id="tab-transactions" aria-selected="false" tabindex="-1" data-panel="panel-transactions">
-          <span class="nav-tile-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          </span>
-          <span class="nav-tile-text">
-            <span class="nav-tile-title">
-              <span>Lançamentos</span>
-              <span class="nav-badge" id="badgeTxCount">11</span>
-            </span>
-            <span class="nav-tile-sub">Entradas e saídas</span>
-          </span>
-        </button>
+          <button type="button" class="btn btn-icon actions-mobile-btn" id="btnToggleMobileActions" aria-expanded="false" aria-controls="mobileActionsDrawer" aria-label="Mais opções">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+          </button>
+        </div>
+
+        <div class="actions-mobile-drawer" id="mobileActionsDrawer">
+          <button type="button" class="btn btn-sm" id="btnExportJsonMob">Exportar Backup (JSON)</button>
+          <button type="button" class="btn btn-sm" id="btnImportJsonMob">Importar Backup (JSON)</button>
+          <button type="button" class="btn btn-sm btn-risk" id="btnResetDataMob">Resetar Dados</button>
+          <button type="button" class="btn btn-sm" id="btnLogoutMob">Sair da Conta</button>
+        </div>
+
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
       </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-wrap">
+      <!-- MENU INICIAL COM 5 BOTÕES DE PÁGINA -->
+      <nav class="nav-menu-section" aria-label="Menu principal de páginas">
+        <div class="nav-menu-grid" role="tablist" aria-label="Escolha uma página">
+          <button type="button" role="tab" class="nav-tile" id="tab-dashboard" aria-selected="true" tabindex="0" data-panel="panel-dashboard">
+            <span class="nav-tile-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+            </span>
+            <span class="nav-tile-text">
+              <span class="nav-tile-title"><span>Início</span></span>
+              <span class="nav-tile-sub">Resumo e dízimo</span>
+            </span>
+          </button>
+
+          <button type="button" role="tab" class="nav-tile" id="tab-caps" aria-selected="false" tabindex="-1" data-panel="panel-caps">
+            <span class="nav-tile-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </span>
+            <span class="nav-tile-text">
+              <span class="nav-tile-title">
+                <span>Contas &amp; Limites</span>
+                <span class="nav-badge" id="badgeCapsAlert">4</span>
+              </span>
+              <span class="nav-tile-sub">Fixas e tetos</span>
+            </span>
+          </button>
+
+          <button type="button" role="tab" class="nav-tile" id="tab-simulator" aria-selected="false" tabindex="-1" data-panel="panel-simulator">
+            <span class="nav-tile-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <span class="nav-tile-text">
+              <span class="nav-tile-title"><span>Economia</span></span>
+              <span class="nav-tile-sub">Simulador de cortes</span>
+            </span>
+          </button>
+
+          <button type="button" role="tab" class="nav-tile" id="tab-debts" aria-selected="false" tabindex="-1" data-panel="panel-debts">
+            <span class="nav-tile-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </span>
+            <span class="nav-tile-text">
+              <span class="nav-tile-title">
+                <span>Dívidas</span>
+                <span class="nav-badge is-risk" id="badgeUrgentDebts">3</span>
+              </span>
+              <span class="nav-tile-sub">Urgentes e 2027</span>
+            </span>
+          </button>
+
+          <button type="button" role="tab" class="nav-tile" id="tab-transactions" aria-selected="false" tabindex="-1" data-panel="panel-transactions">
+            <span class="nav-tile-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </span>
+            <span class="nav-tile-text">
+              <span class="nav-tile-title">
+                <span>Lançamentos</span>
+                <span class="nav-badge" id="badgeTxCount">11</span>
+              </span>
+              <span class="nav-tile-sub">Entradas e saídas</span>
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- MONTH FILTER CHIPS -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <div class="chips-row" id="monthChipsRow" role="group" aria-label="Escolher mês"></div>
+        <span class="mono c-muted" style="font-size:12px;" id="activePeriodBadge"></span>
+      </div>
+
+      <!-- PÁGINA 1: INÍCIO -->
+      <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
+        <div class="panel-stack">
+          <div class="page-guide">
+            <div class="page-guide-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <div>
+              <p class="page-guide-title">Resumo do Mês (Raio-X)</p>
+              <p class="page-guide-desc">Veja quanto entrou, quanto saiu, o cálculo automático do <strong>Dízimo (10%)</strong>, os maiores ralos e seu progresso nas dívidas.</p>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div>
+              <div class="hero-balance-card" id="heroBalanceCard"></div>
+              <div class="quick-actions-grid" aria-label="Atalhos rápidos">
+                <button type="button" class="quick-action" id="qaNewExpense">
+                  <span class="quick-circle">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  </span>
+                  <span class="quick-label">Anotar</span>
+                </button>
+                <button type="button" class="quick-action" id="qaTithe">
+                  <span class="quick-circle" style="color:var(--teal);background:var(--teal-soft);border-color:var(--teal-border);">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </span>
+                  <span class="quick-label">Dízimo 10%</span>
+                </button>
+                <button type="button" class="quick-action" id="qaDebts">
+                  <span class="quick-circle">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  </span>
+                  <span class="quick-label">Dívidas</span>
+                </button>
+                <button type="button" class="quick-action" id="qaSimulate">
+                  <span class="quick-circle">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <span class="quick-label">Simular</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4" id="dashboardKpis"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="goal-card is-tithe" id="titheCard"></div>
+            <div class="goal-card" id="debtProgressCard"></div>
+          </div>
+
+          <div class="glass-alert is-info" id="dashboardRdbStrip"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Quanto Entrou × Quanto Saiu</h2>
+                  <p class="section-sub">Valores reais do mês (sem resgates/aplicações RDB)</p>
+                </div>
+                <span class="badge badge-neutral mono" id="barChartDiffBadge"></span>
+              </div>
+              <div id="barChartContainer"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Onde Foi Seu Dinheiro</h2>
+                  <p class="section-sub">Destaque para os maiores ralos (Uber/99 e Delivery)</p>
+                </div>
+                <span class="badge badge-risk mono" id="leaksBadge"></span>
+              </div>
+              <div class="donut-grid" id="donutChartContainer"></div>
+            </div>
+          </div>
+
+          <div class="glass-alert" id="leaksAlertBox"></div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Gastos por Categoria</h2>
+                <p class="section-sub">Toque em uma categoria para ver seus lançamentos</p>
+              </div>
+              <button type="button" class="btn btn-text" id="btnDashboardViewAllTx">Ver extrato →</button>
+            </div>
+            <div class="glass-list" id="dashboardCategories"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 2: CONTAS & LIMITES -->
+      <section role="tabpanel" id="panel-caps" aria-labelledby="tab-caps" hidden="until-found">
+        <div class="panel-stack">
+          <div class="page-guide">
+            <div class="page-guide-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <div>
+              <p class="page-guide-title">Contas Fixas e Limites de Gasto</p>
+              <p class="page-guide-desc">Controle o que vence todo mês (aluguel, mercado, transporte, assinaturas e dízimo) e acompanhe os limites com alertas em verde, amarelo e vermelho.</p>
+            </div>
+          </div>
+
+          <div class="glass-alert is-teal" id="capsTitheReminder"></div>
+          <div class="card" id="capsSummaryCard"></div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Limites de Gasto (Modo Resgate)</h2>
+                <p class="section-sub">Verde até 75% · Amarelo até 99% · Vermelho se passar do limite</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="chips-row" role="group" aria-label="Base de comparação dos limites">
+                  <button type="button" class="chip active" id="capModeActiveMonth">Mês Atual</button>
+                  <button type="button" class="chip" id="capModeDecBase">Base Dez/2026</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btnAddCap">+ Novo Limite</button>
+              </div>
+            </div>
+            <div class="glass-list" id="capsList"></div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Contas Fixas do Mês</h2>
+                <p class="section-sub">Marque quando pagar para acompanhar o que ainda está em aberto</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddBill">+ Nova Conta</button>
+            </div>
+            <div class="kpi-grid-4 cols-4" style="margin-bottom:12px;" id="billsSummaryKpis"></div>
+            <div class="glass-list" id="billsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 3: ECONOMIA -->
+      <section role="tabpanel" id="panel-simulator" aria-labelledby="tab-simulator" hidden="until-found">
+        <div class="panel-stack">
+          <div class="page-guide">
+            <div class="page-guide-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <p class="page-guide-title">Simulador de Economia</p>
+              <p class="page-guide-desc">Ajuste quanto vai trocar de Uber/99 por ônibus e reduzir em Delivery para descobrir em qual mês zera suas dívidas urgentes.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Transporte (Uber/99 → Ônibus)</h2>
+                  <p class="section-sub" id="simTranspSub">Base Dez/2026: R$ 525,59 em 35 corridas (R$ 15,02 por corrida)</p>
+                </div>
+                <span class="badge badge-ok mono" id="simTranspBadge"></span>
+              </div>
+
+              <div class="form-grid form-grid-2" style="margin-bottom:14px;">
+                <div class="field">
+                  <label for="simBusFare">Valor da passagem (R$)</label>
+                  <input type="number" id="simBusFare" class="privacy-blur-input" min="0" step="0.10" value="4.30" />
+                </div>
+                <div class="field">
+                  <label for="simTripsPerWeek">Viagens por semana</label>
+                  <input type="number" id="simTripsPerWeek" min="1" max="40" step="1" value="10" />
+                </div>
+              </div>
+
+              <div style="margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label for="simUberMigrationPct" class="t-label-md c-secondary">Trocar Uber/99 por ônibus</label>
+                  <strong class="mono c-accent" id="simUberMigrationVal">75%</strong>
+                </div>
+                <input type="range" id="simUberMigrationPct" min="0" max="100" step="5" value="75" />
+                <div style="display:flex;justify-content:space-between;margin-top:4px;" class="t-body-sm c-muted">
+                  <span>0% (Só Uber)</span>
+                  <span>50%</span>
+                  <span>100% (Só ônibus)</span>
+                </div>
+              </div>
+
+              <div class="glass-list" style="background:#f8fafc;" id="simTransportBreakdown"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Alimentação (Delivery → Marmita)</h2>
+                  <p class="section-sub" id="simFoodSub">Base Dez/2026: R$ 271,58 em Alimentação Fora / Delivery</p>
+                </div>
+                <span class="badge badge-ok mono" id="simFoodBadge"></span>
+              </div>
+
+              <div class="form-grid form-grid-2" style="margin-bottom:14px;">
+                <div class="field">
+                  <label for="simDeliveryCap">Novo limite de Delivery (R$)</label>
+                  <input type="number" id="simDeliveryCap" class="privacy-blur-input" min="0" max="1000" step="5" value="60" />
+                </div>
+                <div class="field">
+                  <label for="simGroceryBoost">Extra para Mercado / Marmita (R$)</label>
+                  <input type="number" id="simGroceryBoost" class="privacy-blur-input" min="0" max="1000" step="5" value="80" />
+                </div>
+              </div>
+
+              <div style="margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label for="simExtraBoost" class="t-label-md c-secondary">Corte extra / Assinaturas (opcional)</label>
+                  <strong class="mono c-accent" id="simExtraBoostVal">R$ 0,00</strong>
+                </div>
+                <input type="range" id="simExtraBoost" min="0" max="500" step="10" value="0" />
+                <div style="display:flex;justify-content:space-between;margin-top:4px;" class="t-body-sm c-muted">
+                  <span id="simExtraMinLabel">R$ 0</span>
+                  <span id="simExtraSugLabel">Corte assinaturas: R$ 148</span>
+                  <span id="simExtraMaxLabel">R$ 500</span>
+                </div>
+              </div>
+
+              <div class="glass-list" style="background:#f8fafc;" id="simFoodBreakdown"></div>
+            </div>
+          </div>
+
+          <div class="card" id="simResultBox"></div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 4: DÍVIDAS -->
+      <section role="tabpanel" id="panel-debts" aria-labelledby="tab-debts" hidden="until-found">
+        <div class="panel-stack">
+          <div class="page-guide">
+            <div class="page-guide-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <div>
+              <p class="page-guide-title">Mapa de Dívidas e Parcelas de 2027</p>
+              <p class="page-guide-desc">Priorize o que vence primeiro (atrasos com juros e faturas de Dezembro), registre pagamentos e veja o alívio mês a mês até Outubro/2027.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4 cols-4" id="debtSummaryKpis"></div>
+          <div id="debtRescuePlanBanner"></div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Pagar Primeiro (Urgentes)</h2>
+                <p class="section-sub">Atrasos com juros e faturas correntes de Dezembro</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddDebt">+ Nova Dívida</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;" id="urgentDebtsList"></div>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Parcelas Programadas (Jan–Out/2027)</h2>
+                <p class="section-sub">Parcelas futuras do Nubank PJ (Notebook) e Nubank PF</p>
+              </div>
+              <span class="badge badge-accent mono" id="scheduledTotalBadge"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;" id="scheduledDebtsList"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Alívio Mês a Mês em 2027</h2>
+                <p class="section-sub">Soma exata das parcelas que vencem de Jan a Out/2027</p>
+              </div>
+              <span class="badge badge-ok mono" id="reliefHighlightBadge"></span>
+            </div>
+            <div id="scheduleChartContainer" style="margin-bottom:16px;"></div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mês</th>
+                    <th class="num-col">Nubank PF</th>
+                    <th class="num-col">Nubank PJ</th>
+                    <th class="num-col">Outras</th>
+                    <th class="num-col">Total do Mês</th>
+                    <th class="num-col">Alívio vs. Jan</th>
+                  </tr>
+                </thead>
+                <tbody id="scheduleTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PÁGINA 5: LANÇAMENTOS -->
+      <section role="tabpanel" id="panel-transactions" aria-labelledby="tab-transactions" hidden="until-found">
+        <div class="panel-stack">
+          <div class="page-guide">
+            <div class="page-guide-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <div>
+              <p class="page-guide-title">Lançamentos do Dia a Dia</p>
+              <p class="page-guide-desc">Anote rapidamente cada entrada (Transferência PJ ou Pix) e cada gasto. Tudo atualiza o Resumo do Mês, o Dízimo (10%) e os Limites automaticamente.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Novo Lançamento</h2>
+                <p class="section-sub">Escolha se é Saída, Entrada ou movimentação interna de RDB</p>
+              </div>
+              <div class="chips-row" role="group" aria-label="Tipo de lançamento">
+                <button type="button" class="chip active" id="txTypeOut">Saída</button>
+                <button type="button" class="chip" id="txTypeIn">Entrada</button>
+                <button type="button" class="chip" id="txTypeRdb">RDB (Interno)</button>
+              </div>
+            </div>
+
+            <form id="quickTxForm" novalidate>
+              <div class="form-grid form-grid-4">
+                <div class="field">
+                  <label for="txDate">Data</label>
+                  <input type="date" id="txDate" required data-error="txDate-err" />
+                  <span class="error-msg" id="txDate-err">Informe uma data válida.</span>
+                </div>
+
+                <div class="field" id="txCategoryWrap">
+                  <label for="txCategory">Categoria</label>
+                  <select id="txCategory" required></select>
+                </div>
+
+                <div class="field" id="txIncomeSourceWrap" hidden>
+                  <label for="txIncomeSource">De onde veio?</label>
+                  <select id="txIncomeSource">
+                    <option value="Transferência PJ">Transferência PJ</option>
+                    <option value="Pix Terceiros">Pix Terceiros</option>
+                    <option value="Outras Entradas">Outras Entradas</option>
+                  </select>
+                </div>
+
+                <div class="field" id="txRdbDirectionWrap" hidden>
+                  <label for="txRdbDirection">Tipo de RDB</label>
+                  <select id="txRdbDirection">
+                    <option value="aplicacao">Aplicação RDB (guardado)</option>
+                    <option value="resgate">Resgate RDB (retirado)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="txDescription">Descrição</label>
+                  <input type="text" id="txDescription" placeholder="Ex: Uber trabalho, Supermercado..." required minlength="2" data-error="txDesc-err" />
+                  <span class="error-msg" id="txDesc-err">Escreva uma descrição (mínimo 2 letras).</span>
+                </div>
+
+                <div class="field">
+                  <label for="txAmount">Valor (R$)</label>
+                  <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0,00" required data-error="txAmount-err" />
+                  <span class="error-msg" id="txAmount-err">Informe um valor maior que zero.</span>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap;">
+                <button type="reset" class="btn">Limpar</button>
+                <button type="submit" class="btn btn-primary">Salvar Lançamento</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Extrato de Movimentações</h2>
+                <p class="section-sub mono" id="txFilterSummary"></p>
+              </div>
+              <button type="button" class="btn btn-text" id="btnClearTxFilters">Limpar filtros</button>
+            </div>
+
+            <div class="card" style="margin-bottom:12px;">
+              <div class="form-grid form-grid-4">
+                <div class="field">
+                  <label for="filterTxMonth">Mês</label>
+                  <select id="filterTxMonth"></select>
+                </div>
+                <div class="field">
+                  <label for="filterTxType">Tipo</label>
+                  <select id="filterTxType">
+                    <option value="all">Todos</option>
+                    <option value="income">Entradas Reais</option>
+                    <option value="expense">Saídas Reais</option>
+                    <option value="rdb">RDB (Interno)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="filterTxCategory">Categoria / Origem</label>
+                  <select id="filterTxCategory"></select>
+                </div>
+                <div class="field">
+                  <label for="filterTxSearch">Buscar</label>
+                  <input type="text" id="filterTxSearch" placeholder="Pesquisar descrição..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-list" id="transactionsList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE FLOATING GLASS BOTTOM DOCK -->
+    <nav class="bottom-nav" aria-label="Navegação rápida mobile">
+      <button type="button" class="bottom-nav-btn active" data-mob-tab="tab-dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-mob-tab="tab-caps">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <span>Contas</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-mob-tab="tab-simulator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Economia</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-mob-tab="tab-debts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        <span>Dívidas</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-mob-tab="tab-transactions">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>Extrato</span>
+      </button>
     </nav>
-
-    <!-- MONTH FILTER CHIPS -->
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
-      <div class="chips-row" id="monthChipsRow" role="group" aria-label="Escolher mês"></div>
-      <span class="mono c-muted" style="font-size:12px;" id="activePeriodBadge"></span>
-    </div>
-
-    <!-- =================================================== -->
-    <!-- PÁGINA 1: INÍCIO (RESUMO DO MÊS + DÍZIMO 10%)       -->
-    <!-- =================================================== -->
-    <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
-      <div class="panel-stack">
-        <div class="page-guide">
-          <div class="page-guide-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          </div>
-          <div>
-            <p class="page-guide-title">Resumo do Mês (Raio-X)</p>
-            <p class="page-guide-desc">Aqui você acompanha quanto entrou, quanto saiu, o cálculo automático do <strong>Dízimo (10%)</strong>, onde o dinheiro está vazando e seu avanço para quitar as dívidas.</p>
-          </div>
-        </div>
-
-        <!-- HERO CARD + 4 KPI CARDS -->
-        <div class="hero-grid">
-          <div>
-            <div class="hero-balance-card" id="heroBalanceCard"></div>
-            <div class="quick-actions-grid" aria-label="Atalhos rápidos">
-              <button type="button" class="quick-action" id="qaNewExpense">
-                <span class="quick-circle">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </span>
-                <span class="quick-label">Anotar</span>
-              </button>
-              <button type="button" class="quick-action" id="qaTithe">
-                <span class="quick-circle" style="color:var(--teal);background:var(--teal-soft);border-color:var(--teal-border);">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </span>
-                <span class="quick-label">Dízimo 10%</span>
-              </button>
-              <button type="button" class="quick-action" id="qaDebts">
-                <span class="quick-circle">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                </span>
-                <span class="quick-label">Dívidas</span>
-              </button>
-              <button type="button" class="quick-action" id="qaSimulate">
-                <span class="quick-circle">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                </span>
-                <span class="quick-label">Simular</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="kpi-grid-4" id="dashboardKpis"></div>
-        </div>
-
-        <!-- MÓDULO DÍZIMO (10%) + CAMINHO PARA O AZUL -->
-        <div class="grid-2">
-          <div class="goal-card is-tithe" id="titheCard"></div>
-          <div class="goal-card" id="debtProgressCard"></div>
-        </div>
-
-        <!-- SALDO RDB SEPARADO -->
-        <div class="glass-alert is-info" id="dashboardRdbStrip"></div>
-
-        <!-- GRÁFICOS: ENTRADAS X SAÍDAS + MAIORES GASTOS -->
-        <div class="grid-2">
-          <div class="card">
-            <div class="section-head">
-              <div>
-                <h2 class="section-title">Quanto Entrou × Quanto Saiu</h2>
-                <p class="section-sub">Valores reais do mês (sem resgates/aplicações RDB)</p>
-              </div>
-              <span class="badge badge-neutral mono" id="barChartDiffBadge"></span>
-            </div>
-            <div id="barChartContainer"></div>
-          </div>
-
-          <div class="card">
-            <div class="section-head">
-              <div>
-                <h2 class="section-title">Onde Foi Seu Dinheiro</h2>
-                <p class="section-sub">Destaque para os maiores ralos (Uber/99 e Delivery)</p>
-              </div>
-              <span class="badge badge-risk mono" id="leaksBadge"></span>
-            </div>
-            <div class="donut-grid" id="donutChartContainer"></div>
-          </div>
-        </div>
-
-        <!-- ALERTA DE RALOS -->
-        <div class="glass-alert" id="leaksAlertBox"></div>
-
-        <!-- DETALHAMENTO POR CATEGORIA -->
-        <div>
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Gastos por Categoria</h2>
-              <p class="section-sub">Toque em uma categoria para ver os lançamentos dela</p>
-            </div>
-            <button type="button" class="btn btn-text" id="btnDashboardViewAllTx">Ver extrato completo →</button>
-          </div>
-          <div class="glass-list" id="dashboardCategories"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================== -->
-    <!-- PÁGINA 2: CONTAS & LIMITES                          -->
-    <!-- =================================================== -->
-    <section role="tabpanel" id="panel-caps" aria-labelledby="tab-caps" hidden="until-found">
-      <div class="panel-stack">
-        <div class="page-guide">
-          <div class="page-guide-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-          </div>
-          <div>
-            <p class="page-guide-title">Contas Fixas e Limites de Gasto</p>
-            <p class="page-guide-desc">Controle o que precisa ser pago todo mês (aluguel, mercado, transporte, assinaturas e dízimo) e acompanhe seus limites com alertas visuais (verde, amarelo e vermelho).</p>
-          </div>
-        </div>
-
-        <!-- LEMBRETE RÁPIDO DO DÍZIMO 10% -->
-        <div class="glass-alert is-teal" id="capsTitheReminder"></div>
-
-        <!-- RESUMO DE LIMITES -->
-        <div class="card" id="capsSummaryCard"></div>
-
-        <!-- LIMITES POR CATEGORIA -->
-        <div>
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Limites de Gasto (Modo Resgate)</h2>
-              <p class="section-sub">Verde até 75% · Amarelo até 99% · Vermelho se passar do limite</p>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div class="chips-row" role="group" aria-label="Base de comparação dos limites">
-                <button type="button" class="chip active" id="capModeActiveMonth">Mês Atual</button>
-                <button type="button" class="chip" id="capModeDecBase">Base Dez/2026</button>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm" id="btnAddCap">+ Novo Limite</button>
-            </div>
-          </div>
-          <div class="glass-list" id="capsList"></div>
-        </div>
-
-        <!-- CONTAS FIXAS MENSAIS -->
-        <div>
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Contas Fixas do Mês</h2>
-              <p class="section-sub">Marque o quadrinho quando pagar para acompanhar o que ainda falta</p>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddBill">+ Nova Conta Fixa</button>
-          </div>
-          <div class="kpi-grid-4 cols-4" style="margin-bottom:14px;" id="billsSummaryKpis"></div>
-          <div class="glass-list" id="billsList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================== -->
-    <!-- PÁGINA 3: ECONOMIA (SIMULADOR DE CORTES)            -->
-    <!-- =================================================== -->
-    <section role="tabpanel" id="panel-simulator" aria-labelledby="tab-simulator" hidden="until-found">
-      <div class="panel-stack">
-        <div class="page-guide">
-          <div class="page-guide-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </div>
-          <div>
-            <p class="page-guide-title">Simulador de Economia</p>
-            <p class="page-guide-desc">Teste quanto você economiza por mês e por ano trocando corridas de Uber/99 por ônibus e reduzindo Delivery. Depois clique em <strong>Aplicar Economia</strong> para ver em qual mês suas dívidas urgentes chegam a zero.</p>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <!-- BLOCO TRANSPORTE -->
-          <div class="card">
-            <div class="section-head">
-              <div>
-                <h2 class="section-title">Transporte (Uber/99 → Ônibus)</h2>
-                <p class="section-sub" id="simTranspSub">Base Dez/2026: R$ 525,59 em 35 corridas (R$ 15,02 por corrida)</p>
-              </div>
-              <span class="badge badge-ok mono" id="simTranspBadge"></span>
-            </div>
-
-            <div class="form-grid form-grid-2" style="margin-bottom:16px;">
-              <div class="field">
-                <label for="simBusFare">Valor da passagem (R$)</label>
-                <input type="number" id="simBusFare" class="privacy-blur-input" min="0" step="0.10" value="4.30" />
-              </div>
-              <div class="field">
-                <label for="simTripsPerWeek">Viagens por semana</label>
-                <input type="number" id="simTripsPerWeek" min="1" max="40" step="1" value="10" />
-              </div>
-            </div>
-
-            <div style="margin-bottom:16px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <label for="simUberMigrationPct" class="t-label-md c-secondary">Trocar Uber/99 por ônibus</label>
-                <strong class="mono c-accent" id="simUberMigrationVal">75%</strong>
-              </div>
-              <input type="range" id="simUberMigrationPct" min="0" max="100" step="5" value="75" />
-              <div style="display:flex;justify-content:space-between;margin-top:4px;" class="t-body-sm c-muted">
-                <span>0% (Só Uber)</span>
-                <span>50%</span>
-                <span>100% (Só ônibus)</span>
-              </div>
-            </div>
-
-            <div class="glass-list" style="background:rgba(248,250,252,0.75);" id="simTransportBreakdown"></div>
-          </div>
-
-          <!-- BLOCO ALIMENTAÇÃO -->
-          <div class="card">
-            <div class="section-head">
-              <div>
-                <h2 class="section-title">Alimentação (Delivery → Marmita)</h2>
-                <p class="section-sub" id="simFoodSub">Base Dez/2026: R$ 271,58 em Alimentação Fora / Delivery</p>
-              </div>
-              <span class="badge badge-ok mono" id="simFoodBadge"></span>
-            </div>
-
-            <div class="form-grid form-grid-2" style="margin-bottom:16px;">
-              <div class="field">
-                <label for="simDeliveryCap">Novo limite de Delivery (R$)</label>
-                <input type="number" id="simDeliveryCap" class="privacy-blur-input" min="0" max="1000" step="5" value="60" />
-              </div>
-              <div class="field">
-                <label for="simGroceryBoost">Extra para Mercado / Marmita (R$)</label>
-                <input type="number" id="simGroceryBoost" class="privacy-blur-input" min="0" max="1000" step="5" value="80" />
-              </div>
-            </div>
-
-            <div style="margin-bottom:16px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <label for="simExtraBoost" class="t-label-md c-secondary">Corte extra / Assinaturas (opcional)</label>
-                <strong class="mono c-accent" id="simExtraBoostVal">R$ 0,00</strong>
-              </div>
-              <input type="range" id="simExtraBoost" min="0" max="500" step="10" value="0" />
-              <div style="display:flex;justify-content:space-between;margin-top:4px;" class="t-body-sm c-muted">
-                <span id="simExtraMinLabel">R$ 0</span>
-                <span id="simExtraSugLabel">Corte assinaturas: R$ 148</span>
-                <span id="simExtraMaxLabel">R$ 500</span>
-              </div>
-            </div>
-
-            <div class="glass-list" style="background:rgba(248,250,252,0.75);" id="simFoodBreakdown"></div>
-          </div>
-        </div>
-
-        <div class="card" id="simResultBox"></div>
-      </div>
-    </section>
-
-    <!-- =================================================== -->
-    <!-- PÁGINA 4: DÍVIDAS E CRONOGRAMA 2027                 -->
-    <!-- =================================================== -->
-    <section role="tabpanel" id="panel-debts" aria-labelledby="tab-debts" hidden="until-found">
-      <div class="panel-stack">
-        <div class="page-guide">
-          <div class="page-guide-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-          </div>
-          <div>
-            <p class="page-guide-title">Mapa de Dívidas e Parcelas de 2027</p>
-            <p class="page-guide-desc">Veja primeiro o que é urgente (atrasos com juros e faturas de Dezembro), registre pagamentos parciais ou totais e acompanhe mês a mês como suas parcelas vão diminuindo até Outubro/2027.</p>
-          </div>
-        </div>
-
-        <div class="kpi-grid-4 cols-4" id="debtSummaryKpis"></div>
-
-        <div id="debtRescuePlanBanner"></div>
-
-        <div>
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Pagar Primeiro (Urgentes)</h2>
-              <p class="section-sub">Foco total em zerar atrasos com juros e faturas de Dezembro</p>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddDebt">+ Nova Dívida</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:12px;" id="urgentDebtsList"></div>
-        </div>
-
-        <div>
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Parcelas Programadas (Jan–Out/2027)</h2>
-              <p class="section-sub">Parcelas futuras do Nubank PJ (Notebook) e Nubank PF</p>
-            </div>
-            <span class="badge badge-accent mono" id="scheduledTotalBadge"></span>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:12px;" id="scheduledDebtsList"></div>
-        </div>
-
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Alívio Mês a Mês em 2027</h2>
-              <p class="section-sub">Soma exata das parcelas que vencem em cada mês de Jan a Out/2027</p>
-            </div>
-            <span class="badge badge-ok mono" id="reliefHighlightBadge"></span>
-          </div>
-          <div id="scheduleChartContainer" style="margin-bottom:18px;"></div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Mês</th>
-                  <th class="num-col">Nubank PF</th>
-                  <th class="num-col">Nubank PJ</th>
-                  <th class="num-col">Outras</th>
-                  <th class="num-col">Total do Mês</th>
-                  <th class="num-col">Alívio vs. Jan</th>
-                </tr>
-              </thead>
-              <tbody id="scheduleTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================== -->
-    <!-- PÁGINA 5: LANÇAMENTOS (ENTRADAS E SAÍDAS)           -->
-    <!-- =================================================== -->
-    <section role="tabpanel" id="panel-transactions" aria-labelledby="tab-transactions" hidden="until-found">
-      <div class="panel-stack">
-        <div class="page-guide">
-          <div class="page-guide-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          </div>
-          <div>
-            <p class="page-guide-title">Lançamentos do Dia a Dia</p>
-            <p class="page-guide-desc">Anote rapidamente cada entrada (Transferência PJ ou Pix) e cada gasto. Tudo atualiza automaticamente o Resumo do Mês, o Dízimo (10%) e os Limites de Gasto.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Novo Lançamento</h2>
-              <p class="section-sub">Escolha se é Saída, Entrada ou movimentação interna de RDB</p>
-            </div>
-            <div class="chips-row" role="group" aria-label="Tipo de lançamento">
-              <button type="button" class="chip active" id="txTypeOut">Saída</button>
-              <button type="button" class="chip" id="txTypeIn">Entrada</button>
-              <button type="button" class="chip" id="txTypeRdb">RDB (Interno)</button>
-            </div>
-          </div>
-
-          <form id="quickTxForm" novalidate>
-            <div class="form-grid form-grid-4">
-              <div class="field">
-                <label for="txDate">Data</label>
-                <input type="date" id="txDate" required data-error="txDate-err" />
-                <span class="error-msg" id="txDate-err">Informe uma data válida.</span>
-              </div>
-
-              <div class="field" id="txCategoryWrap">
-                <label for="txCategory">Categoria</label>
-                <select id="txCategory" required></select>
-              </div>
-
-              <div class="field" id="txIncomeSourceWrap" hidden>
-                <label for="txIncomeSource">De onde veio?</label>
-                <select id="txIncomeSource">
-                  <option value="Transferência PJ">Transferência PJ</option>
-                  <option value="Pix Terceiros">Pix Terceiros</option>
-                  <option value="Outras Entradas">Outras Entradas</option>
-                </select>
-              </div>
-
-              <div class="field" id="txRdbDirectionWrap" hidden>
-                <label for="txRdbDirection">Tipo de RDB</label>
-                <select id="txRdbDirection">
-                  <option value="aplicacao">Aplicação RDB (guardado)</option>
-                  <option value="resgate">Resgate RDB (retirado)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="txDescription">Descrição</label>
-                <input type="text" id="txDescription" placeholder="Ex: Uber trabalho, Supermercado..." required minlength="2" data-error="txDesc-err" />
-                <span class="error-msg" id="txDesc-err">Escreva uma descrição (mínimo 2 letras).</span>
-              </div>
-
-              <div class="field">
-                <label for="txAmount">Valor (R$)</label>
-                <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0,00" required data-error="txAmount-err" />
-                <span class="error-msg" id="txAmount-err">Informe um valor maior que zero.</span>
-              </div>
-            </div>
-
-            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap;">
-              <button type="reset" class="btn">Limpar</button>
-              <button type="submit" class="btn btn-primary">Salvar Lançamento</button>
-            </div>
-          </form>
-        </div>
-
-        <div>
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Extrato de Movimentações</h2>
-              <p class="section-sub mono" id="txFilterSummary"></p>
-            </div>
-            <button type="button" class="btn btn-text" id="btnClearTxFilters">Limpar filtros</button>
-          </div>
-
-          <div class="card" style="margin-bottom:14px;">
-            <div class="form-grid form-grid-4">
-              <div class="field">
-                <label for="filterTxMonth">Mês</label>
-                <select id="filterTxMonth"></select>
-              </div>
-              <div class="field">
-                <label for="filterTxType">Tipo</label>
-                <select id="filterTxType">
-                  <option value="all">Todos</option>
-                  <option value="income">Entradas Reais</option>
-                  <option value="expense">Saídas Reais</option>
-                  <option value="rdb">RDB (Interno)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="filterTxCategory">Categoria / Origem</label>
-                <select id="filterTxCategory"></select>
-              </div>
-              <div class="field">
-                <label for="filterTxSearch">Buscar</label>
-                <input type="text" id="filterTxSearch" placeholder="Pesquisar descrição..." />
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-list" id="transactionsList"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- MOBILE FLOATING GLASS BOTTOM BAR -->
-  <nav class="bottom-nav" aria-label="Navegação rápida mobile">
-    <button type="button" class="bottom-nav-btn active" data-mob-tab="tab-dashboard">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-      <span>Início</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-mob-tab="tab-caps">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-      <span>Contas</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-mob-tab="tab-simulator">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span>Economia</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-mob-tab="tab-debts">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
-      <span>Dívidas</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-mob-tab="tab-transactions">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-      <span>Extrato</span>
-    </button>
-  </nav>
+  </div>
 
   <!-- MODAL: REGISTRAR ENTREGA DO DÍZIMO (10%) -->
   <dialog id="dialogTithe" aria-labelledby="dlgTitheTitle">
@@ -2219,8 +2394,7 @@
         <button type="button" class="btn btn-icon" data-close-dialog aria-label="Fechar modal">✕</button>
       </div>
       <div class="dialog-body">
-        <div id="titheModalSummary" style="padding:14px;background:rgba(240,253,250,0.9);border-radius:14px;border:1px solid var(--teal-border);"></div>
-
+        <div id="titheModalSummary" style="padding:13px;background:#f0fdfa;border-radius:14px;border:1px solid var(--teal-border);"></div>
         <div class="form-grid form-grid-2">
           <div class="field">
             <label for="titheAmount">Valor entregue (R$)</label>
@@ -2232,17 +2406,14 @@
             <input type="date" id="titheDate" required />
           </div>
         </div>
-
         <div class="field">
           <label for="titheNote">Observação (opcional)</label>
           <input type="text" id="titheNote" placeholder="Ex: Dízimo Dezembro — Pix igreja" />
         </div>
-
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="btnTitheFull">Preencher 10% restante</button>
           <button type="button" class="btn btn-sm" id="btnTitheHalf">Preencher 50%</button>
         </div>
-
         <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
           <input type="checkbox" id="titheCreateTx" />
           <span>Anotar também como saída em Lançamentos (categoria Dízimo 10%)</span>
@@ -2262,7 +2433,7 @@
       <button type="button" class="btn btn-icon" data-close-dialog aria-label="Fechar modal">✕</button>
     </div>
     <div class="dialog-body">
-      <div class="glass-alert is-info" style="padding:12px 14px;">
+      <div class="glass-alert is-info" style="padding:11px 13px;">
         <div class="glass-alert-body">
           <p class="glass-alert-title" style="font-size:13px;">Regra inteligente de RDB ativa</p>
           <p class="glass-alert-desc">Linhas com <strong>"Resgate RDB"</strong> ou <strong>"Aplicação RDB"</strong> são separadas automaticamente dos totais reais e mostradas no Saldo Líquido RDB.</p>
@@ -2284,12 +2455,12 @@
       </div>
 
       <div id="statementPreviewArea" hidden>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <strong class="t-label-md">Pré-visualização</strong>
           <div style="display:flex;gap:6px;flex-wrap:wrap;" id="statementPreviewBadges"></div>
         </div>
-        <div class="table-scroll" style="max-height:220px;overflow-y:auto;">
-          <table style="min-width:460px;">
+        <div class="table-scroll" style="max-height:200px;overflow-y:auto;">
+          <table style="min-width:440px;">
             <thead>
               <tr>
                 <th>Data</th>
@@ -2319,8 +2490,7 @@
       </div>
       <div class="dialog-body">
         <input type="hidden" id="payDebtId" />
-        <div id="payDebtSummary" style="padding:14px;background:var(--surface-inset);border-radius:14px;border:1px solid var(--border-subtle);"></div>
-
+        <div id="payDebtSummary" style="padding:13px;background:var(--surface-inset);border-radius:14px;border:1px solid var(--border-subtle);"></div>
         <div class="form-grid form-grid-2">
           <div class="field">
             <label for="payAmount">Valor do pagamento (R$)</label>
@@ -2332,12 +2502,10 @@
             <input type="date" id="payDate" required />
           </div>
         </div>
-
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="btnPayFull">Quitar valor total</button>
           <button type="button" class="btn btn-sm" id="btnPayHalf">Abater 50%</button>
         </div>
-
         <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
           <input type="checkbox" id="payCreateTx" />
           <span>Anotar também como saída em Lançamentos (Banco / Fatura / Débito)</span>
@@ -2546,7 +2714,7 @@
     </div>
     <div class="dialog-body">
       <p class="t-body-md c-secondary" style="margin:0;">
-        Isso restaurará integralmente o cenário real de <strong>Dezembro/2026</strong> (Entradas R$ 2.920,00, Dízimo 10% R$ 292,00, Saídas R$ 3.160,45, Dívidas R$ 3.276,02, Contas Fixas e Limites de Janeiro).
+        Isso restaurará o cenário inicial de <strong>Dezembro/2026</strong> (entradas, saídas, dívidas, contas fixas e limites sugeridos). Alterações não exportadas serão substituídas.
       </p>
     </div>
     <div class="dialog-foot">
@@ -2563,6 +2731,7 @@
       'use strict';
 
       const STORAGE_KEY = 'modo_resgate_financas_v1';
+      const AUTH_KEY = 'financas_pessoais_auth_v1';
 
       const EXPENSE_CATEGORIES = [
         'Moradia / Aluguel',
@@ -2613,38 +2782,125 @@
         { key: '2027-10', label: 'Out/2027', short: 'Out' }
       ];
 
+      // =====================================================
+      // AUTH (LOGIN + CADASTRO POR NOME E TELEFONE)
+      // =====================================================
+      function loadAuth() {
+        try {
+          const raw = localStorage.getItem(AUTH_KEY);
+          if (!raw) return { users: [], session: null };
+          const parsed = JSON.parse(raw);
+          return {
+            users: Array.isArray(parsed.users) ? parsed.users : [],
+            session: parsed.session || null
+          };
+        } catch {
+          return { users: [], session: null };
+        }
+      }
+
+      let authState = loadAuth();
+
+      function saveAuth() {
+        try { localStorage.setItem(AUTH_KEY, JSON.stringify(authState)); } catch {}
+      }
+
+      function normalizePhoneDigits(raw) {
+        return String(raw || '').replace(/\D/g, '').slice(0, 11);
+      }
+
+      function formatBRPhone(raw) {
+        const d = normalizePhoneDigits(raw);
+        if (d.length <= 2) return d ? `(${d}` : '';
+        if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+        return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+      }
+
+      async function hashSecret(secret) {
+        const text = `fp_salt_2026_${String(secret || '')}`;
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 2166136261;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      function setAuthMode(mode) {
+        const isReg = mode === 'register';
+        document.getElementById('btnAuthModeLogin').classList.toggle('active', !isReg);
+        document.getElementById('btnAuthModeRegister').classList.toggle('active', isReg);
+        document.getElementById('btnAuthModeLogin').setAttribute('aria-selected', String(!isReg));
+        document.getElementById('btnAuthModeRegister').setAttribute('aria-selected', String(isReg));
+        document.getElementById('loginForm').hidden = isReg;
+        document.getElementById('registerForm').hidden = !isReg;
+        document.getElementById('authErrorBox').hidden = true;
+      }
+
+      function showAuthError(msg) {
+        const box = document.getElementById('authErrorBox');
+        box.textContent = msg;
+        box.hidden = false;
+      }
+
+      function updateAuthView() {
+        const loggedIn = Boolean(authState.session);
+        document.getElementById('authScreen').hidden = loggedIn;
+        document.getElementById('appShell').hidden = !loggedIn;
+
+        if (loggedIn) {
+          const firstName = (authState.session.name || '').trim().split(/\s+/)[0];
+          const statusEl = document.getElementById('saveStatusText');
+          if (statusEl) {
+            statusEl.textContent = firstName ? `Olá, ${firstName} · Salvo no aparelho` : 'Salvo automaticamente';
+          }
+          renderAll();
+        } else {
+          // If no user registered yet, open Register tab by default for frictionless onboarding
+          setAuthMode(authState.users.length === 0 ? 'register' : 'login');
+        }
+      }
+
+      // =====================================================
+      // ICONS & INITIAL DATA
+      // =====================================================
       function getCategorySvg(cat, type) {
         if (type === 'income') {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>';
         }
         if (type === 'rdb') {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
         }
         if (/D[ií]zimo/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
         }
         if (/Moradia/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>';
         }
         if (/Mercado/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>';
         }
         if (/Transporte/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>';
         }
         if (/Delivery|Alimenta/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
         }
         if (/Assinaturas/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
         }
         if (/Banco|Fatura/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>';
         }
         if (/Cuidados/i.test(cat)) {
-          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+          return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
         }
-        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
+        return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
       }
 
       function createInitialState() {
@@ -2785,6 +3041,7 @@
       let state = loadState();
       let pendingStatementRows = [];
       let txFormType = 'expense';
+      let activePanelId = 'panel-dashboard';
 
       function saveState(silent = false) {
         try {
@@ -2793,7 +3050,8 @@
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('saveStatusText').textContent = `Salvo localmente · ${hh}:${mm}`;
+            const firstName = authState.session?.name ? `${authState.session.name.trim().split(/\s+/)[0]} · ` : '';
+            document.getElementById('saveStatusText').textContent = `${firstName}Salvo · ${hh}:${mm}`;
           }
         } catch {
           showToast('Não foi possível salvar no navegador.', 'risk');
@@ -2822,8 +3080,8 @@
         btn.setAttribute('aria-pressed', String(isHidden));
         labelEl.textContent = isHidden ? 'Mostrar valores' : 'Ocultar valores';
         iconEl.innerHTML = isHidden
-          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
-          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
       }
 
       function fmtDateBR(iso) {
@@ -2869,9 +3127,9 @@
         region.appendChild(toast);
         setTimeout(() => {
           toast.style.opacity = '0';
-          toast.style.transition = 'opacity 0.25s ease';
-          setTimeout(() => toast.remove(), 260);
-        }, 3200);
+          toast.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => toast.remove(), 220);
+        }, 2800);
       }
 
       function getAvailableMonths() {
@@ -2906,36 +3164,19 @@
           }
         }
 
-        // Dízimo (10% sobre as entradas reais — exclui RDB)
         const titheDue = round2(realIncome * 0.10);
         const tithePj = round2(pjIncome * 0.10);
         const tithePix = round2(pixIncome * 0.10);
-        const titheEntries = (state.titheRecords || []).filter(r =>
-          monthKey === 'all' || r.month === monthKey
-        );
+        const titheEntries = (state.titheRecords || []).filter(r => monthKey === 'all' || r.month === monthKey);
         const tithePaid = titheEntries.reduce((s, r) => round2(s + (Number(r.amount) || 0)), 0);
         const titheRemaining = round2(Math.max(0, titheDue - tithePaid));
         const tithePct = titheDue > 0 ? Math.min(100, (tithePaid / titheDue) * 100) : (tithePaid > 0 ? 100 : 0);
 
         return {
-          txs,
-          realIncome,
-          pjIncome,
-          pixIncome,
-          realExpenses,
+          txs, realIncome, pjIncome, pixIncome, realExpenses,
           realBalance: round2(realIncome - realExpenses),
-          byCategory,
-          rdbApplied,
-          rdbRedeemed,
-          rdbNet: round2(rdbApplied - rdbRedeemed),
-          rdbCount,
-          titheDue,
-          tithePj,
-          tithePix,
-          titheEntries,
-          tithePaid,
-          titheRemaining,
-          tithePct
+          byCategory, rdbApplied, rdbRedeemed, rdbNet: round2(rdbApplied - rdbRedeemed), rdbCount,
+          titheDue, tithePj, tithePix, titheEntries, tithePaid, titheRemaining, tithePct
         };
       }
 
@@ -2960,24 +3201,48 @@
         }
 
         return {
-          originalTotal,
-          paidTotal,
-          remainingTotal,
-          urgentRemaining,
-          urgentOriginal,
-          scheduledRemaining,
-          urgentCount,
+          originalTotal, paidTotal, remainingTotal, urgentRemaining, urgentOriginal, scheduledRemaining, urgentCount,
           progressPct: originalTotal > 0 ? Math.min(100, (paidTotal / originalTotal) * 100) : 100,
           urgentSharePct: originalTotal > 0 ? Math.min(100, (urgentOriginal / originalTotal) * 100) : 0
         };
       }
 
-      // 5-Button Menu Navigation + Mobile Bottom Nav Sync
+      // Lazy tab rendering for snappy mobile performance
       const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
       const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
       const mobNavBtns = Array.from(document.querySelectorAll('[data-mob-tab]'));
 
+      function renderActivePanel() {
+        if (activePanelId === 'panel-dashboard') renderDashboard();
+        else if (activePanelId === 'panel-caps') renderCapsAndBills();
+        else if (activePanelId === 'panel-simulator') renderSimulator();
+        else if (activePanelId === 'panel-debts') renderDebts();
+        else if (activePanelId === 'panel-transactions') {
+          renderTransactionFilterCategories();
+          renderTransactions();
+        }
+      }
+
+      function renderNavBadges() {
+        const debts = getDebtTotals();
+        document.getElementById('badgeUrgentDebts').textContent = String(debts.urgentCount);
+        document.getElementById('badgeTxCount').textContent = String(state.transactions.length);
+
+        const compareMonth = state.capCompareMode === '2026-12' ? '2026-12' : state.activeMonth;
+        const m = getMonthMetrics(compareMonth);
+        let burst = 0;
+        for (const cap of state.spendingCaps) {
+          const spent = m.byCategory[cap.category] || 0;
+          const limit = Math.max(0.01, Number(cap.limit) || 1);
+          if ((spent / limit) * 100 > 99.99 || spent > limit) burst++;
+        }
+        const badgeCaps = document.getElementById('badgeCapsAlert');
+        badgeCaps.textContent = burst > 0 ? `${burst}!` : `${state.spendingCaps.length}`;
+        badgeCaps.classList.toggle('is-risk', burst > 0);
+      }
+
       function selectTab(targetTab, focusTab = false) {
+        activePanelId = targetTab.dataset.panel;
         tabButtons.forEach(tab => {
           const active = tab === targetTab;
           tab.setAttribute('aria-selected', String(active));
@@ -2987,9 +3252,10 @@
           btn.classList.toggle('active', btn.dataset.mobTab === targetTab.id);
         });
         tabPanels.forEach(panel => {
-          if (panel.id === targetTab.dataset.panel) panel.removeAttribute('hidden');
+          if (panel.id === activePanelId) panel.removeAttribute('hidden');
           else panel.setAttribute('hidden', 'until-found');
         });
+        renderActivePanel();
         if (focusTab) targetTab.focus();
       }
 
@@ -3010,7 +3276,7 @@
           const target = document.getElementById(btn.dataset.mobTab);
           if (target) {
             selectTab(target);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0 });
           }
         });
       });
@@ -3035,7 +3301,6 @@
         dlg.querySelectorAll('[data-close-dialog]').forEach(btn => btn.addEventListener('click', () => closeDialog(dlg)));
       });
 
-      // Sync aria-invalid with :user-invalid
       const syncAriaInvalid = (el) => {
         if (!el || !el.matches || !el.matches('input, select, textarea')) return;
         const invalid = el.matches(':user-invalid');
@@ -3075,7 +3340,7 @@
           });
         });
 
-        document.getElementById('activePeriodBadge').textContent = `Mês selecionado: ${monthLabel(state.activeMonth)}`;
+        document.getElementById('activePeriodBadge').textContent = `Mês: ${monthLabel(state.activeMonth)}`;
 
         const filterSel = document.getElementById('filterTxMonth');
         const prev = filterSel.value || state.activeMonth;
@@ -3087,17 +3352,18 @@
       }
 
       // =====================================================
-      // PÁGINA 1: INÍCIO (RESUMO DO MÊS + DÍZIMO 10%)
+      // PÁGINA 1: INÍCIO
       // =====================================================
       function renderDashboard() {
         const metrics = getMonthMetrics(state.activeMonth);
         const debts = getDebtTotals();
         const mLabel = monthLabel(state.activeMonth);
         const isDeficit = metrics.realBalance < 0;
+        const userLabel = authState.session?.name ? authState.session.name.toUpperCase() : 'FINANÇAS PESSOAIS';
 
         document.getElementById('heroBalanceCard').innerHTML = `
           <div class="hero-top">
-            <span>FABIO SOUSA FINANÇAS</span>
+            <span>${escapeHtml(userLabel)}</span>
             <span class="hero-glass-tag">${escapeHtml(mLabel)}</span>
           </div>
           <div class="hero-main">
@@ -3126,7 +3392,7 @@
               <span class="badge badge-neutral">Sem RDB</span>
             </div>
             <div class="money-lg c-primary">${fmtBRL(metrics.realExpenses)}</div>
-            <div class="stat-meta">${Object.keys(metrics.byCategory).length} categorias no mês</div>
+            <div class="stat-meta">${Object.keys(metrics.byCategory).length} categorias</div>
           </article>
 
           <article class="stat-card">
@@ -3135,7 +3401,7 @@
               <span class="badge badge-accent">Restante</span>
             </div>
             <div class="money-lg c-primary">${fmtBRL(debts.remainingTotal)}</div>
-            <div class="stat-meta">Parcelas 2027: ${fmtBRL(debts.scheduledRemaining)}</div>
+            <div class="stat-meta">2027: ${fmtBRL(debts.scheduledRemaining)}</div>
           </article>
 
           <article class="stat-card" style="border-color:rgba(239,68,68,0.28);">
@@ -3144,11 +3410,10 @@
               <span class="badge badge-risk">Urgente</span>
             </div>
             <div class="money-lg c-risk">${fmtBRL(debts.urgentRemaining)}</div>
-            <div class="stat-meta">${debts.urgentCount} pendência(s) urgente(s)</div>
+            <div class="stat-meta">${debts.urgentCount} urgente(s)</div>
           </article>
         `;
 
-        // MÓDULO DÍZIMO (10% SOBRE ENTRADAS REAIS)
         const titheDone = metrics.titheDue > 0 && metrics.titheRemaining <= 0;
         const tithePartial = metrics.tithePaid > 0 && metrics.titheRemaining > 0;
         const titheStatusBadge = metrics.titheDue <= 0
@@ -3176,9 +3441,9 @@
               <div class="icon-glass is-teal" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </div>
-              <div>
+              <div style="min-width:0;">
                 <h2 class="section-title">Dízimo (10% das Entradas)</h2>
-                <p class="section-sub mono">Base ${escapeHtml(mLabel)}: ${fmtBRL(metrics.realIncome)} (PJ ${fmtBRL(metrics.tithePj)} · Pix ${fmtBRL(metrics.tithePix)})</p>
+                <p class="section-sub mono">Base: ${fmtBRL(metrics.realIncome)} (PJ ${fmtBRL(metrics.tithePj)} · Pix ${fmtBRL(metrics.tithePix)})</p>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -3188,7 +3453,7 @@
           </div>
 
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div class="money-lg c-teal">${fmtBRL(metrics.titheDue)} <span class="t-body-sm c-muted" style="font-weight:500;">(10% do mês)</span></div>
+            <div class="money-lg c-teal">${fmtBRL(metrics.titheDue)} <span class="t-body-sm c-muted" style="font-weight:500;">(10%)</span></div>
             <span class="mono t-body-sm ${titheDone ? 'c-ok' : 'c-secondary'}">${titheDone ? '100% devolvido' : `Falta: ${fmtBRL(metrics.titheRemaining)}`}</span>
           </div>
 
@@ -3198,7 +3463,7 @@
 
           <div class="goal-foot mono">
             <span>Entregue: <strong class="c-teal">${fmtBRL(metrics.tithePaid)}</strong></span>
-            <span>Ignora movimentação RDB</span>
+            <span>Ignora RDB</span>
           </div>
 
           ${titheHistoryHtml}
@@ -3212,14 +3477,13 @@
           });
         });
 
-        // CAMINHO PARA O AZUL
         document.getElementById('debtProgressCard').innerHTML = `
           <div class="goal-head">
             <div class="goal-head-left">
               <div class="icon-glass is-accent" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
               </div>
-              <div>
+              <div style="min-width:0;">
                 <h2 class="section-title">Caminho para o Azul</h2>
                 <p class="section-sub mono">Faltam ${fmtBRL(debts.remainingTotal)} · Urgentes: ${fmtBRL(debts.urgentRemaining)}</p>
               </div>
@@ -3237,7 +3501,7 @@
 
           <div class="progress-bar" role="progressbar" aria-valuenow="${debts.progressPct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de quitação das dívidas">
             <div class="progress-fill fill-ok" style="width:${debts.progressPct}%"></div>
-            <div class="progress-milestone" style="left:${debts.urgentSharePct}%" title="Marco: Fim das Dívidas Urgentes (${fmtBRL(debts.urgentOriginal)})"></div>
+            <div class="progress-milestone" style="left:${debts.urgentSharePct}%" title="Marco Urgentes (${fmtBRL(debts.urgentOriginal)})"></div>
           </div>
 
           <div class="goal-foot mono">
@@ -3247,17 +3511,16 @@
         `;
         document.getElementById('btnJumpDebts').addEventListener('click', () => selectTab(document.getElementById('tab-debts')));
 
-        // RDB SEPARATE STRIP
         const rdbSign = metrics.rdbNet > 0 ? '+' : metrics.rdbNet < 0 ? '−' : '';
         document.getElementById('dashboardRdbStrip').innerHTML = `
           <div class="glass-alert-icon c-accent" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
           </div>
           <div class="glass-alert-body">
             <p class="glass-alert-title">Movimentação Interna RDB (${escapeHtml(mLabel)}): <span class="mono c-accent">${rdbSign}${fmtBRL(Math.abs(metrics.rdbNet))}</span></p>
             <p class="glass-alert-desc">
               ${metrics.rdbCount > 0
-                ? `Guardado: ${fmtBRL(metrics.rdbApplied)} · Resgatado: ${fmtBRL(metrics.rdbRedeemed)} · ${metrics.rdbCount} mov. separada(s) para não distorcer suas entradas, saídas ou dízimo.`
+                ? `Guardado: ${fmtBRL(metrics.rdbApplied)} · Resgatado: ${fmtBRL(metrics.rdbRedeemed)} · ${metrics.rdbCount} mov. separada(s).`
                 : 'Resgates e Aplicações RDB importados ficam separados aqui para não inflar suas entradas nem seu dízimo.'}
             </p>
           </div>
@@ -3291,10 +3554,10 @@
         }
 
         const maxVal = Math.max(100, ...items.map(i => i.value)) * 1.2;
-        const W = 440, H = 220, padT = 30, padB = 40, padL = 48;
+        const W = 440, H = 215, padT = 28, padB = 38, padL = 46;
         const chartH = H - padT - padB;
         const slot = (W - padL - 12) / items.length;
-        const barW = Math.min(76, slot * 0.54);
+        const barW = Math.min(74, slot * 0.54);
 
         const grid = [0, 0.5, 1].map(f => {
           const y = padT + chartH * (1 - f);
@@ -3314,14 +3577,14 @@
           return `
             <g>
               <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="10" fill="${it.fill}" />
-              <text x="${cx}" y="${y - 9}" text-anchor="middle" fill="${it.text}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${fmtBRL(it.value)}</text>
+              <text x="${cx}" y="${y - 8}" text-anchor="middle" fill="${it.text}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">${fmtBRL(it.value)}</text>
               <text x="${cx}" y="${H - 14}" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">${escapeHtml(it.label)}</text>
             </g>
           `;
         }).join('');
 
         document.getElementById('barChartContainer').innerHTML = `
-          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico comparando Entradas (${fmtBRL(metrics.realIncome)}) e Saídas (${fmtBRL(metrics.realExpenses)})">
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico comparando Entradas e Saídas">
             ${grid}
             <line x1="${padL}" y1="${padT + chartH}" x2="${W - 10}" y2="${padT + chartH}" stroke="#cbd5e1" />
             ${bars}
@@ -3343,11 +3606,11 @@
         const alertBox = document.getElementById('leaksAlertBox');
         alertBox.innerHTML = `
           <div class="glass-alert-icon c-warn" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
           <div class="glass-alert-body">
             <p class="glass-alert-title">Maiores ralos somam <span class="mono c-warn">${fmtBRL(leaksTotal)}</span> (${fmtPct(leaksPct)} dos gastos)</p>
-            <p class="glass-alert-desc">Uber/99 (<span class="mono">${fmtBRL(uberVal)}</span>) e Delivery (<span class="mono">${fmtBRL(deliveryVal)}</span>) são onde dá para economizar mais rápido. Abra a aba <strong>Economia</strong> para simular o corte.</p>
+            <p class="glass-alert-desc">Uber/99 (<span class="mono">${fmtBRL(uberVal)}</span>) e Delivery (<span class="mono">${fmtBRL(deliveryVal)}</span>) são onde dá para economizar mais rápido.</p>
           </div>
           <button type="button" class="btn btn-sm" id="btnAlertSim">Simular cortes</button>
         `;
@@ -3377,8 +3640,7 @@
           return seg;
         }).join('');
 
-        const top5 = entries.slice(0, 5);
-        const legendHtml = top5.map(([cat, val]) => {
+        const legendHtml = entries.slice(0, 5).map(([cat, val]) => {
           const pct = (val / metrics.realExpenses) * 100;
           const color = CATEGORY_COLORS[cat] || '#64748b';
           const isLeak = LEAK_CATEGORIES.has(cat);
@@ -3403,7 +3665,7 @@
               <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="26" />
               ${slices}
               <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#64748b" font-size="12" font-weight="600">Gasto real</text>
-              <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">${fmtBRL(metrics.realExpenses)}</text>
+              <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-size="14.5" font-weight="700">${fmtBRL(metrics.realExpenses)}</text>
             </svg>
           </div>
           <div class="donut-legend">${legendHtml}</div>
@@ -3440,7 +3702,7 @@
                   </div>
                 </div>
               </div>
-              <div class="list-row-right">
+              <div class="list-row-right compact-right">
                 ${isLeak ? '<span class="badge badge-risk">Ralo</span>' : ''}
                 <span class="money-md mono c-primary">−${fmtBRL(val)}</span>
               </div>
@@ -3458,7 +3720,6 @@
         document.getElementById('filterTxType').value = 'expense';
         renderTransactionFilterCategories();
         document.getElementById('filterTxCategory').value = cat;
-        renderTransactions();
         selectTab(document.getElementById('tab-transactions'));
       }
 
@@ -3470,17 +3731,16 @@
         const compareMonth = state.capCompareMode === '2026-12' ? '2026-12' : state.activeMonth;
         const metrics = getMonthMetrics(compareMonth);
 
-        // Lembrete Dízimo 10%
         const titheDone = activeMetrics.titheDue > 0 && activeMetrics.titheRemaining <= 0;
         document.getElementById('capsTitheReminder').innerHTML = `
           <div class="glass-alert-icon c-teal" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </div>
           <div class="glass-alert-body">
-            <p class="glass-alert-title">Compromisso Dízimo (10% · ${escapeHtml(monthLabel(state.activeMonth))}): <span class="mono c-teal">${fmtBRL(activeMetrics.titheDue)}</span></p>
-            <p class="glass-alert-desc">${titheDone ? 'Dízimo do mês 100% entregue!' : `Entregue até agora: ${fmtBRL(activeMetrics.tithePaid)} · Restam ${fmtBRL(activeMetrics.titheRemaining)} (calculado sobre ${fmtBRL(activeMetrics.realIncome)} de entradas reais).`}</p>
+            <p class="glass-alert-title">Dízimo (10% · ${escapeHtml(monthLabel(state.activeMonth))}): <span class="mono c-teal">${fmtBRL(activeMetrics.titheDue)}</span></p>
+            <p class="glass-alert-desc">${titheDone ? 'Dízimo do mês 100% entregue!' : `Entregue: ${fmtBRL(activeMetrics.tithePaid)} · Restam ${fmtBRL(activeMetrics.titheRemaining)}.`}</p>
           </div>
-          <button type="button" class="btn btn-teal btn-sm" id="btnTitheFromCaps">${titheDone ? 'Ver / Adicionar' : 'Registrar Entrega'}</button>
+          <button type="button" class="btn btn-teal btn-sm" id="btnTitheFromCaps">${titheDone ? 'Ver' : 'Registrar Entrega'}</button>
         `;
         document.getElementById('btnTitheFromCaps').addEventListener('click', openTitheModal);
 
@@ -3511,18 +3771,18 @@
         const overallRem = round2(totalCapLimit - totalCapSpent);
 
         document.getElementById('capsSummaryCard').innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span class="t-body-strong">Resumo dos Limites (${escapeHtml(monthLabel(compareMonth))})</span>
             <span class="mono t-body-strong c-secondary">${fmtPct(overallPct)}</span>
           </div>
-          <div class="money-lg" style="margin-bottom:12px;">${fmtBRL(totalCapSpent)} <span class="c-muted" style="font-weight:500;">de ${fmtBRL(totalCapLimit)}</span></div>
-          <div class="progress-bar" style="margin-bottom:10px;">
+          <div class="money-lg" style="margin-bottom:10px;">${fmtBRL(totalCapSpent)} <span class="c-muted" style="font-weight:500;">de ${fmtBRL(totalCapLimit)}</span></div>
+          <div class="progress-bar" style="margin-bottom:9px;">
             <div class="progress-fill ${overallFill}" style="width:${Math.min(100, overallPct)}%"></div>
           </div>
-          <div class="t-body-md c-secondary">
+          <div class="t-body-sm c-secondary">
             ${overallRem >= 0
-              ? `Você ainda tem <strong class="mono c-ok">${fmtBRL(overallRem)}</strong> dentro dos limites definidos.`
-              : `Gastos acima dos limites em <strong class="mono c-risk">${fmtBRL(Math.abs(overallRem))}</strong> neste mês (${burstCount} categoria(s) estourada(s)).`}
+              ? `Você ainda tem <strong class="mono c-ok">${fmtBRL(overallRem)}</strong> dentro dos limites.`
+              : `Gastos acima dos limites em <strong class="mono c-risk">${fmtBRL(Math.abs(overallRem))}</strong> (${burstCount} estourado(s)).`}
           </div>
         `;
 
@@ -3535,7 +3795,7 @@
               <div class="icon-glass ${fillClass === 'fill-risk' ? 'is-risk' : fillClass === 'fill-ok' ? 'is-ok' : ''}">${getCategorySvg(cap.category, 'expense')}</div>
               <div class="cap-row-main">
                 <div class="cap-row-line">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span class="t-body-strong">${escapeHtml(cap.category)}</span>
                     <span class="badge ${badgeClass} mono">${fmtPct(pct)} · ${statusText}</span>
                   </div>
@@ -3546,9 +3806,9 @@
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                   <span class="t-body-sm mono ${diff < 0 ? 'c-risk' : 'c-ok'}">
-                    ${diff < 0 ? `Passou ${fmtBRL(Math.abs(diff))}` : `Ainda pode gastar ${fmtBRL(diff)}`} · ${escapeHtml(cap.label || 'Limite')}
+                    ${diff < 0 ? `Passou ${fmtBRL(Math.abs(diff))}` : `Resta ${fmtBRL(diff)}`}
                   </span>
-                  <div style="display:flex;gap:6px;">
+                  <div class="row-actions-group">
                     <button type="button" class="btn btn-sm" data-edit-cap="${cap.id}">Ajustar</button>
                     <button type="button" class="btn btn-sm btn-risk" data-delete-cap="${cap.id}">Excluir</button>
                   </div>
@@ -3557,10 +3817,6 @@
             </div>
           `).join('');
         }
-
-        const badgeCaps = document.getElementById('badgeCapsAlert');
-        badgeCaps.textContent = burstCount > 0 ? `${burstCount}!` : `${state.spendingCaps.length}`;
-        badgeCaps.classList.toggle('is-risk', burstCount > 0);
 
         capsListEl.querySelectorAll('[data-edit-cap]').forEach(btn => btn.addEventListener('click', () => openCapModal(btn.dataset.editCap)));
         capsListEl.querySelectorAll('[data-delete-cap]').forEach(btn => btn.addEventListener('click', () => {
@@ -3617,10 +3873,14 @@
                   </div>
                 </div>
                 <div class="list-row-right">
-                  <span class="badge ${isPaid ? 'badge-ok' : 'badge-warn'}">${isPaid ? 'Pago' : 'Pendente'}</span>
-                  <strong class="money-md mono">${fmtBRL(bill.amount)}</strong>
-                  <button type="button" class="btn btn-sm" data-edit-bill="${bill.id}">Editar</button>
-                  <button type="button" class="btn btn-sm btn-risk" data-delete-bill="${bill.id}">Excluir</button>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="badge ${isPaid ? 'badge-ok' : 'badge-warn'}">${isPaid ? 'Pago' : 'Pendente'}</span>
+                    <strong class="money-md mono">${fmtBRL(bill.amount)}</strong>
+                  </div>
+                  <div class="row-actions-group">
+                    <button type="button" class="btn btn-sm" data-edit-bill="${bill.id}">Editar</button>
+                    <button type="button" class="btn btn-sm btn-risk" data-delete-bill="${bill.id}">Excluir</button>
+                  </div>
                 </div>
               </div>
             `;
@@ -3645,7 +3905,7 @@
       }
 
       // =====================================================
-      // PÁGINA 3: ECONOMIA (SIMULADOR)
+      // PÁGINA 3: ECONOMIA
       // =====================================================
       function computeSimulation() {
         const sim = state.simulator;
@@ -3768,21 +4028,21 @@
               <h2 class="section-title">Resultado da Sua Economia</h2>
               <p class="section-sub mono">Alvo de dívidas urgentes: ${fmtBRL(r.urgentTarget)}</p>
             </div>
-            <button type="button" class="btn btn-primary" id="btnApplySavingsPlan">Aplicar Economia ao Plano de Dívidas</button>
+            <button type="button" class="btn btn-primary" id="btnApplySavingsPlan">Aplicar Economia ao Plano</button>
           </div>
 
-          <div class="kpi-grid-4" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
-            <div class="stat-card" style="background:rgba(248,250,252,0.88);">
+          <div class="kpi-grid-4" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+            <div class="stat-card" style="background:#f8fafc;">
               <span class="stat-label">Economia por Mês</span>
               <div class="money-lg c-ok">${fmtBRL(r.totalMonthlySavings)}</div>
               <span class="stat-meta">Por ano: ${fmtBRL(r.totalAnnualSavings)}</span>
             </div>
-            <div class="stat-card" style="background:rgba(248,250,252,0.88);">
+            <div class="stat-card" style="background:#f8fafc;">
               <span class="stat-label">Zera Urgentes em</span>
               <div class="money-lg c-ok">${Number.isFinite(r.monthsDedicated) ? escapeHtml(r.payoffMonthDedicated) : 'Ajuste cortes'}</div>
               <span class="stat-meta">${Number.isFinite(r.monthsDedicated) ? `${r.monthsDedicated} ${r.monthsDedicated === 1 ? 'mês' : 'meses'} a partir de Jan/2027` : 'Economia insuficiente'}</span>
             </div>
-            <div class="stat-card" style="background:rgba(248,250,252,0.88);">
+            <div class="stat-card" style="background:#f8fafc;">
               <span class="stat-label">Sobra após Déficit (−${fmtBRL(r.DEC_DEFICIT)})</span>
               <div class="money-lg ${r.netAfterDeficit > 0 ? 'c-accent' : 'c-warn'}">${r.netAfterDeficit >= 0 ? '+' : '−'}${fmtBRL(Math.abs(r.netAfterDeficit))}</div>
               <span class="stat-meta">${r.netAfterDeficit > 0 ? `Só com a sobra: ${r.payoffMonthNet} (${r.monthsNet}m)` : 'Inclua corte de assinaturas'}</span>
@@ -3790,10 +4050,10 @@
           </div>
 
           ${applied ? `
-            <div class="glass-alert is-ok" style="margin-top:14px;">
+            <div class="glass-alert is-ok" style="margin-top:12px;">
               <div class="glass-alert-body">
-                <p class="glass-alert-title">Plano ativo aplicado · <span class="mono c-ok">${fmtBRL(applied.totalMonthlySavings)}/mês</span></p>
-                <p class="glass-alert-desc">Meta salva para zerar todas as dívidas urgentes em <strong>${escapeHtml(applied.payoffMonthDedicated)}</strong>.</p>
+                <p class="glass-alert-title">Plano ativo · <span class="mono c-ok">${fmtBRL(applied.totalMonthlySavings)}/mês</span></p>
+                <p class="glass-alert-desc">Meta salva para zerar dívidas urgentes em <strong>${escapeHtml(applied.payoffMonthDedicated)}</strong>.</p>
               </div>
               <button type="button" class="btn btn-sm" id="btnSimToDebts">Ver em Dívidas</button>
             </div>
@@ -3810,7 +4070,7 @@
             appliedAt: new Date().toISOString()
           };
           saveState(); renderAll();
-          showToast(`Plano aplicado! Dívidas urgentes zeradas em ${cur.payoffMonthDedicated}.`);
+          showToast(`Plano aplicado! Urgentes zeradas em ${cur.payoffMonthDedicated}.`);
         });
 
         const toDebts = document.getElementById('btnSimToDebts');
@@ -3818,11 +4078,10 @@
       }
 
       // =====================================================
-      // PÁGINA 4: DÍVIDAS E CRONOGRAMA 2027
+      // PÁGINA 4: DÍVIDAS
       // =====================================================
       function renderDebts() {
         const t = getDebtTotals();
-        document.getElementById('badgeUrgentDebts').textContent = String(t.urgentCount);
 
         document.getElementById('debtSummaryKpis').innerHTML = `
           <div class="stat-card">
@@ -3861,7 +4120,7 @@
           bannerEl.innerHTML = `
             <div class="glass-alert is-ok">
               <div class="glass-alert-body">
-                <p class="glass-alert-title">Economia do Simulador Ativa · <span class="mono c-ok">${fmtBRL(plan.totalMonthlySavings)}/mês</span></p>
+                <p class="glass-alert-title">Economia Ativa · <span class="mono c-ok">${fmtBRL(plan.totalMonthlySavings)}/mês</span></p>
                 <p class="glass-alert-desc">Com essa economia, os <strong class="mono">${fmtBRL(t.urgentRemaining)}</strong> urgentes serão zerados em <strong>${escapeHtml(payoffText)}</strong>.</p>
               </div>
               <button type="button" class="btn btn-sm" id="btnDebtsToSim">Ajustar</button>
@@ -3909,9 +4168,9 @@
           return `
             <article class="debt-card ${settled ? 'is-settled' : ''}">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-                <div style="min-width:0;flex:1;">
+                <div style="min-width:0;flex:1 1 200px;">
                   <span class="badge ${badgeCls}">${settled ? 'QUITADA ✓' : escapeHtml(maskMoneyText(d.tag))}</span>
-                  <h3 class="t-body-strong" style="margin:8px 0 2px;font-size:16px;">${escapeHtml(d.name)}</h3>
+                  <h3 class="t-body-strong" style="margin:7px 0 2px;font-size:15.5px;">${escapeHtml(d.name)}</h3>
                   <div class="t-body-sm c-muted mono">Pago ${fmtBRL(paid)} de ${fmtBRL(orig)} (${fmtPct(pct)})</div>
                 </div>
                 <div style="text-align:right;">
@@ -3969,7 +4228,7 @@
           relief > 0 ? `Alívio Jan→Jun: −${fmtBRL(relief)}/mês (−${fmtPct(reliefPct)})` : 'Parcelas quitadas';
 
         const maxM = Math.max(100, ...monthly.map(m => m.total)) * 1.22;
-        const W = 760, H = 224, padL = 48, padT = 28, padB = 36;
+        const W = 760, H = 220, padL = 48, padT = 26, padB = 34;
         const chartH = H - padT - padB;
         const step = (W - padL - 16) / monthly.length;
         const barW = Math.min(38, step * 0.52);
@@ -4014,7 +4273,7 @@
         document.getElementById('scheduleChartContainer').innerHTML = `
           <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;" class="t-body-sm c-secondary">
             <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#3b82f6;"></span>Nubank PF</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#f59e0b;"></span>Nubank PJ (Notebook)</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#f59e0b;"></span>Nubank PJ</span>
             <span style="display:inline-flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:#1d4ed8;"></span>Curva de alívio</span>
           </div>
           <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cronograma mensal de parcelas futuras de Jan a Out de 2027">
@@ -4029,7 +4288,7 @@
         document.getElementById('scheduleTableBody').innerHTML = monthly.map((m, idx) => {
           const drop = round2(janTotal - m.total);
           const tag = idx === 0
-            ? '<span class="badge badge-neutral">Mês mais alto</span>'
+            ? '<span class="badge badge-neutral">Mais alto</span>'
             : drop > 0
               ? `<span class="badge badge-ok mono">−${fmtBRL(drop)}/mês</span>`
               : '<span class="c-muted">—</span>';
@@ -4089,8 +4348,6 @@
           return true;
         }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
-        document.getElementById('badgeTxCount').textContent = String(state.transactions.length);
-
         const realIn = filtered.filter(t => t.type === 'income').reduce((s, t) => round2(s + t.amount), 0);
         const realOut = filtered.filter(t => t.type === 'expense').reduce((s, t) => round2(s + t.amount), 0);
         const rdbCnt = filtered.filter(t => t.type === 'rdb').length;
@@ -4122,14 +4379,16 @@
                     <span class="mono">${fmtDateBR(tx.date)}</span>
                     <span>·</span>
                     <span>${escapeHtml(tx.category)}</span>
-                    ${isRdb ? '<span class="badge badge-accent" style="padding:1px 7px;font-size:11px;">RDB Isolado</span>' : ''}
+                    ${isRdb ? '<span class="badge badge-accent" style="padding:1px 7px;font-size:10.5px;">RDB</span>' : ''}
                   </div>
                 </div>
               </div>
               <div class="list-row-right">
                 <span class="money-md mono ${amtCls}">${sign}${fmtBRL(tx.amount)}</span>
-                <button type="button" class="btn btn-sm" data-edit-tx="${tx.id}">Editar</button>
-                <button type="button" class="btn btn-sm btn-risk" data-delete-tx="${tx.id}">Excluir</button>
+                <div class="row-actions-group">
+                  <button type="button" class="btn btn-sm" data-edit-tx="${tx.id}">Editar</button>
+                  <button type="button" class="btn btn-sm btn-risk" data-delete-tx="${tx.id}">Excluir</button>
+                </div>
               </div>
             </div>
           `;
@@ -4143,7 +4402,7 @@
       }
 
       // =====================================================
-      // SMART STATEMENT IMPORTER (CSV / TEXT + RDB RULE)
+      // SMART STATEMENT IMPORTER
       // =====================================================
       function parseBRNum(raw) {
         if (typeof raw === 'number') return raw;
@@ -4403,7 +4662,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `fabio-sousa-financas-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `financas-pessoais-backup-${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -4435,13 +4694,98 @@
       }
 
       function wireEvents() {
+        // Auth UI events
+        document.getElementById('btnAuthModeLogin').addEventListener('click', () => setAuthMode('login'));
+        document.getElementById('btnAuthModeRegister').addEventListener('click', () => setAuthMode('register'));
+
+        ['loginPhone', 'regPhone'].forEach(id => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            e.target.value = formatBRPhone(e.target.value);
+          });
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          document.getElementById('authErrorBox').hidden = true;
+          if (!e.target.reportValidity()) return;
+
+          const name = document.getElementById('regName').value.trim();
+          const phoneDigits = normalizePhoneDigits(document.getElementById('regPhone').value);
+          const pin = document.getElementById('regPin').value;
+
+          if (phoneDigits.length < 10) {
+            showAuthError('Digite um telefone válido com DDD (10 ou 11 números).');
+            return;
+          }
+          if (authState.users.some(u => u.phone === phoneDigits)) {
+            showAuthError('Este telefone já tem cadastro. Clique em "Entrar" para acessar.');
+            return;
+          }
+
+          const hash = await hashSecret(pin);
+          const user = { id: uid('usr'), name, phone: phoneDigits, pinHash: hash, createdAt: new Date().toISOString() };
+          authState.users.push(user);
+          authState.session = { id: user.id, name: user.name, phone: user.phone };
+          saveAuth();
+          e.target.reset();
+          updateAuthView();
+          showToast(`Bem-vindo, ${name.split(/\s+/)[0]}!`);
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          document.getElementById('authErrorBox').hidden = true;
+          if (!e.target.reportValidity()) return;
+
+          const phoneDigits = normalizePhoneDigits(document.getElementById('loginPhone').value);
+          const pin = document.getElementById('loginPin').value;
+
+          if (phoneDigits.length < 10) {
+            showAuthError('Digite o telefone cadastrado com DDD.');
+            return;
+          }
+          const user = authState.users.find(u => u.phone === phoneDigits);
+          if (!user) {
+            showAuthError('Telefone não encontrado neste aparelho. Clique em "Criar Conta" para cadastrar.');
+            return;
+          }
+          const hash = await hashSecret(pin);
+          if (user.pinHash !== hash) {
+            showAuthError('Senha ou PIN incorreto. Tente novamente.');
+            return;
+          }
+
+          authState.session = { id: user.id, name: user.name, phone: user.phone };
+          saveAuth();
+          e.target.reset();
+          updateAuthView();
+          showToast(`Olá, ${user.name.split(/\s+/)[0]}!`);
+        });
+
+        document.getElementById('btnGuestAccess').addEventListener('click', () => {
+          authState.session = { id: 'guest', name: '', phone: '' };
+          saveAuth();
+          updateAuthView();
+        });
+
+        const handleLogout = () => {
+          authState.session = null;
+          saveAuth();
+          document.getElementById('mobileActionsDrawer').classList.remove('open');
+          updateAuthView();
+        };
+        document.getElementById('btnLogoutDesktop').addEventListener('click', handleLogout);
+        document.getElementById('btnLogoutMob').addEventListener('click', handleLogout);
+
+        // Privacy Toggle
         document.getElementById('btnTogglePrivacy').addEventListener('click', () => {
           state.privacyMode = !state.privacyMode;
           saveState(true);
           renderAll();
-          showToast(state.privacyMode ? 'Valores financeiros ocultados.' : 'Valores financeiros visíveis novamente.');
+          showToast(state.privacyMode ? 'Valores financeiros ocultados.' : 'Valores financeiros visíveis.');
         });
 
+        // Quick actions
         document.getElementById('qaNewExpense').addEventListener('click', () => {
           selectTab(document.getElementById('tab-transactions'));
           document.getElementById('txDescription').focus();
@@ -4455,14 +4799,12 @@
         document.getElementById('btnTitheFull').addEventListener('click', () => {
           const targetMonth = state.activeMonth === 'all' ? '2026-12' : state.activeMonth;
           const m = getMonthMetrics(targetMonth);
-          const val = m.titheRemaining > 0 ? m.titheRemaining : m.titheDue;
-          document.getElementById('titheAmount').value = val.toFixed(2);
+          document.getElementById('titheAmount').value = (m.titheRemaining > 0 ? m.titheRemaining : m.titheDue).toFixed(2);
         });
         document.getElementById('btnTitheHalf').addEventListener('click', () => {
           const targetMonth = state.activeMonth === 'all' ? '2026-12' : state.activeMonth;
           const m = getMonthMetrics(targetMonth);
-          const val = round2((m.titheRemaining > 0 ? m.titheRemaining : m.titheDue) / 2);
-          document.getElementById('titheAmount').value = val.toFixed(2);
+          document.getElementById('titheAmount').value = round2((m.titheRemaining > 0 ? m.titheRemaining : m.titheDue) / 2).toFixed(2);
         });
 
         document.getElementById('titheForm').addEventListener('submit', (e) => {
@@ -4478,14 +4820,7 @@
           state.titheRecords.push({ id: uid('tithe'), month: targetMonth, date, amount, note });
 
           if (createTx) {
-            state.transactions.push({
-              id: uid('tx'),
-              date,
-              type: 'expense',
-              category: 'Dízimo (10%)',
-              description: note || `Dízimo ${monthLabel(targetMonth)}`,
-              amount
-            });
+            state.transactions.push({ id: uid('tx'), date, type: 'expense', category: 'Dízimo (10%)', description: note || `Dízimo ${monthLabel(targetMonth)}`, amount });
           }
 
           saveState();
@@ -4494,7 +4829,7 @@
           showToast(`Entrega de dízimo (${fmtBRL(amount)}) registrada!`);
         });
 
-        // Mobile backup drawer
+        // Mobile actions drawer
         const mobBtn = document.getElementById('btnToggleMobileActions');
         const mobDrawer = document.getElementById('mobileActionsDrawer');
         mobBtn.addEventListener('click', () => {
@@ -4509,7 +4844,9 @@
         ['btnResetData', 'btnResetDataMob'].forEach(id => document.getElementById(id).addEventListener('click', () => openDialog('dialogConfirmReset')));
 
         document.getElementById('btnConfirmResetAction').addEventListener('click', () => {
+          const keepPrivacy = state.privacyMode;
           state = createInitialState();
+          state.privacyMode = keepPrivacy;
           saveState();
           closeDialog(document.getElementById('dialogConfirmReset'));
           renderAll();
@@ -4573,8 +4910,8 @@
           showToast(`${cnt} lançamentos importados (${rdbCnt} RDB isolados).`);
         });
 
-        document.getElementById('capModeActiveMonth').addEventListener('click', () => { state.capCompareMode = 'selected'; saveState(true); renderCapsAndBills(); });
-        document.getElementById('capModeDecBase').addEventListener('click', () => { state.capCompareMode = '2026-12'; saveState(true); renderCapsAndBills(); });
+        document.getElementById('capModeActiveMonth').addEventListener('click', () => { state.capCompareMode = 'selected'; saveState(true); renderCapsAndBills(); renderNavBadges(); });
+        document.getElementById('capModeDecBase').addEventListener('click', () => { state.capCompareMode = '2026-12'; saveState(true); renderCapsAndBills(); renderNavBadges(); });
         document.getElementById('btnAddCap').addEventListener('click', () => openCapModal(null));
         document.getElementById('btnAddBill').addEventListener('click', () => openBillModal(null));
 
@@ -4728,21 +5065,24 @@
       function renderAll() {
         renderPrivacyButton();
         renderMonthControls();
-        renderDashboard();
-        renderCapsAndBills();
-        renderSimulator();
-        renderDebts();
-        renderTransactionFilterCategories();
-        renderTransactions();
+        renderNavBadges();
+        renderActivePanel();
       }
 
       populateCategorySelect(document.getElementById('txCategory'), EXPENSE_CATEGORIES, EXPENSE_CATEGORIES[2]);
       document.getElementById('txDate').value = '2026-12-27';
       renderTransactionFormMode();
       wireEvents();
-      renderAll();
+      updateAuthView();
     })();
   </script>
-  <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
 </body>
 </html>

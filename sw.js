@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fs-financas-v1';
+const CACHE_NAME = 'fp-financas-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
@@ -18,14 +18,14 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((cached) =>
-      fetch(e.request)
-        .then((resp) => {
+    fetch(e.request)
+      .then((resp) => {
+        if (resp && resp.status === 200) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
-          return resp;
-        })
-        .catch(() => cached)
-    )
+        }
+        return resp;
+      })
+      .catch(() => caches.match(e.request))
   );
 });

@@ -1,9 +1,10 @@
-# Fabio Sousa Finanças — Modo Resgate
+# Finanças Pessoais — Modo Resgate
 
-Aplicativo web completo (Desktop e Mobile / PWA) de **Gestão Financeira Pessoal, Dízimo (10%) e Saída de Dívidas**, com tema claro (*Light Mode*), efeito *glassmorphism*, persistência local no navegador (`localStorage`) e botão de **Modo Privacidade** com 1 clique.
+Aplicativo web completo (Desktop e Mobile / PWA) de **Gestão Financeira Pessoal, Dízimo (10%) e Saída de Dívidas**, com tela de **Login e Cadastro por Nome e Telefone**, tema claro (*Light Mode*) leve e otimizado para celular, persistência local no navegador (`localStorage`) e botão de **Modo Privacidade** com 1 clique.
 
 ## Funcionalidades
 
+- **Login e Cadastro (Nome + Telefone):** acesso protegido localmente com senha/PIN (hash SHA-256 no navegador), máscara automática de telefone brasileiro e opção de acesso rápido sem cadastro.
 - **Início (Resumo do Mês):** visão rápida de quanto entrou, quanto saiu, saldo real do mês, **Dízimo (10% sobre entradas reais)** com controle de entrega, **Caminho para o Azul**, isolamento automático de movimentações RDB e gráficos de entradas × saídas e maiores ralos.
 - **Contas & Limites:** controle de contas fixas mensais (Pago/Pendente) e limites de gasto por categoria com alertas visuais (verde até 75%, amarelo até 99%, vermelho ao estourar).
 - **Economia (Simulador):** simulação de migração Uber/99 → ônibus e redução de Delivery, recalculando em qual mês as dívidas urgentes serão zeradas.

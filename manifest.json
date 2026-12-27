@@ -1,7 +1,7 @@
 {
-  "name": "Fabio Sousa Finanças — Modo Resgate",
-  "short_name": "FS Finanças",
-  "description": "Gestão Financeira Pessoal, Dízimo 10%, Limites de Gasto, Simulador de Economia e Saída de Dívidas.",
+  "name": "Finanças Pessoais — Modo Resgate",
+  "short_name": "Finanças",
+  "description": "Gestão Financeira Pessoal, Login por Nome e Telefone, Dízimo 10%, Limites de Gasto, Simulador de Economia e Saída de Dívidas.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f7fc",
