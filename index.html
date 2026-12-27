@@ -11,11 +11,14 @@
   <meta name="description" content="Finanças Pessoais — Controle financeiro simples, dízimo 10%, contas fixas, limites de gasto, simulador de economia e saída de dívidas." />
   <title>Finanças Pessoais — Controle Financeiro &amp; Modo Resgate</title>
   <meta name="theme-color" content="#2563eb" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Finanças Pessoais" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Finanças" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -1874,6 +1877,38 @@
       width: 100%;
     }
 
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .install-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      line-height: 19px;
+      color: var(--text-primary);
+    }
+
+    .install-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-base);
+      font-weight: 800;
+      font-size: 12.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2077,6 +2112,7 @@
       <!-- PÁGINA 1: INÍCIO -->
       <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
         <div class="panel-stack">
+          <div id="installAppBanner" hidden></div>
           <div id="demoModeBanner" hidden></div>
 
           <div class="page-guide">
@@ -2912,6 +2948,10 @@
             <button type="button" class="btn" id="btnLoadDemoData">Carregar Dados de Exemplo</button>
             <button type="button" class="btn btn-risk" id="btnResetData">Limpar Todos os Dados</button>
           </div>
+          <button type="button" class="btn btn-primary" id="btnInstallFromSettings" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="btnInstallFromSettingsLabel">Instalar como App no Celular / PC</span>
+          </button>
           <button type="button" class="btn" id="btnLogoutSettings" style="width:100%;">Sair da Conta</button>
         </div>
 
@@ -2925,6 +2965,29 @@
         <button type="submit" class="btn btn-primary">Salvar Preferências</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- MODAL: INSTALAR COMO APP (PWA) -->
+  <dialog id="dialogInstallApp" aria-labelledby="dlgInstallTitle">
+    <div class="dialog-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="brand-logo" style="width:34px;height:34px;border-radius:10px;" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+            <text x="16" y="21.5" text-anchor="middle" fill="#ffffff" font-family="Mona Sans, system-ui, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.5">FP</text>
+            <path d="M7 25.5H25" stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="dlgInstallTitle" style="margin:0;font-size:17px;">Instalar Finanças Pessoais</h2>
+          <p class="t-body-sm c-muted" style="margin:2px 0 0;">Use em tela cheia e offline como app nativo</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-icon" data-close-dialog aria-label="Fechar modal">✕</button>
+    </div>
+    <div class="dialog-body" id="installModalBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close-dialog>Fechar</button>
+    </div>
   </dialog>
 
   <!-- MODAL: CONFIRMAR LIMPEZA TOTAL -->
@@ -5548,12 +5611,176 @@
           document.getElementById('filterTxSearch').value = '';
           renderTransactions();
         });
+
+        // PWA Install button in Settings
+        document.getElementById('btnInstallFromSettings').addEventListener('click', () => {
+          closeDialog(document.getElementById('dialogSettings'));
+          triggerInstallFlow();
+        });
       }
+
+      // =====================================================
+      // PWA INSTALL (ANDROID / IPHONE / DESKTOP)
+      // =====================================================
+      const INSTALL_DISMISSED_KEY = 'fp_install_banner_dismissed_v1';
+      let deferredInstallPrompt = null;
+
+      function isStandaloneApp() {
+        return Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function isIosDevice() {
+        const ua = window.navigator.userAgent || '';
+        return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      }
+
+      function renderInstallUI() {
+        const installed = isStandaloneApp();
+
+        // Update Settings install button
+        const setBtn = document.getElementById('btnInstallFromSettings');
+        const setLbl = document.getElementById('btnInstallFromSettingsLabel');
+        if (setBtn && setLbl) {
+          if (installed) {
+            setBtn.disabled = true;
+            setBtn.classList.remove('btn-primary');
+            setLbl.textContent = 'Aplicativo já instalado ✓';
+          } else {
+            setBtn.disabled = false;
+            setBtn.classList.add('btn-primary');
+            setLbl.textContent = deferredInstallPrompt
+              ? 'Instalar Aplicativo Agora (1 toque)'
+              : 'Instalar como App no Celular / PC';
+          }
+        }
+
+        // Update Dashboard install banner
+        const banner = document.getElementById('installAppBanner');
+        if (!banner) return;
+        let dismissed = false;
+        try { dismissed = localStorage.getItem(INSTALL_DISMISSED_KEY) === '1'; } catch {}
+
+        if (installed || dismissed) {
+          banner.hidden = true;
+          banner.innerHTML = '';
+          return;
+        }
+
+        banner.hidden = false;
+        banner.innerHTML = `
+          <div class="glass-alert is-info" style="background:linear-gradient(135deg,#eff6ff 0%,#f0f9ff 100%);border-color:rgba(37,99,235,0.28);">
+            <div class="glass-alert-icon c-accent" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="glass-alert-body">
+              <p class="glass-alert-title">Baixar como Aplicativo (Celular e PC)</p>
+              <p class="glass-alert-desc">${deferredInstallPrompt ? 'Instale com 1 toque na tela inicial para abrir em tela cheia e usar até offline.' : 'Adicione o ícone FP na tela inicial para abrir em tela cheia como um app nativo.'}</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnInstallFromBanner">${deferredInstallPrompt ? 'Instalar Agora' : 'Como Instalar'}</button>
+              <button type="button" class="btn btn-icon" style="width:32px;height:32px;font-size:13px;" id="btnDismissInstallBanner" aria-label="Dispensar aviso de instalação">✕</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btnInstallFromBanner').addEventListener('click', triggerInstallFlow);
+        document.getElementById('btnDismissInstallBanner').addEventListener('click', () => {
+          try { localStorage.setItem(INSTALL_DISMISSED_KEY, '1'); } catch {}
+          renderInstallUI();
+        });
+      }
+
+      function openInstallModal() {
+        const body = document.getElementById('installModalBody');
+        if (!body) return;
+        const ios = isIosDevice();
+
+        if (deferredInstallPrompt) {
+          body.innerHTML = `
+            <p class="t-body-md c-secondary" style="margin:0;">
+              Seu navegador suporta instalação direta! Toque no botão abaixo para adicionar o ícone <strong>FP — Finanças Pessoais</strong> à tela inicial.
+            </p>
+            <button type="button" class="btn btn-primary" id="btnInstallModalNative" style="width:100%;min-height:46px;font-size:15px;">
+              Instalar Aplicativo Agora (1 toque)
+            </button>
+          `;
+          document.getElementById('btnInstallModalNative').addEventListener('click', async () => {
+            await runNativeInstallPrompt();
+            closeDialog(document.getElementById('dialogInstallApp'));
+          });
+        } else if (ios) {
+          body.innerHTML = `
+            <p class="t-body-md c-secondary" style="margin:0;">
+              No <strong>iPhone ou iPad (Safari)</strong>, siga os 3 passos abaixo para instalar com o ícone <strong>FP</strong> na tela inicial:
+            </p>
+            <div class="install-steps">
+              <div class="install-step"><span class="install-step-num">1</span><span>Toque no botão <strong>Compartilhar</strong> (ícone de quadrado com seta para cima <strong>⬆️</strong>) na barra inferior do Safari.</span></div>
+              <div class="install-step"><span class="install-step-num">2</span><span>Role as opções e toque em <strong>Adicionar à Tela de Início</strong>.</span></div>
+              <div class="install-step"><span class="install-step-num">3</span><span>Toque em <strong>Adicionar</strong> no canto superior direito. Pronto!</span></div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <p class="t-body-md c-secondary" style="margin:0;">
+              Escolha como instalar o <strong>Finanças Pessoais</strong> no seu aparelho para usar em tela cheia e offline:
+            </p>
+            <div class="install-steps">
+              <div class="install-step"><span class="install-step-num">1</span><span><strong>Android (Chrome):</strong> toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e toque em <strong>Instalar aplicativo</strong> (ou <em>Adicionar à tela inicial</em>).</span></div>
+              <div class="install-step"><span class="install-step-num">2</span><span><strong>iPhone / iPad (Safari):</strong> toque em <strong>Compartilhar (⬆️)</strong> → <strong>Adicionar à Tela de Início</strong> → <strong>Adicionar</strong>.</span></div>
+              <div class="install-step"><span class="install-step-num">3</span><span><strong>Notebook / PC (Chrome ou Edge):</strong> clique no ícone de <strong>instalar</strong> no lado direito da barra de endereço do navegador.</span></div>
+            </div>
+          `;
+        }
+        openDialog('dialogInstallApp');
+      }
+
+      async function runNativeInstallPrompt() {
+        if (!deferredInstallPrompt) return false;
+        const promptEv = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        try {
+          promptEv.prompt();
+          const choice = await promptEv.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Instalando Finanças Pessoais na tela inicial...');
+          }
+        } catch {}
+        renderInstallUI();
+        return true;
+      }
+
+      async function triggerInstallFlow() {
+        if (isStandaloneApp()) {
+          showToast('O aplicativo já está instalado!');
+          return;
+        }
+        if (deferredInstallPrompt) {
+          await runNativeInstallPrompt();
+        } else {
+          openInstallModal();
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        renderInstallUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        renderInstallUI();
+        showToast('Finanças Pessoais instalado com sucesso!');
+      });
 
       function renderAll() {
         renderPrivacyButton();
         renderMonthControls();
         renderNavBadges();
+        renderInstallUI();
         renderActivePanel();
       }
 
